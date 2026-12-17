@@ -19,7 +19,7 @@ export default function App() {
   const isHome = pathname === '/'
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
+    <div className="min-h-screen flex flex-col isolate" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 font-mono-label text-xs"
