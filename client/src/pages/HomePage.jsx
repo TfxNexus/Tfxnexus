@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { Suspense, lazy, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useInView } from 'framer-motion'
 import { Cake, MapPin, GraduationCap, Music, Video, Globe2 } from 'lucide-react'
@@ -7,6 +7,9 @@ import { API_BASE } from '../lib/apiBase'
 import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { ScrollProgress } from '../components/ScrollProgress'
+import { TiltCard } from '../components/TiltCard'
+
+const Scene3D = lazy(() => import('../components/Scene3D'))
 
 const sections = [
   { id: 'hero', label: 'Intro' },
@@ -49,27 +52,23 @@ export function HomePage() {
 
   return (
     <div className="relative">
+      <Suspense fallback={null}><Scene3D /></Suspense>
       <ScrollProgress sections={sections} />
 
       {/* Hero */}
-      <section
-        id="hero"
-        className="relative overflow-hidden mb-16 border-b"
-        style={{ borderColor: 'var(--border-hairline)' }}
-      >
-        <div className="relative z-10 px-4 sm:px-8 py-20 sm:py-28 max-w-5xl mx-auto">
-          <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}>
-            <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--accent-dev)' }}>
-              {'// hi, im'}
-            </p>
+      <section id="hero" className="relative min-h-[88svh] flex items-center mb-16">
+        <div className="px-4 sm:px-8 py-24 max-w-5xl mx-auto w-full">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <h1
-              className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-4"
-              style={{ color: 'var(--text-primary)' }}
+              className="text-6xl sm:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tight mb-8"
+              style={{ color: 'var(--text-primary)', textShadow: '0 0 60px var(--accent-dev-dim)' }}
             >
-              {profile.name}
+              {profile.name.split(' ').map(word => (
+                <span key={word} className="block">{word}</span>
+              ))}
             </h1>
-            <p className="text-xl sm:text-2xl mb-6" style={{ color: 'var(--text-secondary)' }}>
+            <p className="text-xl sm:text-3xl mb-5" style={{ color: 'var(--text-primary)' }}>
               {profile.tagline}
             </p>
             <p
@@ -81,22 +80,22 @@ export function HomePage() {
             <div className="flex flex-wrap gap-3 font-mono-label text-xs">
               <Link
                 to="/projects"
-                className="px-5 py-3 rounded-sm font-medium transition-colors"
+                className="px-6 py-3.5 rounded-sm font-medium transition-shadow hover:shadow-[0_0_32px_var(--accent-dev-dim)]"
                 style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
               >
                 View projects
               </Link>
               <Link
                 to="/resume"
-                className="px-5 py-3 rounded-sm border transition-colors"
-                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}
+                className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors hover:border-[var(--accent-dev)]"
+                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'rgba(11,11,15,0.4)' }}
               >
                 View resume
               </Link>
               <Link
                 to="/history"
-                className="px-5 py-3 rounded-sm border transition-colors"
-                style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
+                className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors"
+                style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)', background: 'rgba(11,11,15,0.4)' }}
               >
                 My history
               </Link>
@@ -105,24 +104,24 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Quick facts — spec-sheet style */}
+      {/* Quick facts */}
       <section id="facts" className="px-4 sm:px-0 mb-20 max-w-5xl mx-auto">
-        <div
-          className="grid grid-cols-2 sm:grid-cols-3 gap-px"
-          style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}
-        >
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" style={{ perspective: 1200 }}>
           {quickFacts.map(({ Icon, label, value }, i) => (
             <motion.div key={label}
               initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05, duration: 0.3 }}
-              className="px-4 py-4"
-              style={{ background: 'var(--bg-raised)' }}
+              transition={{ delay: 0.6 + i * 0.05, duration: 0.4 }}
             >
-              <div className="flex items-center gap-2 mb-1.5">
-                <Icon size={14} style={{ color: 'var(--accent-dev)' }} strokeWidth={1.75} />
-                <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{label}</span>
-              </div>
-              <p className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{value}</p>
+              <TiltCard
+                className="px-4 py-5 border backdrop-blur-md"
+                style={{ background: 'rgba(17,17,22,0.6)', borderColor: 'var(--border-hairline-strong)' }}
+              >
+                <div className="flex items-center gap-2 mb-1.5" style={{ transform: 'translateZ(24px)' }}>
+                  <Icon size={14} style={{ color: 'var(--accent-dev)' }} strokeWidth={1.75} />
+                  <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{label}</span>
+                </div>
+                <p className="text-sm font-medium" style={{ color: 'var(--text-primary)', transform: 'translateZ(24px)' }}>{value}</p>
+              </TiltCard>
             </motion.div>
           ))}
         </div>
