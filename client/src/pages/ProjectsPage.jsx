@@ -1,11 +1,8 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Gamepad2, Target, Code2, Sparkles, Search } from 'lucide-react'
-import { useFetch } from '../hooks/useFetch'
-import { API_BASE } from '../lib/apiBase'
+import projects from '../data/projects.json'
 import { AnimatedPage } from '../components/AnimatedPage'
-import { LoadingSpinner } from '../components/LoadingSpinner'
-import { ErrorMessage } from '../components/ErrorMessage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
 
@@ -33,13 +30,10 @@ function groupByCategory(projects) {
 }
 
 export function ProjectsPage() {
-  const { data: projects, loading, error } = useFetch(`${API_BASE}/api/projects`)
   const [activeFilter, setActiveFilter] = useState({})
   const [visibleCount, setVisibleCount] = useState({})
   const [searchQuery, setSearchQuery] = useState({})
 
-  if (loading) return <LoadingSpinner />
-  if (error) return <ErrorMessage message={error} />
 
   const grouped = groupByCategory(projects)
 

@@ -1,13 +1,11 @@
 import { Suspense, lazy, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import profile from '../data/profile.json'
 import { motion, useInView } from 'framer-motion'
 import { Cake, MapPin, GraduationCap, Music, Video, Globe2 } from 'lucide-react'
-import { useFetch } from '../hooks/useFetch'
-import { API_BASE } from '../lib/apiBase'
-import { LoadingSpinner } from '../components/LoadingSpinner'
-import { ErrorMessage } from '../components/ErrorMessage'
 import { ScrollProgress } from '../components/ScrollProgress'
 import { TiltCard } from '../components/TiltCard'
+import { HitCircleGame } from '../components/HitCircleGame'
 
 const Scene3D = lazy(() => import('../components/Scene3D'))
 
@@ -36,19 +34,16 @@ function SlideSection({ children, fromRight = false, delay = 0 }) {
 }
 
 const quickFacts = [
-  { Icon: Cake, label: 'Born', value: 'May 24, 2006' },
+  { Icon: Cake, label: 'Born', value: '2006' },
   { Icon: Globe2, label: 'Birthplace', value: 'Bangkok, Thailand' },
   { Icon: MapPin, label: 'Based in', value: 'Vietnam (since 2020)' },
-  { Icon: GraduationCap, label: 'University', value: 'RMIT — 50% Scholarship' },
-  { Icon: Music, label: 'osu! Rank', value: '#3,022 Global' },
-  { Icon: Video, label: 'YouTube', value: '1.4K Subscribers' },
+  { Icon: GraduationCap, label: 'University', value: 'RMIT, 50% Scholarship' },
+  { Icon: Music, label: 'osu!', value: 'Competitive since 2018' },
+  { Icon: Video, label: 'YouTube', value: 'Over 1,000 subscribers' },
 ]
 
 export function HomePage() {
-  const { data: profile, loading, error } = useFetch(`${API_BASE}/api/profile`)
 
-  if (loading) return <LoadingSpinner />
-  if (error) return <ErrorMessage message={error} />
 
   return (
     <div className="relative">
@@ -57,7 +52,8 @@ export function HomePage() {
 
       {/* Hero */}
       <section id="hero" className="relative min-h-[88svh] flex items-center mb-16">
-        <div className="px-4 sm:px-8 py-24 max-w-5xl mx-auto w-full">
+        <div className="relative px-4 sm:px-8 py-24 max-w-5xl mx-auto w-full">
+          <HitCircleGame />
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <h1
@@ -92,6 +88,13 @@ export function HomePage() {
               >
                 View resume
               </Link>
+              <a
+                href={`mailto:${profile.contact.email}`}
+                className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors hover:border-[var(--accent-dev)]"
+                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'rgba(11,11,15,0.4)' }}
+              >
+                Get in touch
+              </a>
               <Link
                 to="/history"
                 className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors"
@@ -130,123 +133,77 @@ export function HomePage() {
       {/* Story sections */}
       <div className="space-y-24 px-4 sm:px-0 pb-24 max-w-5xl mx-auto">
 
-        {/* 1: Origin */}
-        <div id="origin" className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div id="origin" className="max-w-2xl">
           <SlideSection fromRight={false}>
             <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>My story</p>
             <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
               Born in Bangkok, raised in Vietnam
             </h2>
             <p className="leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
-              I was born on May 24, 2006 in Bangkok, Thailand to Vietnamese parents, both holding
-              American passports. I attended Lertlah Kaset Nawamin School in Bangkok during my early
-              years, where I first discovered my love for technology and games.
+              I was born in Bangkok, Thailand to Vietnamese parents who both hold American passports.
+              I grew up there until my family moved to Ho Chi Minh City in 2020.
             </p>
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              In 2020, my family moved to Vietnam, where I've been building my life and career ever since.
-              That multicultural background shapes how I think and how I build things for people.
+              I wrote my first HTML and CSS in 2021 and have been building web projects ever since.
             </p>
             <div className="flex flex-wrap gap-2 mt-4 font-mono-label text-xs">
-              <span className="px-3 py-1 border rounded-sm" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}>Bangkok born</span>
-              <span className="px-3 py-1 border rounded-sm" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}>Vietnam based</span>
-              <span className="px-3 py-1 border rounded-sm" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}>US passport</span>
-            </div>
-          </SlideSection>
-          <SlideSection fromRight={true} delay={0.05}>
-            <div
-              className="h-60 rounded-sm border flex items-center justify-center font-mono-label text-xs"
-              style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
-            >
-              [ your photo here ]
+              {['Bangkok born', 'Vietnam based', 'US passport'].map(t => (
+                <span key={t} className="px-3 py-1 border rounded-sm" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}>{t}</span>
+              ))}
             </div>
           </SlideSection>
         </div>
 
-        {/* 2: Developer */}
-        <div id="developer" className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <SlideSection fromRight={false}>
-            <div
-              className="h-60 rounded-sm border flex items-center justify-center font-mono-label text-xs"
-              style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
-            >
-              [ project screenshot here ]
-            </div>
-          </SlideSection>
+        <div id="developer" className="max-w-2xl">
           <SlideSection fromRight={true}>
             <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Who I am</p>
             <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              A developer with a passion for craft
+              How I got into code
             </h2>
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              I started coding because I wanted to build things that felt alive. From my first HTML page
-              to full-stack React apps, every project has been a step toward mastering the craft of
-              software development. I care deeply about clean code, good design, and building things
-              that actually work.
+              I started with HTML and CSS because I wanted to build things from scratch. Since then
+              I've moved on to React, Node and SQL, and worked on a backend internship, group
+              projects at RMIT, and this site.
             </p>
           </SlideSection>
         </div>
 
-        {/* 3: RMIT */}
-        <div id="rmit" className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div id="rmit" className="max-w-2xl">
           <SlideSection fromRight={false}>
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Academic achievement</p>
+            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Academic</p>
             <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
               50% RMIT scholarship
             </h2>
-            <p className="leading-relaxed mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Earning a 50% merit scholarship at RMIT University is one of the achievements I'm most
-              proud of. It represents not just academic performance, but the recognition that hard work
-              and dedication genuinely pay off.
+            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              I started my Bachelor of Information Technology at RMIT University in March 2025 with
+              a 50% merit scholarship.
             </p>
-            <div
-              className="mt-5 inline-flex items-center gap-3 px-4 py-2 rounded-sm border"
-              style={{ borderColor: 'var(--accent-dev-dim)', background: 'var(--bg-raised)' }}
-            >
-              <span className="text-2xl font-bold" style={{ color: 'var(--accent-dev)' }}>50%</span>
-              <span className="text-sm" style={{ color: 'var(--text-secondary)' }}>Merit scholarship, RMIT University</span>
-            </div>
-          </SlideSection>
-          <SlideSection fromRight={true} delay={0.05}>
-            <div
-              className="h-60 rounded-sm border flex items-center justify-center font-mono-label text-xs"
-              style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
-            >
-              [ RMIT photo/carousel here ]
-            </div>
           </SlideSection>
         </div>
 
-        {/* 4: Gaming — distinct register */}
         <div id="gaming">
           <SlideSection fromRight={false}>
           <div
             className="relative panel-clip halftone-bg p-8 sm:p-10 border"
             style={{ background: 'var(--accent-game-bg)', borderColor: 'var(--accent-game-border)' }}
           >
-            <div
-              className="absolute top-0 left-0 w-16 h-1"
-              style={{ background: 'var(--accent-game)' }}
-            />
+            <div className="absolute top-0 left-0 w-16 h-1" style={{ background: 'var(--accent-game)' }} />
             <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-game)' }}>Beyond the code</p>
             <h2
               className="text-3xl sm:text-4xl font-bold italic mb-4"
               style={{ color: '#FFFFFF', textShadow: '2px 2px 0 var(--accent-game)' }}
             >
-              Gaming sharpens my thinking
+              Competitive gaming
             </h2>
             <p className="leading-relaxed mb-6 max-w-2xl" style={{ color: '#C7A9AF' }}>
-              osu!, Valorant, and Fortnite aren't just hobbies. They've trained my reaction time,
-              strategic thinking, and ability to stay calm under pressure, the same focus I bring to
-              debugging a tricky problem at 2am. Full live stats are on the{' '}
+              I've played osu! competitively since 2018, and it taught me to practise deliberately and
+              stay calm under pressure. Live stats for osu!, Valorant, Fortnite and more are on
+              the{' '}
               <Link to="/projects" style={{ color: 'var(--accent-game)' }}>projects page</Link>.
             </p>
             <div className="flex flex-wrap gap-2 font-mono-label text-xs">
               {['osu!', 'Valorant', 'Fortnite'].map(tag => (
-                <span
-                  key={tag}
-                  className="panel-clip-sm px-3 py-1"
-                  style={{ background: 'var(--accent-game)', color: '#4A1B0C' }}
-                >
+                <span key={tag} className="panel-clip-sm px-3 py-1" style={{ background: 'var(--accent-game)', color: '#4A1B0C' }}>
                   {tag}
                 </span>
               ))}
@@ -255,32 +212,25 @@ export function HomePage() {
           </SlideSection>
         </div>
 
-        {/* 5: What's next */}
-        <div id="next" className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <SlideSection fromRight={false}>
+        <div id="next" className="max-w-2xl">
+          <SlideSection fromRight={true}>
             <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>What's next</p>
             <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              Building toward something real
+              Looking for an internship
             </h2>
             <p className="leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-              I'm actively looking for opportunities to grow as a developer, whether through
-              internships, collaborative projects, or open source contributions. I want to work on
-              things that matter and with people who care about quality.
+              I want to work on real products with a team. I'm comfortable with React, Node and SQL,
+              and I've tested and deployed projects in group work at RMIT.
             </p>
-            <Link
-              to="/projects"
-              className="inline-flex items-center gap-2 font-mono-label text-xs transition-colors"
-              style={{ color: 'var(--accent-dev)' }}
-            >
-              See my work →
-            </Link>
-          </SlideSection>
-          <SlideSection fromRight={true} delay={0.05}>
-            <div
-              className="h-60 rounded-sm border flex items-center justify-center font-mono-label text-xs"
-              style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)', color: 'var(--text-muted)' }}
-            >
-              [ photo here ]
+            <div className="flex flex-wrap items-center gap-5 font-mono-label text-xs">
+              <a
+                href={`mailto:${profile.contact.email}`}
+                className="px-5 py-3 font-medium"
+                style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
+              >
+                Get in touch
+              </a>
+              <Link to="/projects" style={{ color: 'var(--accent-dev)' }}>See my work →</Link>
             </div>
           </SlideSection>
         </div>

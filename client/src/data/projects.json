@@ -1,0 +1,327 @@
+[
+  {
+    "id": "osu",
+    "title": "osu!",
+    "description": "My main game, played competitively since 2018. Live rank and stats.",
+    "category": "Games",
+    "subcategory": "Rhythm",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://osu.ppy.sh/users/Tfx%20Nexus",
+    "imageUrl": "https://assets.ppy.sh/media/osu-logo-white-2x.png",
+    "bgImage": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80",
+    "themeColor": "#FF66AA",
+    "stats": {
+      "live": true,
+      "type": "osu"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "draftout",
+    "title": "Draftout",
+    "description": "Ranked 1v1 Minecraft lockout gamemode. Draft goals to a 5x5 board, race to 13 first. Live ELO tracked.",
+    "category": "Games",
+    "subcategory": "Minecraft",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://draftoutmc.com",
+    "imageUrl": null,
+    "bgImage": null,
+    "themeColor": "#22D3EE",
+    "stats": {
+      "live": true,
+      "type": "draftout"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "valorant",
+    "title": "Valorant",
+    "description": "Tactical 5v5 shooter by Riot Games.",
+    "category": "Games",
+    "subcategory": "FPS",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://playvalorant.com",
+    "imageUrl": "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt3f072336e3f3ade4/63096d7be4a8c30e088e7720/Valorant_2022_E5A2_PlayVALORANT_ContentStackThumbnail_1200x625_MB01.jpg",
+    "bgImage": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
+    "themeColor": "#FF4655",
+    "stats": {
+      "live": false,
+      "label": "Tag",
+      "value": "TfxNexus#6969"
+    },
+    "rankLabel": "Peak Rank",
+    "characterImage": null
+  },
+  {
+    "id": "fortnite",
+    "title": "Fortnite",
+    "description": "Battle royale with building. Reached Unreal, the top rank in Ranked.",
+    "category": "Games",
+    "subcategory": "Battle Royale",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://www.fortnite.com",
+    "imageUrl": "https://cdn2.unrealengine.com/fortnite-chapter-4-season-4-key-art-1920x1080-d0e5e3b7c0b0.jpg",
+    "bgImage": "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=600&q=80",
+    "themeColor": "#00D4FF",
+    "stats": {
+      "live": false,
+      "label": "Peak Rank",
+      "value": "Unreal"
+    },
+    "rankLabel": "Unreal",
+    "characterImage": null
+  },
+  {
+    "id": "genshin",
+    "title": "Genshin Impact",
+    "description": "Open-world action RPG by HoYoverse. AR 60 with Columbina as my favourite character.",
+    "category": "Games",
+    "subcategory": "RPG",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://genshin.hoyoverse.com",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=600&q=80",
+    "themeColor": "#4A90D9",
+    "stats": {
+      "live": false,
+      "label": "AR Level",
+      "value": "60"
+    },
+    "characterImage": "https://rerollcdn.com/GENSHIN/Characters/Columbina.png",
+    "characterName": "Columbina"
+  },
+  {
+    "id": "hsr",
+    "title": "Honkai: Star Rail",
+    "description": "Turn-based space RPG by HoYoverse. Equilibrium Level 70 with Firefly as my favourite.",
+    "category": "Games",
+    "subcategory": "RPG",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://hsr.hoyoverse.com",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600&q=80",
+    "themeColor": "#A78BFA",
+    "stats": {
+      "live": false,
+      "label": "Equilibrium",
+      "value": "Level 70"
+    },
+    "characterImage": "https://rerollcdn.com/STARRAIL/Characters/Firefly.png",
+    "characterName": "Firefly (Evernight)"
+  },
+  {
+    "id": "zzz",
+    "title": "Zenless Zone Zero",
+    "description": "Action RPG in a post-apocalyptic urban world. Inter-Knot Level 60, Miyabi main.",
+    "category": "Games",
+    "subcategory": "Action RPG",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://zenless.hoyoverse.com",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80",
+    "themeColor": "#F59E0B",
+    "stats": {
+      "live": false,
+      "label": "Inter-Knot Level",
+      "value": "60"
+    },
+    "characterImage": "https://rerollcdn.com/ZZZ/Characters/Miyabi.png",
+    "characterName": "Miyabi"
+  },
+  {
+    "id": "arknights",
+    "title": "Arknights: Endfield",
+    "description": "3D action strategy RPG. Level 59 with Perlica as my favourite operator.",
+    "category": "Games",
+    "subcategory": "Strategy RPG",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://endfield.arknights.global",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
+    "themeColor": "#10B981",
+    "stats": {
+      "live": false,
+      "label": "Level",
+      "value": "59"
+    },
+    "characterImage": "https://rerollcdn.com/ARKNIGHTS/Operators/Perlica.png",
+    "characterName": "Perlica"
+  },
+  {
+    "id": "clash-royale",
+    "title": "Clash Royale",
+    "description": "Real-time card battler by Supercell. Live stats from my account.",
+    "category": "Games",
+    "subcategory": "Strategy",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://clashroyale.com",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1606167668584-78701c57f13d?w=600&q=80",
+    "themeColor": "#3B82F6",
+    "stats": {
+      "live": true,
+      "type": "clashroyale",
+      "tag": "#8GC8LR2C"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "clash-of-clans",
+    "title": "Clash of Clans",
+    "description": "Village-building strategy game by Supercell. Live stats from my account.",
+    "category": "Games",
+    "subcategory": "Strategy",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://clashofclans.com",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600&q=80",
+    "themeColor": "#F97316",
+    "stats": {
+      "live": true,
+      "type": "clashofclans",
+      "tag": "#89LC00PL8"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "minecraft",
+    "title": "Minecraft Speedrun",
+    "description": "Competitive Minecraft speedrunning. Ranked community Gold II with a PB of 13:41.",
+    "category": "Games",
+    "subcategory": "Speedrun",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://minecraft.net",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1607513746994-51f730a44832?w=600&q=80",
+    "themeColor": "#84CC16",
+    "stats": {
+      "live": false,
+      "label": "Ranked PB",
+      "value": "13:41 (Gold II)"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "chess",
+    "title": "Chess",
+    "description": "Strategic board game. Live ratings from Chess.com across all time controls.",
+    "category": "Hobbies",
+    "subcategory": "Strategy",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://chess.com/member/Tfx_Nexus",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?w=600&q=80",
+    "themeColor": "#D4AF37",
+    "stats": {
+      "live": true,
+      "type": "chess"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "youtube",
+    "title": "YouTube Channel",
+    "description": "Channel with over 1,000 subscribers, mostly osu! gameplay and gaming highlights.",
+    "category": "Hobbies",
+    "subcategory": "Content Creation",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://www.youtube.com/@TfxNexusOsu",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80",
+    "themeColor": "#FF0000",
+    "stats": {
+      "live": true,
+      "type": "youtube"
+    },
+    "characterImage": null
+  },
+  {
+    "id": "static-portfolio",
+    "title": "Static Portfolio Site",
+    "description": "My first portfolio site, built with plain HTML and CSS.",
+    "category": "Personal Projects",
+    "subcategory": "Web",
+    "techStack": [
+      "HTML",
+      "CSS"
+    ],
+    "repoUrl": "https://github.com/TfxNexus",
+    "liveUrl": null,
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80",
+    "themeColor": "#8B5CF6",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "sql-database",
+    "title": "SQL Database Project",
+    "description": "Backend database built during an internship: tables, views and a connection to a frontend.",
+    "category": "Personal Projects",
+    "subcategory": "Backend",
+    "techStack": [
+      "SQL",
+      "Java"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&q=80",
+    "themeColor": "#06B6D4",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "portfolio-v2",
+    "title": "Portfolio v2 (This Site)",
+    "description": "Full-stack portfolio with a React front end, an Express API for live game stats and a Three.js hero.",
+    "category": "Personal Projects",
+    "subcategory": "Full Stack",
+    "techStack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Three.js",
+      "Express"
+    ],
+    "repoUrl": "https://github.com/TfxNexus",
+    "liveUrl": "https://tfxnexus.vercel.app",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",
+    "themeColor": "#8B5CF6",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "personal-discord-bot",
+    "title": "Personal Discord Bot",
+    "description": "A Discord bot built with Node.js and Discord.js to manage server tasks.",
+    "category": "Personal Projects",
+    "subcategory": "Full Stack",
+    "techStack": [
+      "Node.js",
+      "Discord.js"
+    ],
+    "repoUrl": "https://github.com/nexus-discord-bot",
+    "liveUrl": null,
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",
+    "themeColor": "#8B5CF6",
+    "stats": null,
+    "characterImage": null
+  }
+]

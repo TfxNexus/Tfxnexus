@@ -1,5 +1,5 @@
 {
-  "enabled": true,
+  "enabled": false,
   "name": "Auto Git Push on Save",
   "description": "Automatically stages, commits, and pushes changes to GitHub whenever a source file is saved",
   "version": "1",

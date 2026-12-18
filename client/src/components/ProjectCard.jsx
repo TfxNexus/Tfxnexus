@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Terminal, ExternalLink, Gamepad2, Sparkles, Code2 } from 'lucide-react'
 import { SkillTag } from './SkillTag'
+import { TiltCard } from './TiltCard'
 
 const categoryIcon = {
   Games: Gamepad2,
@@ -17,9 +18,14 @@ export function ProjectCard({ project, index = 0, category }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: 'easeOut' }}
-      className="relative border flex flex-col h-full group transition-colors duration-200"
-      style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}
+      className="h-full"
+      style={{ perspective: 1000 }}
     >
+      <TiltCard
+        max={6}
+        className="border flex flex-col h-full group transition-colors duration-200 hover:border-[var(--accent-dev-dim)]"
+        style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}
+      >
       {/* Top accent line, appears on hover */}
       <div
         className="h-0.5 w-full scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
@@ -86,6 +92,7 @@ export function ProjectCard({ project, index = 0, category }) {
           </div>
         )}
       </div>
+      </TiltCard>
     </motion.div>
   )
 }

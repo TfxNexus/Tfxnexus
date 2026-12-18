@@ -6,13 +6,13 @@ import resumeRouter from './routes/resume.js'
 import statsRouter from './routes/stats.js'
 
 const app = express()
-const PORT = 3001
+const PORT = process.env.PORT || 3001
 
 app.use(cors({
   origin: [
     'http://localhost:5173',
-    /\.vercel\.app$/,
-    /\.github\.io$/,
+    'https://tfxnexus.vercel.app',
+    /^https:\/\/tfxnexus[a-z0-9-]*\.vercel\.app$/,
   ]
 }))
 app.use(express.json())
