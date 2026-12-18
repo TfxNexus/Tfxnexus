@@ -20,7 +20,7 @@ export function ResumePage() {
         {/* Header */}
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{'// resume'}</p>
+            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Resume</p>
             <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>Resume</h1>
           </div>
           <a

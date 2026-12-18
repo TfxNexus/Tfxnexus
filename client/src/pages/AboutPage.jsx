@@ -33,7 +33,7 @@ export function AboutPage() {
               JT
             </div>
             <div>
-              <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{'// profile'}</p>
+              <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Profile</p>
               <h1 className="text-4xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>{profile.name}</h1>
               <p style={{ color: 'var(--text-secondary)' }}>{profile.tagline}</p>
             </div>
