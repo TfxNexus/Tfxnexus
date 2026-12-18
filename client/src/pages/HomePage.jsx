@@ -8,6 +8,7 @@ import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { ScrollProgress } from '../components/ScrollProgress'
 import { TiltCard } from '../components/TiltCard'
+import { HitCircleGame } from '../components/HitCircleGame'
 
 const Scene3D = lazy(() => import('../components/Scene3D'))
 
@@ -57,7 +58,8 @@ export function HomePage() {
 
       {/* Hero */}
       <section id="hero" className="relative min-h-[88svh] flex items-center mb-16">
-        <div className="px-4 sm:px-8 py-24 max-w-5xl mx-auto w-full">
+        <div className="relative px-4 sm:px-8 py-24 max-w-5xl mx-auto w-full">
+          <HitCircleGame />
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <h1

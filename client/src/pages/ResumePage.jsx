@@ -1,3 +1,4 @@
+import { useMemo, useState } from 'react'
 import { Download } from 'lucide-react'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
@@ -5,9 +6,17 @@ import { AnimatedPage } from '../components/AnimatedPage'
 import { LoadingSpinner } from '../components/LoadingSpinner'
 import { ErrorMessage } from '../components/ErrorMessage'
 import { SkillTag } from '../components/SkillTag'
+import { SkillSphere } from '../components/SkillSphere'
+import { CaseStudies } from '../components/CaseStudies'
+import { caseStudies } from '../data/caseStudies'
 
 export function ResumePage() {
   const { data: resume, loading, error } = useFetch(`${API_BASE}/api/resume`)
+  const [active, setActive] = useState(null)
+  const allSkills = useMemo(
+    () => [...new Set([...(resume?.skills || []), ...caseStudies.flatMap(c => c.tech)])],
+    [resume]
+  )
 
   if (loading) return <LoadingSpinner />
   if (error) return <ErrorMessage message={error} />
@@ -85,13 +94,23 @@ export function ResumePage() {
           </section>
         )}
 
+        {/* Case studies */}
+        <section>
+          <div className="flex items-center gap-4 mb-6">
+            <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>Case studies</h2>
+            <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
+          </div>
+          <CaseStudies active={active} />
+        </section>
+
         {/* Skills */}
         <section>
           <div className="flex items-center gap-4 mb-6">
             <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>Skills</h2>
             <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
           </div>
-          <div className="flex flex-wrap gap-2">
+          <SkillSphere skills={allSkills} active={active} onActive={setActive} />
+          <div className="flex flex-wrap gap-2 mt-6">
             {resume.skills.map(skill => (
               <SkillTag key={skill} skill={skill} />
             ))}
