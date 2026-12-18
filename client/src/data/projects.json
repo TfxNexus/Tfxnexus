@@ -215,7 +215,7 @@
   {
     "id": "chess",
     "title": "Chess",
-    "description": "Strategic board game. Live ratings from Chess.com across all time controls.",
+    "description": "Live ratings from Chess.com across all time controls.",
     "category": "Hobbies",
     "subcategory": "Strategy",
     "techStack": [],
@@ -252,7 +252,7 @@
     "id": "static-portfolio",
     "title": "Static Portfolio Site",
     "description": "My first portfolio site, built with plain HTML and CSS.",
-    "category": "Personal Projects",
+    "category": "Projects",
     "subcategory": "Web",
     "techStack": [
       "HTML",
@@ -270,7 +270,7 @@
     "id": "sql-database",
     "title": "SQL Database Project",
     "description": "Backend database built during an internship: tables, views and a connection to a frontend.",
-    "category": "Personal Projects",
+    "category": "Projects",
     "subcategory": "Backend",
     "techStack": [
       "SQL",
@@ -288,7 +288,7 @@
     "id": "portfolio-v2",
     "title": "Portfolio v2 (This Site)",
     "description": "Full-stack portfolio with a React front end, an Express API for live game stats and a Three.js hero.",
-    "category": "Personal Projects",
+    "category": "Projects",
     "subcategory": "Full Stack",
     "techStack": [
       "React",
@@ -310,7 +310,7 @@
     "id": "personal-discord-bot",
     "title": "Personal Discord Bot",
     "description": "A Discord bot built with Node.js and Discord.js to manage server tasks.",
-    "category": "Personal Projects",
+    "category": "Projects",
     "subcategory": "Full Stack",
     "techStack": [
       "Node.js",

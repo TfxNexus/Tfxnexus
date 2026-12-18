@@ -115,7 +115,7 @@ export function HistoryPage() {
     <AnimatedPage>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
         <div className="mb-14">
-          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{'// timeline'}</p>
+          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Timeline</p>
           <h1 className="text-4xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>My history</h1>
           <p style={{ color: 'var(--text-secondary)' }}>From Bangkok to Ho Chi Minh City, and from HTML to full-stack projects.</p>
         </div>

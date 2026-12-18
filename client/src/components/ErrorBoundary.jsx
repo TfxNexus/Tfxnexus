@@ -20,7 +20,7 @@ export class ErrorBoundary extends Component {
       return (
         <div className="max-w-lg mx-auto px-4 py-32 text-center">
           <AlertOctagon size={28} strokeWidth={1.5} style={{ color: 'var(--accent-game)' }} className="mx-auto mb-4" />
-          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{'// error'}</p>
+          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Error</p>
           <h1 className="text-2xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>Something broke</h1>
           <p className="text-sm mb-6" style={{ color: 'var(--text-secondary)' }}>
             This part of the page hit an unexpected error. Try reloading.

@@ -1,23 +1,21 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Gamepad2, Target, Code2, Sparkles, Search } from 'lucide-react'
+import { Gamepad2, Target, Code2, Search } from 'lucide-react'
 import projects from '../data/projects.json'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
 
-const CATEGORY_ORDER = ['Games', 'Hobbies', 'Personal Projects', 'Interests']
+const CATEGORY_ORDER = ['Games', 'Hobbies', 'Projects']
 const CATEGORY_ICONS = {
   Games: Gamepad2,
   Hobbies: Target,
-  'Personal Projects': Code2,
-  Interests: Sparkles,
+  Projects: Code2,
 }
 const SUBCATEGORIES = {
-  Games: ['All', 'Rhythm', 'FPS', 'Battle Royale', 'RPG', 'Strategy', 'Speedrun', 'Action RPG', 'Strategy RPG'],
+  Games: ['All', 'Rhythm', 'FPS', 'Battle Royale', 'RPG', 'Strategy', 'Speedrun', 'Minecraft', 'Action RPG', 'Strategy RPG'],
   Hobbies: ['All'],
-  'Personal Projects': ['All'],
-  Interests: ['All'],
+  Projects: ['All'],
 }
 const PAGE_SIZE = 6
 
@@ -41,9 +39,9 @@ export function ProjectsPage() {
     <AnimatedPage>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
         <div>
-          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{'// projects & games'}</p>
+          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Projects and games</p>
           <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>What I build and play</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Everything I play, build, and care about.</p>
+          <p style={{ color: 'var(--text-secondary)' }}>Games I play, hobbies, and things I've built.</p>
         </div>
 
         {Object.entries(grouped).map(([category, items]) => {

@@ -1,12 +1,11 @@
 import { motion } from 'framer-motion'
-import { Terminal, ExternalLink, Gamepad2, Sparkles, Code2 } from 'lucide-react'
+import { Terminal, ExternalLink, Gamepad2, Code2 } from 'lucide-react'
 import { SkillTag } from './SkillTag'
 import { TiltCard } from './TiltCard'
 
 const categoryIcon = {
   Games: Gamepad2,
-  Interests: Sparkles,
-  'Personal Projects': Code2,
+  Projects: Code2,
 }
 
 export function ProjectCard({ project, index = 0, category }) {
