@@ -7,6 +7,7 @@ import { RouteEffects } from './components/RouteEffects'
 import { LoadingSpinner } from './components/LoadingSpinner'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
 import { HomePage } from './pages/HomePage'
+import { CommandPalette } from './components/CommandPalette'
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })))
@@ -28,6 +29,7 @@ export default function App() {
         Skip to content
       </a>
       <RouteEffects />
+      <CommandPalette />
       <NavBar />
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full">
         <div className="flex gap-6 xl:gap-8 py-0">
