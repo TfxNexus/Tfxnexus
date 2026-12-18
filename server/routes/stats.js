@@ -146,7 +146,7 @@ router.get('/stats/clashroyale', async (req, res) => {
   try {
     const data = await cached('clashroyale:8GC8LR2C', DEFAULT_TTL_MS, async () => {
       const tag = encodeURIComponent('#8GC8LR2C')
-      const r = await fetch(`https://api.clashroyale.com/v1/players/${tag}`, {
+      const r = await fetch(`${process.env.CLASH_ROYALE_API_BASE || 'https://api.clashroyale.com/v1'}/players/${tag}`, {
         headers: {
           Authorization: `Bearer ${process.env.CLASH_ROYALE_API_KEY}`,
           Accept: 'application/json',
@@ -179,7 +179,7 @@ router.get('/stats/clashofclans', async (req, res) => {
   try {
     const data = await cached('clashofclans:89LC00PL8', DEFAULT_TTL_MS, async () => {
       const tag = encodeURIComponent('#89LC00PL8')
-      const r = await fetch(`https://api.clashofclans.com/v1/players/${tag}`, {
+      const r = await fetch(`${process.env.CLASH_OF_CLANS_API_BASE || 'https://api.clashofclans.com/v1'}/players/${tag}`, {
         headers: {
           Authorization: `Bearer ${process.env.CLASH_OF_CLANS_API_KEY}`,
           Accept: 'application/json',

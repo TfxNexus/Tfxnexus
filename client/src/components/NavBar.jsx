@@ -23,7 +23,7 @@ export function NavBar() {
   return (
     <nav
       className="sticky top-0 z-50 backdrop-blur-md border-b"
-      style={{ background: 'rgba(11,11,15,0.55)', borderColor: 'var(--border-hairline)' }}
+      style={{ background: 'var(--glass)', borderColor: 'var(--border-hairline)' }}
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
 

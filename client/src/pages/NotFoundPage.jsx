@@ -9,7 +9,7 @@ export function NotFoundPage() {
       <Link
         to="/"
         className="inline-block px-6 py-3 font-mono-label text-xs transition-colors duration-150"
-        style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
+        style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
       >
         Back to home
       </Link>

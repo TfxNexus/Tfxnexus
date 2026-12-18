@@ -62,7 +62,7 @@ export function HitCircleGame() {
   return (
     <div
       className="hidden xl:block absolute right-8 top-1/2 -translate-y-1/2 w-[300px] h-[320px] border backdrop-blur-sm"
-      style={{ borderColor: 'var(--border-hairline-strong)', background: 'rgba(11,11,15,0.45)' }}
+      style={{ borderColor: 'var(--border-hairline-strong)', background: 'var(--glass)' }}
     >
       <div className="absolute top-0 inset-x-0 flex justify-between px-3 py-2 font-mono-label text-xs" style={{ color: 'var(--text-secondary)' }}>
         <span>{score.toLocaleString()}</span>
@@ -77,7 +77,7 @@ export function HitCircleGame() {
           aria-label="Hit circle"
           onPointerDown={e => hit(c, e)}
           className="absolute w-14 h-14 -ml-7 -mt-7 rounded-full border-2 flex items-center justify-center"
-          style={{ left: `${c.x}%`, top: `${c.y}%`, borderColor: 'var(--accent-dev)', background: 'rgba(91,140,255,0.18)' }}
+          style={{ left: `${c.x}%`, top: `${c.y}%`, borderColor: 'var(--accent-dev)', background: 'var(--accent-dev-dim)' }}
         >
           <span
             className="absolute inset-0 rounded-full border-2 pointer-events-none"
@@ -103,7 +103,7 @@ export function HitCircleGame() {
             type="button"
             onClick={start}
             className="px-5 py-2.5 font-mono-label text-xs"
-            style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
+            style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
           >
             {phase === 'done' ? 'Play again' : 'Play 20s round'}
           </button>

@@ -29,7 +29,7 @@ export function ResumePage() {
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center gap-2 px-5 py-2.5 font-mono-label text-xs transition-colors duration-150"
-            style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
+            style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
           >
             <Download size={14} strokeWidth={2} /> Download PDF
           </a>

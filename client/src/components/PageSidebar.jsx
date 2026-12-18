@@ -1,41 +1,60 @@
-import { NavLink } from 'react-router-dom'
-import { Home, User, Gamepad2, FileText, Clock, Terminal, Video, Music } from 'lucide-react'
-
-const navItems = [
-  { to: '/', label: 'Home', Icon: Home },
-  { to: '/about', label: 'About', Icon: User },
-  { to: '/projects', label: 'Projects', Icon: Gamepad2 },
-  { to: '/resume', label: 'Resume', Icon: FileText },
-  { to: '/history', label: 'My History', Icon: Clock },
-]
+import { useEffect, useState } from 'react'
+import { Terminal, Video, Music, Mail, Download } from 'lucide-react'
+import profile from '../data/profile.json'
 
 const links = [
   { label: 'GitHub', href: 'https://github.com/TfxNexus', Icon: Terminal },
   { label: 'YouTube', href: 'https://www.youtube.com/@TfxNexusOsu', Icon: Video },
-  { label: 'osu! Profile', href: 'https://osu.ppy.sh/users/Tfx%20Nexus', Icon: Music },
+  { label: 'osu! profile', href: 'https://osu.ppy.sh/users/Tfx%20Nexus', Icon: Music },
 ]
 
-export function LeftSidebar() {
+const card = { borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }
+
+function useVietnamTime() {
+  const fmt = () => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date())
+  const [time, setTime] = useState(fmt)
+  useEffect(() => {
+    const id = setInterval(() => setTime(fmt()), 30000)
+    return () => clearInterval(id)
+  }, [])
+  return time
+}
+
+// A tiny osu! playfield: three circles joined by a slider path
+function PlayfieldArt() {
+  const dots = [[38, 104, 1, '--accent-dev'], [100, 48, 2, '--accent-game'], [162, 86, 3, '--accent-dev']]
   return (
-    <aside className="hidden xl:flex flex-col gap-4 w-52 flex-shrink-0 pt-8">
-      <div className="border" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
-        <p className="font-mono-label text-xs px-4 pt-4 pb-3" style={{ color: 'var(--text-muted)' }}>Navigation</p>
-        <nav className="flex flex-col pb-2">
-          {navItems.map(({ to, label, Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={to === '/'}
-              className="flex items-center gap-2.5 px-4 py-2 text-sm transition-colors duration-150"
-              style={({ isActive }) => ({
-                color: isActive ? 'var(--accent-dev)' : 'var(--text-secondary)',
-              })}
-            >
-              <Icon size={15} strokeWidth={1.75} />
-              <span>{label}</span>
-            </NavLink>
-          ))}
-        </nav>
+    <svg viewBox="0 0 200 140" className="w-full" aria-hidden="true">
+      <path d="M38 104 C 66 36, 128 30, 162 86" fill="none" stroke="var(--accent-game)" strokeWidth="2.5" strokeDasharray="2 7" strokeLinecap="round" opacity="0.6" />
+      {dots.map(([x, y, n, c]) => (
+        <g key={n}>
+          <circle cx={x} cy={y} r="30" fill="none" stroke={`var(${c})`} strokeWidth="1.5" opacity="0.45" />
+          <circle cx={x} cy={y} r="16" fill={`var(${c})`} fillOpacity="0.15" stroke={`var(${c})`} strokeWidth="2.5" />
+          <text x={x} y={y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={`var(${c})`}>{n}</text>
+        </g>
+      ))}
+    </svg>
+  )
+}
+
+export function LeftSidebar() {
+  const time = useVietnamTime()
+  return (
+    <aside className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
+      <div className="border p-4" style={card}>
+        <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Right now</p>
+        <ul className="space-y-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
+          <li className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full" style={{ background: 'var(--accent-dev)' }} />
+            Open to internships
+          </li>
+          <li>Studying IT at RMIT</li>
+          <li>Ho Chi Minh City, {time}</li>
+        </ul>
+      </div>
+      <div className="border p-4" style={card}>
+        <PlayfieldArt />
+        <p className="font-mono-label text-xs mt-2 text-center" style={{ color: 'var(--text-muted)' }}>osu! since 2018</p>
       </div>
     </aside>
   )
@@ -43,11 +62,10 @@ export function LeftSidebar() {
 
 export function RightSidebar() {
   return (
-    <aside className="hidden xl:flex flex-col gap-4 w-52 flex-shrink-0 pt-8">
-      {/* Profile */}
-      <div className="border p-4 flex flex-col items-center text-center gap-2" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
+    <aside className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
+      <div className="border p-4 flex flex-col items-center text-center gap-3" style={card}>
         <div
-          className="w-12 h-12 flex items-center justify-center text-sm font-bold border"
+          className="w-16 h-16 flex items-center justify-center text-lg font-bold border"
           style={{ borderColor: 'var(--accent-dev-dim)', color: 'var(--accent-dev)' }}
         >
           JT
@@ -56,21 +74,27 @@ export function RightSidebar() {
           <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>Johnny Tran</p>
           <p className="font-mono-label text-xs mt-0.5" style={{ color: 'var(--text-muted)' }}>@TfxNexus</p>
         </div>
+        <a
+          href={`mailto:${profile.contact.email}`}
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 font-mono-label text-xs"
+          style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
+        >
+          <Mail size={13} /> Email me
+        </a>
+        <a
+          href="/resume.pdf"
+          download="Johnny_Tran_Resume.pdf"
+          className="w-full flex items-center justify-center gap-2 px-3 py-2 font-mono-label text-xs border"
+          style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}
+        >
+          <Download size={13} /> Resume PDF
+        </a>
       </div>
-
-      {/* Links */}
-      <div className="border p-4" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
+      <div className="border p-4" style={card}>
         <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Links</p>
         <div className="flex flex-col gap-2.5">
           {links.map(({ label, href, Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2.5 text-xs transition-colors"
-              style={{ color: 'var(--text-secondary)' }}
-            >
+            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
               <Icon size={14} strokeWidth={1.75} />
               {label}
             </a>

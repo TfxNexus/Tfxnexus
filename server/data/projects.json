@@ -13,8 +13,66 @@
     "themeColor": "#FF66AA",
     "stats": {
       "live": true,
-      "type": "osu"
+      "type": "osu",
+      "fallback": [
+        {
+          "label": "Global rank",
+          "value": "#3,022"
+        },
+        {
+          "label": "Country rank",
+          "value": "#31"
+        },
+        {
+          "label": "PP",
+          "value": "11,808pp"
+        },
+        {
+          "label": "Accuracy",
+          "value": "99.12%"
+        }
+      ]
     },
+    "characterImage": null
+  },
+  {
+    "id": "valorant",
+    "title": "Valorant",
+    "description": "Tactical 5v5 shooter by Riot Games.",
+    "category": "Games",
+    "subcategory": "Shooter",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://playvalorant.com",
+    "imageUrl": "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt3f072336e3f3ade4/63096d7be4a8c30e088e7720/Valorant_2022_E5A2_PlayVALORANT_ContentStackThumbnail_1200x625_MB01.jpg",
+    "bgImage": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
+    "themeColor": "#FF4655",
+    "stats": {
+      "live": false,
+      "label": "Tag",
+      "value": "TfxNexus#6969"
+    },
+    "rankLabel": "Peak Rank",
+    "characterImage": null
+  },
+  {
+    "id": "fortnite",
+    "title": "Fortnite",
+    "description": "Battle royale with building. Reached Unreal, the top rank in Ranked.",
+    "category": "Games",
+    "subcategory": "Shooter",
+    "techStack": [],
+    "repoUrl": null,
+    "liveUrl": "https://www.fortnite.com",
+    "imageUrl": "https://cdn2.unrealengine.com/fortnite-chapter-4-season-4-key-art-1920x1080-d0e5e3b7c0b0.jpg",
+    "bgImage": "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=600&q=80",
+    "themeColor": "#00D4FF",
+    "stats": {
+      "live": false,
+      "label": "Peak Rank",
+      "value": "Unreal"
+    },
+    "rankLabel": "Unreal",
     "characterImage": null
   },
   {
@@ -36,43 +94,22 @@
     "characterImage": null
   },
   {
-    "id": "valorant",
-    "title": "Valorant",
-    "description": "Tactical 5v5 shooter by Riot Games.",
+    "id": "minecraft",
+    "title": "Minecraft Speedrun",
+    "description": "Competitive Minecraft speedrunning. Ranked community Gold II with a PB of 13:41.",
     "category": "Games",
-    "subcategory": "FPS",
+    "subcategory": "Minecraft",
     "techStack": [],
     "repoUrl": null,
-    "liveUrl": "https://playvalorant.com",
-    "imageUrl": "https://images.contentstack.io/v3/assets/bltb6530b271fddd0b1/blt3f072336e3f3ade4/63096d7be4a8c30e088e7720/Valorant_2022_E5A2_PlayVALORANT_ContentStackThumbnail_1200x625_MB01.jpg",
-    "bgImage": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600&q=80",
-    "themeColor": "#FF4655",
+    "liveUrl": "https://minecraft.net",
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1607513746994-51f730a44832?w=600&q=80",
+    "themeColor": "#84CC16",
     "stats": {
       "live": false,
-      "label": "Tag",
-      "value": "TfxNexus#6969"
+      "label": "Ranked PB",
+      "value": "13:41 (Gold II)"
     },
-    "rankLabel": "Peak Rank",
-    "characterImage": null
-  },
-  {
-    "id": "fortnite",
-    "title": "Fortnite",
-    "description": "Battle royale with building. Reached Unreal, the top rank in Ranked.",
-    "category": "Games",
-    "subcategory": "Battle Royale",
-    "techStack": [],
-    "repoUrl": null,
-    "liveUrl": "https://www.fortnite.com",
-    "imageUrl": "https://cdn2.unrealengine.com/fortnite-chapter-4-season-4-key-art-1920x1080-d0e5e3b7c0b0.jpg",
-    "bgImage": "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=600&q=80",
-    "themeColor": "#00D4FF",
-    "stats": {
-      "live": false,
-      "label": "Peak Rank",
-      "value": "Unreal"
-    },
-    "rankLabel": "Unreal",
     "characterImage": null
   },
   {
@@ -120,7 +157,7 @@
     "title": "Zenless Zone Zero",
     "description": "Action RPG in a post-apocalyptic urban world. Inter-Knot Level 60, Miyabi main.",
     "category": "Games",
-    "subcategory": "Action RPG",
+    "subcategory": "RPG",
     "techStack": [],
     "repoUrl": null,
     "liveUrl": "https://zenless.hoyoverse.com",
@@ -140,7 +177,7 @@
     "title": "Arknights: Endfield",
     "description": "3D action strategy RPG. Level 59 with Perlica as my favourite operator.",
     "category": "Games",
-    "subcategory": "Strategy RPG",
+    "subcategory": "RPG",
     "techStack": [],
     "repoUrl": null,
     "liveUrl": "https://endfield.arknights.global",
@@ -194,25 +231,6 @@
     "characterImage": null
   },
   {
-    "id": "minecraft",
-    "title": "Minecraft Speedrun",
-    "description": "Competitive Minecraft speedrunning. Ranked community Gold II with a PB of 13:41.",
-    "category": "Games",
-    "subcategory": "Speedrun",
-    "techStack": [],
-    "repoUrl": null,
-    "liveUrl": "https://minecraft.net",
-    "imageUrl": null,
-    "bgImage": "https://images.unsplash.com/photo-1607513746994-51f730a44832?w=600&q=80",
-    "themeColor": "#84CC16",
-    "stats": {
-      "live": false,
-      "label": "Ranked PB",
-      "value": "13:41 (Gold II)"
-    },
-    "characterImage": null
-  },
-  {
     "id": "chess",
     "title": "Chess",
     "description": "Live ratings from Chess.com across all time controls.",
@@ -226,7 +244,21 @@
     "themeColor": "#D4AF37",
     "stats": {
       "live": true,
-      "type": "chess"
+      "type": "chess",
+      "fallback": [
+        {
+          "label": "Rapid",
+          "value": "1800"
+        },
+        {
+          "label": "Blitz",
+          "value": "1700"
+        },
+        {
+          "label": "Bullet",
+          "value": "2100"
+        }
+      ]
     },
     "characterImage": null
   },
@@ -244,44 +276,14 @@
     "themeColor": "#FF0000",
     "stats": {
       "live": true,
-      "type": "youtube"
+      "type": "youtube",
+      "fallback": [
+        {
+          "label": "Subscribers",
+          "value": "1.4K"
+        }
+      ]
     },
-    "characterImage": null
-  },
-  {
-    "id": "static-portfolio",
-    "title": "Static Portfolio Site",
-    "description": "My first portfolio site, built with plain HTML and CSS.",
-    "category": "Projects",
-    "subcategory": "Web",
-    "techStack": [
-      "HTML",
-      "CSS"
-    ],
-    "repoUrl": "https://github.com/TfxNexus",
-    "liveUrl": null,
-    "imageUrl": null,
-    "bgImage": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80",
-    "themeColor": "#8B5CF6",
-    "stats": null,
-    "characterImage": null
-  },
-  {
-    "id": "sql-database",
-    "title": "SQL Database Project",
-    "description": "Backend database built during an internship: tables, views and a connection to a frontend.",
-    "category": "Projects",
-    "subcategory": "Backend",
-    "techStack": [
-      "SQL",
-      "Java"
-    ],
-    "repoUrl": null,
-    "liveUrl": null,
-    "imageUrl": null,
-    "bgImage": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&q=80",
-    "themeColor": "#06B6D4",
-    "stats": null,
     "characterImage": null
   },
   {
@@ -298,13 +300,14 @@
       "Three.js",
       "Express"
     ],
-    "repoUrl": "https://github.com/TfxNexus",
+    "repoUrl": null,
     "liveUrl": "https://tfxnexus.vercel.app",
     "imageUrl": null,
     "bgImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",
     "themeColor": "#8B5CF6",
     "stats": null,
-    "characterImage": null
+    "characterImage": null,
+    "private": true
   },
   {
     "id": "personal-discord-bot",
@@ -316,10 +319,47 @@
       "Node.js",
       "Discord.js"
     ],
-    "repoUrl": "https://github.com/nexus-discord-bot",
+    "repoUrl": null,
     "liveUrl": null,
     "imageUrl": null,
     "bgImage": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",
+    "themeColor": "#8B5CF6",
+    "stats": null,
+    "characterImage": null,
+    "private": true
+  },
+  {
+    "id": "sql-database",
+    "title": "SQL backend project",
+    "description": "Backend database built with a friend: tables, views and a connection to a frontend.",
+    "category": "Projects",
+    "subcategory": "Backend",
+    "techStack": [
+      "SQL",
+      "Java"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?w=600&q=80",
+    "themeColor": "#06B6D4",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "static-portfolio",
+    "title": "Static Portfolio Site",
+    "description": "My first portfolio site, built with plain HTML and CSS.",
+    "category": "Projects",
+    "subcategory": "Web",
+    "techStack": [
+      "HTML",
+      "CSS"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": null,
+    "bgImage": "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80",
     "themeColor": "#8B5CF6",
     "stats": null,
     "characterImage": null

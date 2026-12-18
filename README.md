@@ -18,7 +18,7 @@
 I'm a **web and games developer** and RMIT student. Born in Bangkok 🇹🇭, raised in Vietnam 🇻🇳, I'm currently studying at **RMIT University** with a **50% merit scholarship** - recognition that motivates me to keep pushing my limits.
 
 - 🎓 **RMIT University** - Bachelor's in IT (March 2025 - Present)
-- 💼 **Backend Intern** - Worked on SQL for a backend system (tables and views) and connecting it to a frontend
+- 💻 **Backend project** - Built a SQL database with a friend: tables, views and a frontend connection
 - 🎮 **Competitive Gamer** - osu!, Fortnite (Unreal rank), Chess.com
 - 📺 **Content Creator** - 1,000+ subscribers on YouTube sharing osu! gameplay
 

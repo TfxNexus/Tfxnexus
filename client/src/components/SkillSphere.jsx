@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 
-const R = 135
+const R_MAX = 135
 
 // Drag to spin. Hover or focus a skill to highlight the projects that use it.
 export function SkillSphere({ skills, active, onActive }) {
@@ -13,10 +13,15 @@ export function SkillSphere({ skills, active, onActive }) {
 
   const st = useRef({ ax: 0.35, ay: 0, vx: 0, vy: 0.005, drag: false, hover: false, lx: 0, ly: 0 })
   const els = useRef([])
+  const boxRef = useRef(null)
 
   useEffect(() => {
     const base = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.005
     let raf
+    let R = R_MAX
+    const fit = () => { R = Math.max(70, Math.min(R_MAX, (boxRef.current?.clientWidth ?? 420) / 2 - 56)) }
+    fit()
+    window.addEventListener('resize', fit)
     const tick = () => {
       const s = st.current
       if (!s.drag) {
@@ -41,7 +46,7 @@ export function SkillSphere({ skills, active, onActive }) {
       raf = requestAnimationFrame(tick)
     }
     tick()
-    return () => cancelAnimationFrame(raf)
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', fit) }
   }, [pts])
 
   const down = e => {
@@ -61,6 +66,7 @@ export function SkillSphere({ skills, active, onActive }) {
 
   return (
     <div
+      ref={boxRef}
       role="group"
       aria-label="Skills. Drag to rotate, hover a skill to see related projects."
       className="relative mx-auto select-none cursor-grab active:cursor-grabbing"
@@ -76,8 +82,8 @@ export function SkillSphere({ skills, active, onActive }) {
           onFocus={() => hover(p.skill)} onBlur={() => hover(null)}
           className="absolute left-1/2 top-1/2 px-2.5 py-1 font-mono-label text-xs border rounded-sm whitespace-nowrap"
           style={{
-            color: active === p.skill ? '#0B0B0F' : 'var(--accent-dev)',
-            background: active === p.skill ? 'var(--accent-dev)' : 'rgba(11,11,15,0.7)',
+            color: active === p.skill ? 'var(--on-accent)' : 'var(--accent-dev)',
+            background: active === p.skill ? 'var(--accent-dev)' : 'var(--glass)',
             borderColor: 'var(--accent-dev-dim)',
           }}
         >
