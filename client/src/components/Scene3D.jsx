@@ -1,10 +1,14 @@
 import { useMemo, useRef } from 'react'
-import { Canvas, useFrame } from '@react-three/fiber'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useScroll } from 'framer-motion'
 import * as THREE from 'three'
 
-const COUNT = 72
+const COUNT = 34
 const DEPTH = 150
+const FOV = 62
+const TAN = Math.tan((FOV / 2) * Math.PI / 180)
+const REF = 22 // distance at which rings sit at the screen edge
+const CONTENT_PX = 512 // half width of the page's text column (max-w-5xl)
 const BLUE = new THREE.Color('#5B8CFF')
 const RED = new THREE.Color('#FF3357')
 const dummy = new THREE.Object3D()
@@ -30,20 +34,29 @@ function Tunnel({ reduced }) {
   const hitRef = useRef()
   const approachRef = useRef()
 
+  const size = useThree(st => st.size)
+  const aspect = size.width / size.height
+  // Fraction of the half-screen taken by the text column; rings stay outside it
+  const contentFrac = Math.min(1, CONTENT_PX / (size.width / 2))
+  const narrow = contentFrac > 0.8
+
+  // Evenly spaced in depth, alternating left and right, y spread with the golden
+  // ratio so no two rings stack or overlap
   const rings = useMemo(() => {
     const rand = rng(2006)
     return Array.from({ length: COUNT }, (_, i) => {
-      const angle = rand() * Math.PI * 2
-      const radius = 6 + rand() * 9 // keeps the centre clear for page content
+      const side = i % 2 ? 1 : -1
+      const f = 0.85 + rand() * 0.3
+      const yf = (((i * 0.618) % 1) - 0.5) * 1.5
       return {
-        x: Math.cos(angle) * radius,
-        y: Math.sin(angle) * radius * 0.65,
+        x: side * f * TAN * REF * aspect,
+        y: yf * TAN * REF,
         z: -(i / COUNT) * DEPTH,
-        size: 0.9 + rand() * 1.1,
+        size: 0.7 + rand() * 0.5,
         phase: rand() * 4,
       }
     })
-  }, [])
+  }, [aspect])
 
   useFrame((state) => {
     const p = scrollYProgress.get()
@@ -51,31 +64,36 @@ function Tunnel({ reduced }) {
 
     // Fly forward with scroll, drift toward the pointer
     const targetZ = 4 - p * (DEPTH - 12)
-    cam.position.z += (targetZ - cam.position.z) * 0.07
-    cam.position.x += (state.pointer.x * 1.8 - cam.position.x) * 0.04
-    cam.position.y += (state.pointer.y * 1.1 - cam.position.y) * 0.04
+    cam.position.z += (targetZ - cam.position.z) * 0.045
+    cam.position.x += (state.pointer.x * 0.7 - cam.position.x) * 0.04
+    cam.position.y += (state.pointer.y * 0.4 - cam.position.y) * 0.04
     cam.lookAt(cam.position.x * 0.3, cam.position.y * 0.3, cam.position.z - 12)
 
     // Blue for the dev sections, red while passing the gaming section
     const red = smooth(0.55, 0.68, p) * (1 - smooth(0.82, 0.95, p))
-    const base = tint.copy(BLUE).lerp(RED, red).clone()
+    const base = new THREE.Color().copy(BLUE).lerp(RED, red)
 
     const t = reduced ? 0 : state.clock.elapsedTime
+    const fadeIn = contentFrac + 0.04
     rings.forEach((r, i) => {
+      // Screen-space position of this ring: hide it near the text column
+      const d = cam.position.z - r.z
+      const frac = Math.abs(r.x - cam.position.x) / (TAN * d * aspect)
+      const vis = d < 3 ? 0 : narrow ? 0.2 : smooth(fadeIn, fadeIn + 0.22, frac)
       dummy.position.set(r.x, r.y, r.z)
       dummy.rotation.set(0, 0, 0)
 
       dummy.scale.setScalar(r.size)
       dummy.updateMatrix()
       hitRef.current.setMatrixAt(i, dummy.matrix)
-      hitRef.current.setColorAt(i, base)
+      hitRef.current.setColorAt(i, tint.copy(base).multiplyScalar(vis))
 
       // Approach ring shrinks onto the hit circle, like osu!
-      const k = (t * 0.55 + r.phase) % 1
+      const k = (t * 0.3 + r.phase) % 1
       dummy.scale.setScalar(r.size * (3 - 2 * k))
       dummy.updateMatrix()
       approachRef.current.setMatrixAt(i, dummy.matrix)
-      approachRef.current.setColorAt(i, tint.copy(base).multiplyScalar(0.1 + 0.9 * k * k))
+      approachRef.current.setColorAt(i, tint.copy(base).multiplyScalar((0.1 + 0.9 * k * k) * vis))
     })
     for (const m of [hitRef.current, approachRef.current]) {
       m.instanceMatrix.needsUpdate = true
@@ -90,7 +108,7 @@ function Tunnel({ reduced }) {
   return (
     <>
       <instancedMesh ref={hitRef} args={[null, null, COUNT]} frustumCulled={false}>
-        <torusGeometry args={[1, 0.05, 8, 72]} />
+        <torusGeometry args={[1, 0.035, 8, 72]} />
         {material}
       </instancedMesh>
       <instancedMesh ref={approachRef} args={[null, null, COUNT]} frustumCulled={false}>
@@ -118,12 +136,12 @@ export default function Scene3D() {
     <div
       aria-hidden="true"
       className="fixed inset-0 pointer-events-none"
-      style={{ zIndex: -1, opacity: 0.85 }}
+      style={{ zIndex: -1, opacity: 0.6 }}
     >
       <Canvas
         dpr={[1, 1.75]}
         frameloop={reduced ? 'demand' : 'always'}
-        camera={{ fov: 62, position: [0, 0, 4], near: 0.1, far: 220 }}
+        camera={{ fov: FOV, position: [0, 0, 4], near: 0.1, far: 220 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
         <fog attach="fog" args={['#0B0B0F', 8, 85]} />
