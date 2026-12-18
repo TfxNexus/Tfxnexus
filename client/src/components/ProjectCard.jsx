@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
-import { Terminal, ExternalLink, Gamepad2, Code2 } from 'lucide-react'
+import { Terminal, ExternalLink, Gamepad2, Code2, Lock } from 'lucide-react'
+import profile from '../data/profile.json'
 import { SkillTag } from './SkillTag'
 import { TiltCard } from './TiltCard'
 
@@ -9,7 +10,7 @@ const categoryIcon = {
 }
 
 export function ProjectCard({ project, index = 0, category }) {
-  const { title, description, techStack, repoUrl, liveUrl, imageUrl } = project
+  const { title, description, techStack, repoUrl, liveUrl, imageUrl, private: isPrivate } = project
   const Icon = categoryIcon[category] || Code2
 
   return (
@@ -64,7 +65,7 @@ export function ProjectCard({ project, index = 0, category }) {
           </div>
         )}
 
-        {(repoUrl || liveUrl) && (
+        {(repoUrl || liveUrl || isPrivate) && (
           <div className="flex gap-4 pt-3 mt-auto border-t" style={{ borderColor: 'var(--border-hairline)' }}>
             {repoUrl && (
               <a
@@ -75,6 +76,16 @@ export function ProjectCard({ project, index = 0, category }) {
                 style={{ color: 'var(--accent-dev)' }}
               >
                 <Terminal size={13} strokeWidth={1.75} /> Source
+              </a>
+            )}
+            {isPrivate && (
+              <a
+                href={`mailto:${profile.contact.email}?subject=${encodeURIComponent('Code access request: ' + title)}`}
+                className="flex items-center gap-1.5 font-mono-label text-xs"
+                style={{ color: 'var(--text-muted)' }}
+                title="The repository is private. Email to request access."
+              >
+                <Lock size={13} strokeWidth={1.75} /> Private repo, request access
               </a>
             )}
             {liveUrl && (

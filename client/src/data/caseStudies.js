@@ -12,6 +12,7 @@ export const caseStudies = [
       'Test and defect tracking in Jira with QAlity',
       'Client presentation with a release recommendation',
     ],
+    flow: ['Test plan', 'Selenium', 'Katalon BDD', 'JMeter', 'Release recommendation'],
     tech: ['Java', 'Selenium', 'Katalon', 'JMeter', 'Jira', 'Maven'],
   },
   {
@@ -27,6 +28,7 @@ export const caseStudies = [
       'CloudFormation for repeatable infrastructure',
       'Container orchestration with Swarm or Kubernetes',
     ],
+    flow: ['Jenkins', 'Docker', 'Ansible', 'CloudFormation', 'Swarm or Kubernetes'],
     tech: ['Jenkins', 'Docker', 'Ansible', 'CloudFormation', 'Kubernetes', 'Django', 'Vue'],
   },
   {
@@ -41,5 +43,18 @@ export const caseStudies = [
       'Issue and meeting-minute driven decisions on GitHub',
     ],
     tech: ['GitHub'],
+  },
+  {
+    id: 'sql-backend',
+    title: 'SQL backend project',
+    context: 'Built with a friend, 2024',
+    summary:
+      'Designed a SQL database for a backend system and worked on connecting it to a frontend application.',
+    highlights: [
+      'Database tables and views',
+      'Connecting the database to a frontend application',
+    ],
+    flow: ['Tables', 'Views', 'Frontend connection'],
+    tech: ['SQL'],
   },
 ]

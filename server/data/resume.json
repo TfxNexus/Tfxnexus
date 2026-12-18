@@ -1,12 +1,5 @@
 {
-  "experience": [
-    {
-      "title": "Backend Intern",
-      "company": "Friend Group",
-      "period": "March 2025 to Present",
-      "description": "Worked on SQL for a backend system, using tables and views. Created a database and worked on connecting it to a frontend application."
-    }
-  ],
+  "experience": [],
   "education": [
     {
       "degree": "Bachelor of Information Technology",

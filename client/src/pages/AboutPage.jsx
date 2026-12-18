@@ -1,12 +1,7 @@
 import { motion } from 'framer-motion'
-import { GraduationCap, Wrench, Mail, Terminal, Code2, Palette, Zap, Coffee, Database } from 'lucide-react'
+import { GraduationCap, Wrench, Mail, Terminal, Code2 } from 'lucide-react'
 import profile from '../data/profile.json'
 import { AnimatedPage } from '../components/AnimatedPage'
-
-const skillIcons = {
-  HTML: Code2, CSS: Palette, JavaScript: Zap, React: Zap,
-  Java: Coffee, SQL: Database,
-}
 
 function SectionLabel({ Icon, children }) {
   return (
@@ -16,6 +11,13 @@ function SectionLabel({ Icon, children }) {
     </div>
   )
 }
+
+const skillGroups = [
+  { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
+  { title: 'Backend and data', items: ['Node.js', 'Express', 'Java', 'SQL'] },
+  { title: 'Tools', items: ['Git', 'Vite', 'Vercel', 'Render'] },
+  { title: 'Testing and DevOps (coursework)', items: ['Selenium', 'Katalon', 'JMeter', 'Jira', 'Jenkins', 'Docker', 'Ansible', 'CloudFormation'] },
+]
 
 export function AboutPage() {
 
@@ -72,23 +74,17 @@ export function AboutPage() {
         {/* Skills */}
         <section>
           <SectionLabel Icon={Wrench}>Skills</SectionLabel>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-px" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
-            {profile.skills.map((skill, i) => {
-              const Icon = skillIcons[skill] || Code2
-              return (
-                <motion.div
-                  key={skill}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05, duration: 0.3 }}
-                  className="flex items-center gap-3 px-4 py-3"
-                  style={{ background: 'var(--bg-raised)' }}
-                >
-                  <Icon size={16} strokeWidth={1.75} style={{ color: 'var(--accent-dev)' }} />
-                  <span className="text-sm font-medium" style={{ color: 'var(--text-primary)' }}>{skill}</span>
-                </motion.div>
-              )
-            })}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            {skillGroups.map(group => (
+              <div key={group.title} className="border p-5" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
+                <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>{group.title}</p>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map(item => (
+                    <span key={item} className="px-2.5 py-1 text-sm border rounded-sm" style={{ borderColor: 'var(--accent-dev-dim)', color: 'var(--text-primary)' }}>{item}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 

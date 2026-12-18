@@ -13,7 +13,7 @@ const CATEGORY_ICONS = {
   Projects: Code2,
 }
 const SUBCATEGORIES = {
-  Games: ['All', 'Rhythm', 'FPS', 'Battle Royale', 'RPG', 'Strategy', 'Speedrun', 'Minecraft', 'Action RPG', 'Strategy RPG'],
+  Games: ['All', 'Rhythm', 'Shooter', 'Minecraft', 'RPG', 'Strategy'],
   Hobbies: ['All'],
   Projects: ['All'],
 }
@@ -85,7 +85,7 @@ export function ProjectsPage() {
                         className="px-3 py-1.5 font-mono-label text-xs border transition-colors duration-150"
                         style={{
                           background: isActive ? 'var(--accent-game)' : 'transparent',
-                          color: isActive ? '#1A0A0E' : 'var(--text-muted)',
+                          color: isActive ? 'var(--on-accent)' : 'var(--text-muted)',
                           borderColor: isActive ? 'var(--accent-game)' : 'var(--border-hairline-strong)',
                         }}
                       >

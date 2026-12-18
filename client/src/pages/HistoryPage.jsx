@@ -44,7 +44,7 @@ const events = [
     Icon: Code2,
   },
   {
-    date: '2022',
+    date: '2023',
     title: 'Reached Fortnite Unreal rank',
     description: 'Reached Unreal, the top rank in Fortnite Ranked.',
     Icon: Trophy,
@@ -57,8 +57,8 @@ const events = [
   },
   {
     date: '2024',
-    title: 'Backend internship',
-    description: 'Worked on a SQL database for a backend system: tables, views and a connection to a frontend.',
+    title: 'Backend project',
+    description: 'Built a SQL database with a friend for a backend project: tables, views and a connection to a frontend.',
     Icon: Database,
   },
   {

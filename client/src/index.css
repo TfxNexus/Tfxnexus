@@ -4,27 +4,62 @@
 @variant dark (&:where(.dark, .dark *));
 
 :root {
-  /* Shared base */
-  --bg: #0B0B0F;
-  --bg-raised: #111116;
-  --border-hairline: #232228;
-  --border-hairline-strong: #2E2D33;
-  --text-primary: #E8E6E1;
-  --text-secondary: #A6A49C;
-  --text-muted: #6B6A66;
+  color-scheme: light;
+  --bg: #F7F4FA;
+  --bg-raised: #FFFFFF;
+  --border-hairline: #E4DEEB;
+  --border-hairline-strong: #CFC6DA;
+  --text-primary: #1D1826;
+  --text-secondary: #4F485C;
+  --text-muted: #7A7288;
+  --on-accent: #FFFFFF;
+  --glass: rgba(247, 244, 250, 0.72);
 
-  /* Dev register — precise, cold */
-  --accent-dev: #5B8CFF;
-  --accent-dev-dim: #5B8CFF33;
+  /* Dev register */
+  --accent-dev: #3550D6;
+  --accent-dev-dim: rgba(53, 80, 214, 0.16);
 
-  /* Gaming register — manga spot color */
-  --accent-game: #FF3357;
-  --accent-game-dim: #FF335733;
-  --accent-game-bg: #16121A;
-  --accent-game-border: #3A1620;
+  /* Gaming register, osu! pink */
+  --accent-game: #D62C7E;
+  --accent-game-dim: rgba(214, 44, 126, 0.16);
+  --accent-game-bg: #FFF1F7;
+  --accent-game-border: #F2C6DA;
+  --game-title: #2B0F1E;
+  --game-text: #6B4658;
+  --game-label: #B02468;
+  --game-muted: #8A6A7B;
+  --game-overlay: rgba(214, 44, 126, 0.06);
+  --halftone: #F6D7E5;
 
   --font-display: 'Bricolage Grotesque', sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #110E16;
+  --bg-raised: #19151F;
+  --border-hairline: #2A2433;
+  --border-hairline-strong: #3A3346;
+  --text-primary: #F2EEF6;
+  --text-secondary: #B3ACBD;
+  --text-muted: #7E778A;
+  --on-accent: #110E16;
+  --glass: rgba(17, 14, 22, 0.6);
+
+  --accent-dev: #8FA8FF;
+  --accent-dev-dim: rgba(143, 168, 255, 0.22);
+
+  --accent-game: #FF66AA;
+  --accent-game-dim: rgba(255, 102, 170, 0.22);
+  --accent-game-bg: #1D1422;
+  --accent-game-border: #46223A;
+  --game-title: #FFFFFF;
+  --game-text: #D6BBC9;
+  --game-label: #F08CB8;
+  --game-muted: #9C8294;
+  --game-overlay: rgba(0, 0, 0, 0.25);
+  --halftone: #32182A;
 }
 
 @layer base {
@@ -68,7 +103,7 @@
   }
 
   .halftone-bg {
-    background-image: radial-gradient(circle, #2A0F17 1px, transparent 1px);
+    background-image: radial-gradient(circle, var(--halftone) 1px, transparent 1px);
     background-size: 14px 14px;
   }
 }

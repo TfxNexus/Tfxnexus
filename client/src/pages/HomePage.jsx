@@ -58,7 +58,7 @@ export function HomePage() {
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <h1
               className="text-6xl sm:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tight mb-8"
-              style={{ color: 'var(--text-primary)', textShadow: '0 0 60px var(--accent-dev-dim)' }}
+              style={{ color: 'var(--text-primary)' }}
             >
               {profile.name.split(' ').map(word => (
                 <span key={word} className="block">{word}</span>
@@ -77,28 +77,28 @@ export function HomePage() {
               <Link
                 to="/projects"
                 className="px-6 py-3.5 rounded-sm font-medium transition-shadow hover:shadow-[0_0_32px_var(--accent-dev-dim)]"
-                style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
+                style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
               >
                 View projects
               </Link>
               <Link
                 to="/resume"
                 className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors hover:border-[var(--accent-dev)]"
-                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'rgba(11,11,15,0.4)' }}
+                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--glass)' }}
               >
                 View resume
               </Link>
               <a
                 href={`mailto:${profile.contact.email}`}
                 className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors hover:border-[var(--accent-dev)]"
-                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'rgba(11,11,15,0.4)' }}
+                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--glass)' }}
               >
                 Get in touch
               </a>
               <Link
                 to="/history"
                 className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors"
-                style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)', background: 'rgba(11,11,15,0.4)' }}
+                style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)', background: 'var(--glass)' }}
               >
                 My history
               </Link>
@@ -117,7 +117,7 @@ export function HomePage() {
             >
               <TiltCard
                 className="px-4 py-5 border backdrop-blur-md"
-                style={{ background: 'rgba(17,17,22,0.6)', borderColor: 'var(--border-hairline-strong)' }}
+                style={{ background: 'var(--glass)', borderColor: 'var(--border-hairline-strong)' }}
               >
                 <div className="flex items-center gap-2 mb-1.5" style={{ transform: 'translateZ(24px)' }}>
                   <Icon size={14} style={{ color: 'var(--accent-dev)' }} strokeWidth={1.75} />
@@ -162,8 +162,7 @@ export function HomePage() {
             </h2>
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
               I started with HTML and CSS because I wanted to build things from scratch. Since then
-              I've moved on to React, Node and SQL, and worked on a backend internship, group
-              projects at RMIT, and this site.
+              I've moved on to React, Node and SQL, and built a backend database project with a friend, worked on group projects at RMIT, and made this site.
             </p>
           </SlideSection>
         </div>
@@ -191,11 +190,11 @@ export function HomePage() {
             <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-game)' }}>Beyond the code</p>
             <h2
               className="text-3xl sm:text-4xl font-bold italic mb-4"
-              style={{ color: '#FFFFFF', textShadow: '2px 2px 0 var(--accent-game)' }}
+              style={{ color: 'var(--game-title)', textShadow: '2px 2px 0 var(--accent-game)' }}
             >
               Competitive gaming
             </h2>
-            <p className="leading-relaxed mb-6 max-w-2xl" style={{ color: '#C7A9AF' }}>
+            <p className="leading-relaxed mb-6 max-w-2xl" style={{ color: 'var(--game-text)' }}>
               I've played osu! competitively since 2018, and it taught me to practise deliberately and
               stay calm under pressure. Live stats for osu!, Valorant, Fortnite and more are on
               the{' '}
@@ -203,7 +202,7 @@ export function HomePage() {
             </p>
             <div className="flex flex-wrap gap-2 font-mono-label text-xs">
               {['osu!', 'Valorant', 'Fortnite'].map(tag => (
-                <span key={tag} className="panel-clip-sm px-3 py-1" style={{ background: 'var(--accent-game)', color: '#4A1B0C' }}>
+                <span key={tag} className="panel-clip-sm px-3 py-1" style={{ background: 'var(--accent-game)', color: 'var(--on-accent)' }}>
                   {tag}
                 </span>
               ))}
@@ -226,7 +225,7 @@ export function HomePage() {
               <a
                 href={`mailto:${profile.contact.email}`}
                 className="px-5 py-3 font-medium"
-                style={{ background: 'var(--accent-dev)', color: '#0B0B0F' }}
+                style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
               >
                 Get in touch
               </a>

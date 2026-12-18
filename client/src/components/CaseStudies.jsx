@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import { TiltCard } from './TiltCard'
 import { caseStudies } from '../data/caseStudies'
 
@@ -25,6 +26,16 @@ export function CaseStudies({ active }) {
               </span>
             </div>
             <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{study.summary}</p>
+            {study.flow && (
+              <div className="flex flex-wrap items-center gap-1.5 mb-4" aria-label="Stages">
+                {study.flow.map((step, i) => (
+                  <Fragment key={step}>
+                    {i > 0 && <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>→</span>}
+                    <span className="px-2.5 py-1 text-xs border" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--bg)' }}>{step}</span>
+                  </Fragment>
+                ))}
+              </div>
+            )}
             <ul className="text-sm space-y-1 mb-4 list-disc pl-5" style={{ color: 'var(--text-secondary)' }}>
               {study.highlights.map(h => <li key={h}>{h}</li>)}
             </ul>
@@ -34,8 +45,8 @@ export function CaseStudies({ active }) {
                   key={t}
                   className="px-2 py-0.5 font-mono-label text-xs border rounded-sm"
                   style={{
-                    color: t === active ? '#0B0B0F' : 'var(--accent-dev)',
-                    background: t === active ? 'var(--accent-dev)' : 'rgba(91,140,255,0.06)',
+                    color: t === active ? 'var(--on-accent)' : 'var(--accent-dev)',
+                    background: t === active ? 'var(--accent-dev)' : 'transparent',
                     borderColor: 'var(--accent-dev-dim)',
                   }}
                 >

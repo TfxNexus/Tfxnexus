@@ -98,7 +98,7 @@ export function CommandPalette() {
               className="px-4 py-2.5 text-sm cursor-pointer"
               style={{
                 color: i === index ? 'var(--text-primary)' : 'var(--text-secondary)',
-                background: i === index ? 'rgba(91,140,255,0.14)' : 'transparent',
+                background: i === index ? 'var(--accent-dev-dim)' : 'transparent',
               }}
             >
               {item.label}
