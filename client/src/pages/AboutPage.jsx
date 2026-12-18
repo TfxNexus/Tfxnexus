@@ -1,10 +1,7 @@
 import { motion } from 'framer-motion'
 import { GraduationCap, Wrench, Mail, Terminal, Code2, Palette, Zap, Coffee, Database } from 'lucide-react'
-import { useFetch } from '../hooks/useFetch'
-import { API_BASE } from '../lib/apiBase'
+import profile from '../data/profile.json'
 import { AnimatedPage } from '../components/AnimatedPage'
-import { LoadingSpinner } from '../components/LoadingSpinner'
-import { ErrorMessage } from '../components/ErrorMessage'
 
 const skillIcons = {
   HTML: Code2, CSS: Palette, JavaScript: Zap, React: Zap,
@@ -21,10 +18,7 @@ function SectionLabel({ Icon, children }) {
 }
 
 export function AboutPage() {
-  const { data: profile, loading, error } = useFetch(`${API_BASE}/api/profile`)
 
-  if (loading) return <LoadingSpinner />
-  if (error) return <ErrorMessage message={error} />
 
   return (
     <AnimatedPage>
@@ -68,9 +62,7 @@ export function AboutPage() {
                 </p>
                 <h3 className="text-xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>50% Merit Scholarship, RMIT University</h3>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  Awarded a 50% merit scholarship at RMIT University, recognising academic excellence
-                  and commitment to the field of technology. This achievement drives me to keep
-                  pushing my limits every day.
+                  I started at RMIT University in March 2025 on a 50% merit scholarship.
                 </p>
               </div>
             </div>

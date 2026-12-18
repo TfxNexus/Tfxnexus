@@ -1,0 +1,21 @@
+{
+  "name": "Johnny Tran",
+  "tagline": "Aspiring Web & Games Developer",
+  "bio": "I'm Johnny, a student at RMIT building web apps and games, mostly in React, Node and SQL. I'm looking for an internship.",
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Express",
+    "Tailwind CSS",
+    "Java",
+    "SQL",
+    "Git"
+  ],
+  "contact": {
+    "email": "lancercrusher2@gmail.com",
+    "github": "https://github.com/TfxNexus"
+  }
+}

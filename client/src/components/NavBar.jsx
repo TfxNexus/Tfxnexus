@@ -51,6 +51,15 @@ export function NavBar() {
               {label}
             </NavLink>
           ))}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new Event('open-palette'))}
+            aria-label="Open command palette"
+            className="px-2 py-1 border text-xs"
+            style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-muted)' }}
+          >
+            {/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'}
+          </button>
           <DarkModeToggle />
         </div>
 

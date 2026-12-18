@@ -3,10 +3,27 @@
     {
       "title": "Backend Intern",
       "company": "Friend Group",
-      "period": "March 2025 – Present",
-      "description": "Worked on SQL for the backend using tables and views. Created a database and attempted to connect it to a frontend application."
+      "period": "March 2025 to Present",
+      "description": "Worked on SQL for a backend system, using tables and views. Created a database and worked on connecting it to a frontend application."
     }
   ],
-  "education": [],
-  "skills": ["HTML", "CSS", "JavaScript", "React", "Java", "SQL"]
+  "education": [
+    {
+      "degree": "Bachelor of Information Technology",
+      "institution": "RMIT University",
+      "period": "March 2025 to Present"
+    }
+  ],
+  "skills": [
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React",
+    "Node.js",
+    "Express",
+    "Tailwind CSS",
+    "Java",
+    "SQL",
+    "Git"
+  ]
 }

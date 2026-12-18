@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
 
 export function ScrollProgress({ sections }) {

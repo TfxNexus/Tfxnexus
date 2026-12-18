@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Gamepad2 } from 'lucide-react'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
+import { TiltCard } from './TiltCard'
 
 function LiveBadge() {
   return (
@@ -137,9 +138,14 @@ export function GameCard({ project, index = 0 }) {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
       transition={{ duration: 0.3, delay: index * 0.06, ease: 'easeOut' }}
-      className="relative panel-clip halftone-bg border flex flex-col h-full group"
-      style={{ background: 'var(--accent-game-bg)', borderColor: 'var(--accent-game-border)' }}
+      className="h-full"
+      style={{ perspective: 1000 }}
     >
+      <TiltCard
+        max={6}
+        className="panel-clip halftone-bg border flex flex-col h-full group"
+        style={{ background: 'var(--accent-game-bg)', borderColor: 'var(--accent-game-border)' }}
+      >
       {/* Top accent line */}
       <div className="h-1 w-full" style={{ background: 'var(--accent-game)' }} />
 
@@ -193,6 +199,7 @@ export function GameCard({ project, index = 0 }) {
 
         <LiveStats stats={stats} />
       </div>
+      </TiltCard>
     </motion.div>
   )
 }

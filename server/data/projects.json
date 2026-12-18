@@ -2,7 +2,7 @@
   {
     "id": "osu",
     "title": "osu!",
-    "description": "Competitive rhythm game. My main game and biggest passion. Peak rank tracked live.",
+    "description": "My main game, played competitively since 2018. Live rank and stats.",
     "category": "Games",
     "subcategory": "Rhythm",
     "techStack": [],
@@ -15,7 +15,6 @@
       "live": true,
       "type": "osu"
     },
-    "rankBadge": "https://osu.ppy.sh/images/badges/supporter-2.png",
     "characterImage": null
   },
   {
@@ -39,7 +38,7 @@
   {
     "id": "valorant",
     "title": "Valorant",
-    "description": "Tactical 5v5 shooter by Riot Games. Strategic team-based gameplay with precise gunplay.",
+    "description": "Tactical 5v5 shooter by Riot Games.",
     "category": "Games",
     "subcategory": "FPS",
     "techStack": [],
@@ -53,14 +52,13 @@
       "label": "Tag",
       "value": "TfxNexus#6969"
     },
-    "rankBadge": "https://media.valorant-api.com/competitivetiers/03621f52-342b-cf4e-4f86-9350a49c6d04/24/largeicon.png",
     "rankLabel": "Peak Rank",
     "characterImage": null
   },
   {
     "id": "fortnite",
     "title": "Fortnite",
-    "description": "Battle royale with building mechanics. Reached Unreal rank \u2014 the highest rank in competitive.",
+    "description": "Battle royale with building. Reached Unreal, the top rank in Ranked.",
     "category": "Games",
     "subcategory": "Battle Royale",
     "techStack": [],
@@ -74,7 +72,6 @@
       "label": "Peak Rank",
       "value": "Unreal"
     },
-    "rankBadge": "https://images.unsplash.com/photo-1614680376573-df3480f0c6ff?w=200&q=80",
     "rankLabel": "Unreal",
     "characterImage": null
   },
@@ -140,7 +137,7 @@
   },
   {
     "id": "arknights",
-    "title": "Arknights Endfield",
+    "title": "Arknights: Endfield",
     "description": "3D action strategy RPG. Level 59 with Perlica as my favourite operator.",
     "category": "Games",
     "subcategory": "Strategy RPG",
@@ -161,7 +158,7 @@
   {
     "id": "clash-royale",
     "title": "Clash Royale",
-    "description": "Real-time card battle strategy game by Supercell. Fast matches, deep strategy.",
+    "description": "Real-time card battler by Supercell. Live stats from my account.",
     "category": "Games",
     "subcategory": "Strategy",
     "techStack": [],
@@ -180,7 +177,7 @@
   {
     "id": "clash-of-clans",
     "title": "Clash of Clans",
-    "description": "Build your village, raise a clan, and compete in epic Clan Wars.",
+    "description": "Village-building strategy game by Supercell. Live stats from my account.",
     "category": "Games",
     "subcategory": "Strategy",
     "techStack": [],
@@ -236,7 +233,7 @@
   {
     "id": "youtube",
     "title": "YouTube Channel",
-    "description": "Content creator with over 1,000 subscribers. Gaming highlights, osu! plays, and more.",
+    "description": "Channel with over 1,000 subscribers, mostly osu! gameplay and gaming highlights.",
     "category": "Hobbies",
     "subcategory": "Content Creation",
     "techStack": [],
@@ -254,7 +251,7 @@
   {
     "id": "static-portfolio",
     "title": "Static Portfolio Site",
-    "description": "My original personal portfolio built with plain HTML and CSS.",
+    "description": "My first portfolio site, built with plain HTML and CSS.",
     "category": "Personal Projects",
     "subcategory": "Web",
     "techStack": [
@@ -272,7 +269,7 @@
   {
     "id": "sql-database",
     "title": "SQL Database Project",
-    "description": "Backend database project built during an internship. Tables, views, and frontend connection.",
+    "description": "Backend database built during an internship: tables, views and a connection to a frontend.",
     "category": "Personal Projects",
     "subcategory": "Backend",
     "techStack": [
@@ -290,14 +287,16 @@
   {
     "id": "portfolio-v2",
     "title": "Portfolio v2 (This Site)",
-    "description": "Full-stack React + Express portfolio with live API stats, dark mode, and animations.",
+    "description": "Full-stack portfolio with a React front end, an Express API for live game stats and a Three.js hero.",
     "category": "Personal Projects",
     "subcategory": "Full Stack",
     "techStack": [
       "React",
-      "Express",
+      "Vite",
       "Tailwind CSS",
-      "Framer Motion"
+      "Framer Motion",
+      "Three.js",
+      "Express"
     ],
     "repoUrl": "https://github.com/TfxNexus",
     "liveUrl": "https://tfxnexus.vercel.app",
@@ -308,41 +307,7 @@
     "characterImage": null
   },
   {
-    "id": "web-dev",
-    "title": "Web Development",
-    "description": "Building modern, responsive web apps with React, Tailwind, and full-stack patterns.",
-    "category": "Interests",
-    "subcategory": "Tech",
-    "techStack": [
-      "React",
-      "JavaScript",
-      "Tailwind CSS"
-    ],
-    "repoUrl": null,
-    "liveUrl": null,
-    "imageUrl": null,
-    "bgImage": "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?w=600&q=80",
-    "themeColor": "#8B5CF6",
-    "stats": null,
-    "characterImage": null
-  },
-  {
-    "id": "tech",
-    "title": "Technology & Software",
-    "description": "Broadly interested in how software is built, from system design to UI/UX.",
-    "category": "Interests",
-    "subcategory": "Tech",
-    "techStack": [],
-    "repoUrl": null,
-    "liveUrl": null,
-    "imageUrl": null,
-    "bgImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
-    "themeColor": "#6366F1",
-    "stats": null,
-    "characterImage": null
-  },
-  {
-    "id": "PersonalDiscordBot",
+    "id": "personal-discord-bot",
     "title": "Personal Discord Bot",
     "description": "A Discord bot built with Node.js and Discord.js to manage server tasks.",
     "category": "Personal Projects",

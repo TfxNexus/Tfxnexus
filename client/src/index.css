@@ -72,3 +72,8 @@
     background-size: 14px 14px;
   }
 }
+
+@keyframes approach {
+  from { transform: scale(3); opacity: 0.25; }
+  to { transform: scale(1); opacity: 1; }
+}

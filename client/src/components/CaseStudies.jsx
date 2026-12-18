@@ -1,0 +1,51 @@
+import { TiltCard } from './TiltCard'
+import { caseStudies } from '../data/caseStudies'
+
+export function CaseStudies({ active }) {
+  return (
+    <div className="space-y-4" style={{ perspective: 1200 }}>
+      {caseStudies.map(study => {
+        const match = active && study.tech.includes(active)
+        const dim = active && !match
+        return (
+          <TiltCard
+            key={study.id}
+            max={4}
+            className="border p-5 transition-all duration-200"
+            style={{
+              background: 'var(--bg-raised)',
+              borderColor: match ? 'var(--accent-dev)' : 'var(--border-hairline)',
+              opacity: dim ? 0.45 : 1,
+            }}
+          >
+            <div className="flex items-start justify-between flex-wrap gap-2 mb-2">
+              <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{study.title}</h3>
+              <span className="font-mono-label text-xs px-2.5 py-1 border" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
+                {study.context}
+              </span>
+            </div>
+            <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{study.summary}</p>
+            <ul className="text-sm space-y-1 mb-4 list-disc pl-5" style={{ color: 'var(--text-secondary)' }}>
+              {study.highlights.map(h => <li key={h}>{h}</li>)}
+            </ul>
+            <div className="flex flex-wrap gap-1.5">
+              {study.tech.map(t => (
+                <span
+                  key={t}
+                  className="px-2 py-0.5 font-mono-label text-xs border rounded-sm"
+                  style={{
+                    color: t === active ? '#0B0B0F' : 'var(--accent-dev)',
+                    background: t === active ? 'var(--accent-dev)' : 'rgba(91,140,255,0.06)',
+                    borderColor: 'var(--accent-dev-dim)',
+                  }}
+                >
+                  {t}
+                </span>
+              ))}
+            </div>
+          </TiltCard>
+        )
+      })}
+    </div>
+  )
+}

@@ -7,7 +7,7 @@
 [![osu!](https://img.shields.io/badge/osu!-FF66AA?style=for-the-badge&logo=osu&logoColor=white)](https://osu.ppy.sh/users/Tfx%20Nexus)
 [![Chess.com](https://img.shields.io/badge/Chess.com-769656?style=for-the-badge&logo=chess.com&logoColor=white)](https://chess.com/member/Tfx_Nexus)
 
-**Aspiring Full-Stack Developer** • **RMIT University** (50% Merit Scholarship) • **Based in Vietnam** 🇻🇳
+**Aspiring Web & Games Developer** • **RMIT University** (50% Merit Scholarship) • **Based in Vietnam** 🇻🇳
 
 </div>
 
@@ -15,14 +15,14 @@
 
 ## 🚀 About Me
 
-I'm a **web and games developer** passionate about building clean, functional experiences. Born in Bangkok 🇹🇭, raised in Vietnam 🇻🇳, I'm currently studying at **RMIT University** with a **50% merit scholarship** - recognition that makes me really happy and to keep pushing my limits every day.
+I'm a **web and games developer** passionate about building clean, functional experiences. Born in Bangkok 🇹🇭, raised in Vietnam 🇻🇳, I'm currently studying at **RMIT University** with a **50% merit scholarship** - recognition that motivates me to keep pushing my limits.
 
 - 🎓 **RMIT University** - Bachelor's in IT (March 2025 - Present)
 - 💼 **Backend Intern** - Built SQL databases, designed tables/views, connected to frontend apps
-- 🎮 **Competitive Gamer** - osu! (Global #3,022), Fortnite (Unreal Rank), Chess.com (1774 Blitz)
+- 🎮 **Competitive Gamer** - osu! (Global #3,022), Fortnite (Unreal Rank), Chess.com
 - 📺 **Content Creator** - 1.4K+ subscribers on YouTube sharing osu! gameplay
 
-I care deeply about **clean code**, **good architecture**, and **building things that actually work**. Whether it's a full-stack web app or hitting a perfect combo in osu! (cringe I know), I bring the same focus and dedication.
+I like building things that work, whether that's a full-stack web app or a clean run in osu!.
 
 ---
 
