@@ -21,7 +21,7 @@ const sections = [
 
 function SlideSection({ children, fromRight = false, delay = 0 }) {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: false, margin: '-15% 0px -15% 0px' })
+  const inView = useInView(ref, { once: true, margin: '-15% 0px -15% 0px' })
   return (
     <motion.div ref={ref}
       initial={{ opacity: 0, x: fromRight ? 40 : -40 }}

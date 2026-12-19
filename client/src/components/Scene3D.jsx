@@ -120,6 +120,24 @@ function Tunnel({ reduced, mode }) {
   )
 }
 
+// Skip the tunnel on weak devices and for people who ask for less motion.
+function shouldRender() {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+  if ((navigator.hardwareConcurrency || 8) <= 2) return false
+  if (navigator.connection?.saveData) return false
+  return true
+}
+
+function usePageVisible() {
+  const [visible, setVisible] = useState(() => document.visibilityState !== 'hidden')
+  useEffect(() => {
+    const on = () => setVisible(document.visibilityState !== 'hidden')
+    document.addEventListener('visibilitychange', on)
+    return () => document.removeEventListener('visibilitychange', on)
+  }, [])
+  return visible
+}
+
 function hasWebGL() {
   try {
     const c = document.createElement('canvas')
@@ -132,8 +150,9 @@ function hasWebGL() {
 const readMode = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 
 export default function Scene3D() {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const reduced = false // reduced-motion users never reach the canvas (see shouldRender)
   const [mode, setMode] = useState(readMode)
+  const visible = usePageVisible()
 
   useEffect(() => {
     const obs = new MutationObserver(() => setMode(readMode()))
@@ -141,7 +160,7 @@ export default function Scene3D() {
     return () => obs.disconnect()
   }, [])
 
-  if (!hasWebGL()) return null
+  if (!shouldRender() || !hasWebGL()) return null
 
   return (
     <div
@@ -150,8 +169,8 @@ export default function Scene3D() {
       style={{ zIndex: -1, opacity: mode === 'dark' ? 0.6 : 0.5 }}
     >
       <Canvas
-        dpr={[1, 1.75]}
-        frameloop={reduced ? 'demand' : 'always'}
+        dpr={[1, 1.25]}
+        frameloop={visible ? 'always' : 'never'}
         camera={{ fov: FOV, position: [0, 0, 4], near: 0.1, far: 220 }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       >
