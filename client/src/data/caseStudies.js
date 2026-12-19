@@ -1,6 +1,7 @@
 export const caseStudies = [
   {
     id: 'pet-clinic',
+    image: '/art/pet-clinic.svg',
     title: 'Pet Clinic release testing',
     context: 'Team of 5, software testing course',
     summary:
@@ -17,6 +18,7 @@ export const caseStudies = [
   },
   {
     id: 'rmit-store-pipeline',
+    image: '/art/ci-pipeline.svg',
     title: 'RMIT Store CI/CD pipeline',
     context: 'Group project, 4-week DevOps hackathon',
     summary:
@@ -33,6 +35,7 @@ export const caseStudies = [
   },
   {
     id: 'rentxe',
+    image: '/art/rentxe.svg',
     title: 'RentXe',
     context: 'Team of 5, software engineering course',
     summary:
@@ -46,6 +49,7 @@ export const caseStudies = [
   },
   {
     id: 'sql-backend',
+    image: '/art/sql-database.svg',
     title: 'SQL backend project',
     context: 'Built with a friend, 2024',
     summary:

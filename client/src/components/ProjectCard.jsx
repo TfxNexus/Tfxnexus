@@ -34,13 +34,13 @@ export function ProjectCard({ project, index = 0, category }) {
 
       {/* Image area */}
       {imageUrl ? (
-        <div className="relative w-full h-40 overflow-hidden flex-shrink-0" style={{ background: 'var(--bg)' }}>
+        <div className="relative w-full h-44 overflow-hidden flex-shrink-0" style={{ background: 'var(--bg)' }}>
           <img
             src={imageUrl}
             alt={title}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         </div>
       ) : (
