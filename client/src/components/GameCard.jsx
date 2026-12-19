@@ -3,20 +3,7 @@ import { Gamepad2 } from 'lucide-react'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { TiltCard } from './TiltCard'
-
-const num = n => (n == null ? null : Number(n).toLocaleString())
-const fmtK = n => (n >= 1000 ? `${(n / 1000).toFixed(1)}K` : n)
-
-// Turns each API response into [label, value] rows. Missing values are dropped,
-// so a half-working API never renders "#undefined" or "null%".
-const ROWS = {
-  osu: d => [['Global rank', d.rank != null ? `#${num(d.rank)}` : null], ['Country rank', d.countryRank != null ? `#${num(d.countryRank)}` : null], ['PP', d.pp ? `${num(d.pp)}pp` : null], ['Accuracy', d.accuracy ? `${d.accuracy}%` : null]],
-  draftout: d => [['Peak ELO', d.elo], ['Win rate', d.winRate != null ? `${d.winRate}%` : null], ['Best streak', d.bestStreak]],
-  chess: d => [['Rapid', d.rapid], ['Blitz', d.blitz], ['Bullet', d.bullet]],
-  clashroyale: d => [['Trophies', num(d.trophies)], ['Best', num(d.bestTrophies)], ['Wins', num(d.wins)], ['Level', d.level]],
-  clashofclans: d => [['Town Hall', d.townHallLevel ? `TH${d.townHallLevel}` : null], ['Trophies', num(d.trophies)], ['Best', num(d.bestTrophies)], ['War stars', num(d.warStars)]],
-  youtube: d => [['Subscribers', d.subscribers != null ? fmtK(d.subscribers) : null], ['Videos', d.videos], ['Views', d.views != null ? fmtK(d.views) : null]],
-}
+import { ROWS, cleanRows } from '../lib/statRows'
 
 function Badge({ state }) {
   const live = state === 'Live'
@@ -39,9 +26,7 @@ function Stat({ label, value }) {
 
 function LiveBlock({ stats, url }) {
   const { data, loading, error } = useFetch(`${API_BASE}/api/stats/${stats.type}`)
-  const fresh = !error && data
-    ? (ROWS[stats.type]?.(data) ?? []).filter(([, v]) => v != null && v !== '' && !Number.isNaN(v))
-    : []
+  const fresh = !error && data ? cleanRows(ROWS[stats.type]?.(data) ?? []) : []
   const saved = (stats.fallback ?? []).map(r => [r.label, r.value])
   const rows = fresh.length ? fresh : saved
   const state = fresh.length ? 'Live' : loading ? 'Updating' : 'Saved'
@@ -107,6 +92,8 @@ export function GameCard({ project, index = 0 }) {
           <img
             src={imageUrl}
             alt={title}
+            loading="lazy"
+            decoding="async"
             className="max-h-full max-w-[80%] object-contain group-hover:scale-105 transition-transform duration-500"
             onError={e => { e.target.style.display = 'none' }}
           />
@@ -120,6 +107,8 @@ export function GameCard({ project, index = 0 }) {
             <img
               src={characterImage}
               alt={characterName}
+              loading="lazy"
+              decoding="async"
               className="h-14 w-auto object-contain"
               onError={e => { e.target.style.display = 'none' }}
               title={characterName}

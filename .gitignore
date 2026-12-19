@@ -1,6 +1,10 @@
-node_modules/
-client/dist/
-client/node_modules/
-server/node_modules/
+*.log
 .env
 .env.local
+.kiro/
+.vscode/
+client/dist/
+client/node_modules/
+dist/
+node_modules/
+server/node_modules/

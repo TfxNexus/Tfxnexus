@@ -6,7 +6,7 @@ import { AnimatedPage } from '../components/AnimatedPage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
 
-const CATEGORY_ORDER = ['Games', 'Hobbies', 'Projects']
+const CATEGORY_ORDER = ['Projects', 'Games', 'Hobbies']
 const CATEGORY_ICONS = {
   Games: Gamepad2,
   Hobbies: Target,

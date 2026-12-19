@@ -38,6 +38,8 @@ export function ProjectCard({ project, index = 0, category }) {
           <img
             src={imageUrl}
             alt={title}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-contain p-4 group-hover:scale-105 transition-transform duration-500"
           />
         </div>
