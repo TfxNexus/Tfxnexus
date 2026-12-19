@@ -8,6 +8,7 @@ import { LoadingSpinner } from './components/LoadingSpinner'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
 import { HomePage } from './pages/HomePage'
 import { CommandPalette } from './components/CommandPalette'
+import { CursorGlow } from './components/CursorGlow'
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })))
@@ -29,6 +30,7 @@ export default function App() {
         Skip to content
       </a>
       <RouteEffects />
+      <CursorGlow />
       <CommandPalette />
       <NavBar />
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full">
