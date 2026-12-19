@@ -12,13 +12,20 @@ export function CaseStudies({ active }) {
           <TiltCard
             key={study.id}
             max={4}
-            className="border p-5 transition-all duration-200"
+            className="border overflow-hidden transition-all duration-200"
             style={{
               background: 'var(--bg-raised)',
               borderColor: match ? 'var(--accent-dev)' : 'var(--border-hairline)',
               opacity: dim ? 0.45 : 1,
             }}
           >
+            {study.image && (
+              <div className="relative h-40 sm:h-48 overflow-hidden">
+                <img src={study.image} alt={`${study.title} illustration`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--bg-raised), transparent 60%)' }} />
+              </div>
+            )}
+            <div className="p-5 pt-3">
             <div className="flex items-start justify-between flex-wrap gap-2 mb-2">
               <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{study.title}</h3>
               <span className="font-mono-label text-xs px-2.5 py-1 border" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
@@ -53,6 +60,7 @@ export function CaseStudies({ active }) {
                   {t}
                 </span>
               ))}
+            </div>
             </div>
           </TiltCard>
         )
