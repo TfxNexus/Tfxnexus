@@ -87,14 +87,14 @@ export function GameCard({ project, index = 0 }) {
       <div className="h-1 w-full" style={{ background: 'var(--accent-game)' }} />
 
       {/* Image */}
-      <div className="relative w-full h-36 overflow-hidden flex-shrink-0 flex items-center justify-center" style={{ background: 'var(--game-overlay)' }}>
+      <div className="relative w-full h-40 overflow-hidden flex-shrink-0 flex items-center justify-center" style={{ background: 'var(--game-overlay)' }}>
         {imageUrl ? (
           <img
             src={imageUrl}
             alt={title}
             loading="lazy"
             decoding="async"
-            className="max-h-full max-w-[80%] object-contain group-hover:scale-105 transition-transform duration-500"
+            className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             onError={e => { e.target.style.display = 'none' }}
           />
         ) : (

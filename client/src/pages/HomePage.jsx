@@ -6,6 +6,7 @@ import { Cake, MapPin, GraduationCap, Music, Video, Globe2 } from 'lucide-react'
 import { ScrollProgress } from '../components/ScrollProgress'
 import { TiltCard } from '../components/TiltCard'
 import { HitCircleGame } from '../components/HitCircleGame'
+import { GalleryMarquee } from '../components/GalleryMarquee'
 
 const Scene3D = lazy(() => import('../components/Scene3D'))
 
@@ -129,6 +130,8 @@ export function HomePage() {
           ))}
         </div>
       </section>
+
+      <GalleryMarquee />
 
       {/* Story sections */}
       <div className="space-y-24 px-4 sm:px-0 pb-24 max-w-5xl mx-auto">
