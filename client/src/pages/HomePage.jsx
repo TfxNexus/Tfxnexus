@@ -1,4 +1,4 @@
-import { Suspense, lazy, useRef } from 'react'
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import profile from '../data/profile.json'
 import { motion, useInView } from 'framer-motion'
@@ -7,8 +7,7 @@ import { ScrollProgress } from '../components/ScrollProgress'
 import { TiltCard } from '../components/TiltCard'
 import { HitCircleGame } from '../components/HitCircleGame'
 import { GalleryMarquee } from '../components/GalleryMarquee'
-
-const Scene3D = lazy(() => import('../components/Scene3D'))
+import { HeroBackdrop } from '../components/HeroBackdrop'
 
 const sections = [
   { id: 'hero', label: 'Intro' },
@@ -48,7 +47,7 @@ export function HomePage() {
 
   return (
     <div className="relative">
-      <Suspense fallback={null}><Scene3D /></Suspense>
+      <HeroBackdrop />
       <ScrollProgress sections={sections} />
 
       {/* Hero */}
