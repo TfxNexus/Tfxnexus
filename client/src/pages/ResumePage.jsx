@@ -15,7 +15,7 @@ export function ResumePage() {
 
   return (
     <AnimatedPage>
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-14">
+      <div className="resume-page max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-14">
 
         {/* Header */}
         <div className="flex items-start justify-between flex-wrap gap-4">
