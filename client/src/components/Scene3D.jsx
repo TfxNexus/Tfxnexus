@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useScroll } from 'framer-motion'
 import * as THREE from 'three'
+import { canRunScene } from '../lib/capability'
 
 const COUNT = 34
 const DEPTH = 150
@@ -120,14 +121,6 @@ function Tunnel({ reduced, mode }) {
   )
 }
 
-// Skip the tunnel on weak devices and for people who ask for less motion.
-function shouldRender() {
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-  if ((navigator.hardwareConcurrency || 8) <= 2) return false
-  if (navigator.connection?.saveData) return false
-  return true
-}
-
 function usePageVisible() {
   const [visible, setVisible] = useState(() => document.visibilityState !== 'hidden')
   useEffect(() => {
@@ -136,15 +129,6 @@ function usePageVisible() {
     return () => document.removeEventListener('visibilitychange', on)
   }, [])
   return visible
-}
-
-function hasWebGL() {
-  try {
-    const c = document.createElement('canvas')
-    return !!(c.getContext('webgl2') || c.getContext('webgl'))
-  } catch {
-    return false
-  }
 }
 
 const readMode = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
@@ -160,7 +144,7 @@ export default function Scene3D() {
     return () => obs.disconnect()
   }, [])
 
-  if (!shouldRender() || !hasWebGL()) return null
+  if (!canRunScene()) return null
 
   return (
     <div
