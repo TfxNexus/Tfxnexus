@@ -17,6 +17,13 @@ browser ──> Vercel (static React app)
 Every stats card ships with saved fallback numbers, so the site still works when the
 server is asleep or an upstream API is down. Requests time out after 5 seconds.
 
+## Chess
+
+`/chess` is a full chess app (play the computer, pass and play, analysis board, PGN/FEN import). The
+rules engine and AI are written from scratch and live in `client/src/chess/`, with perft tests in
+`client/src/chess/perft.test.js`. It is also published as a standalone repo (Knightfall) with the
+same source. The AI runs in a Web Worker, so it needs no server.
+
 ## Run locally
 
 ```bash
