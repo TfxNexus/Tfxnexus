@@ -20,6 +20,10 @@ const META = {
     title: 'Resume | Johnny Tran',
     description: 'Resume, case studies and skills of Johnny Tran: Selenium testing, CI/CD pipelines, React, Node and SQL.',
   },
+  '/chess': {
+    title: 'Play Chess | Johnny Tran',
+    description: 'Play Knightfall, a chess app by Johnny Tran with a from-scratch rules engine and computer opponent. Runs in your browser.',
+  },
   '/history': {
     title: 'History | Johnny Tran',
     description: 'A timeline of Johnny Tran from Bangkok to Ho Chi Minh City, osu!, first code and RMIT.',
