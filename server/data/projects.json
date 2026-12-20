@@ -347,6 +347,26 @@
     "characterImage": null
   },
   {
+    "id": "knightfall",
+    "title": "Knightfall Chess",
+    "description": "A chess.com style chess app with a from-scratch rules engine and AI. Play the computer, pass and play, or analyse games. Playable right here.",
+    "category": "Projects",
+    "subcategory": "Web",
+    "techStack": [
+      "React",
+      "Vite",
+      "JavaScript",
+      "Web Workers"
+    ],
+    "repoUrl": "https://github.com/TfxNexus/knightfall-chess",
+    "liveUrl": "/chess",
+    "imageUrl": "/art/chess.svg",
+    "bgImage": null,
+    "themeColor": "#81B64C",
+    "stats": null,
+    "characterImage": null
+  },
+  {
     "id": "static-portfolio",
     "title": "Static Portfolio Site",
     "description": "My first portfolio site, built with plain HTML and CSS.",

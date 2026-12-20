@@ -9,6 +9,7 @@ const links = [
   { to: '/projects', label: 'Projects' },
   { to: '/resume', label: 'Resume' },
   { to: '/history', label: 'History' },
+  { to: '/chess', label: 'Chess' },
 ]
 
 function navLinkClass({ isActive }) {

@@ -1,5 +1,25 @@
 export const caseStudies = [
   {
+    id: 'knightfall-chess',
+    image: '/art/chess.svg',
+    title: 'Knightfall: a chess app built from scratch',
+    context: 'Solo project, playable on this site',
+    summary:
+      'A chess.com style web app with its own rules engine, computer opponent and piece artwork. The only runtime dependencies are React and React DOM.',
+    highlights: [
+      'Legal move generation checked against published perft node counts for six test positions',
+      'Alpha-beta search with transposition table, quiescence and null-move pruning, running in a Web Worker',
+      'Five difficulty levels, clocks, PGN and FEN import, analysis board and evaluation bar',
+      'Vitest suite for rules, search and UI, with linting and CI on GitHub Actions',
+    ],
+    flow: ['Rules engine', 'Search and AI', 'React UI', 'Tests and CI', 'Vercel'],
+    tech: ['React', 'JavaScript', 'Vite', 'Web Workers', 'Vitest', 'Algorithms'],
+    links: [
+      { label: 'Play it now', href: '/chess', internal: true },
+      { label: 'Source on GitHub', href: 'https://github.com/TfxNexus/knightfall-chess' },
+    ],
+  },
+  {
     id: 'pet-clinic',
     image: '/art/pet-clinic.svg',
     title: 'Pet Clinic release testing',
