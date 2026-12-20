@@ -8,6 +8,7 @@ const ITEMS = [
   { label: 'Go to Projects', to: '/projects' },
   { label: 'Go to Resume', to: '/resume' },
   { label: 'Go to History', to: '/history' },
+  { label: 'Play chess', to: '/chess' },
   { label: 'Download resume (PDF)', href: '/resume.pdf', download: true },
   { label: 'Open GitHub', href: 'https://github.com/TfxNexus' },
   { label: 'Open osu! profile', href: 'https://osu.ppy.sh/users/Tfx%20Nexus' },

@@ -14,11 +14,13 @@ const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })))
 const ResumePage = lazy(() => import('./pages/ResumePage').then(m => ({ default: m.ResumePage })))
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then(m => ({ default: m.HistoryPage })))
+const ChessPage = lazy(() => import('./pages/ChessPage').then(m => ({ default: m.ChessPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })))
 
 export default function App() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  const hideSidebars = isHome || pathname === '/chess'
 
   return (
     <div className="min-h-screen flex flex-col isolate" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
@@ -35,7 +37,7 @@ export default function App() {
       <NavBar />
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full">
         <div className="flex gap-6 xl:gap-8 py-0">
-          {!isHome && <LeftSidebar />}
+          {!hideSidebars && <LeftSidebar />}
           <main id="main-content" className="flex-1 min-w-0">
             <ErrorBoundary key={pathname}>
               <Suspense fallback={<LoadingSpinner />}>
@@ -45,12 +47,13 @@ export default function App() {
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/resume" element={<ResumePage />} />
                   <Route path="/history" element={<HistoryPage />} />
+                  <Route path="/chess" element={<ChessPage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>
             </ErrorBoundary>
           </main>
-          {!isHome && <RightSidebar />}
+          {!hideSidebars && <RightSidebar />}
         </div>
       </div>
       <Footer />
