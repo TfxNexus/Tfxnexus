@@ -1,10 +1,74 @@
 {
+  "location": "Ho Chi Minh City, Vietnam",
   "experience": [],
   "education": [
     {
       "degree": "Bachelor of Information Technology",
       "institution": "RMIT University",
-      "period": "March 2025 to Present"
+      "period": "March 2025 to Present",
+      "note": "50% merit scholarship"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Portfolio website",
+      "tech": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "Framer Motion",
+        "Three.js",
+        "Express"
+      ],
+      "summary": "Full-stack portfolio with an Express API for live game stats and a 3D hero.",
+      "link": "tfxnexus.vercel.app"
+    },
+    {
+      "title": "Pet Clinic release testing",
+      "caseStudyId": "pet-clinic",
+      "tech": [
+        "Java",
+        "Selenium",
+        "Katalon",
+        "JMeter",
+        "Jira"
+      ],
+      "summary": "Team of 5 acting as an independent test consultancy: automated tests, load tests and a release recommendation."
+    },
+    {
+      "title": "RMIT Store CI/CD pipeline",
+      "caseStudyId": "rmit-store-pipeline",
+      "tech": [
+        "Jenkins",
+        "Docker",
+        "Ansible",
+        "CloudFormation"
+      ],
+      "summary": "4-week group project building a build, test and deploy pipeline for a Django and Vue e-commerce app."
+    },
+    {
+      "title": "RentXe",
+      "caseStudyId": "rentxe",
+      "tech": [
+        "GitHub"
+      ],
+      "summary": "Team software engineering project delivered in milestones, with documentation kept in the repository."
+    },
+    {
+      "title": "SQL backend project (with a friend, 2024)",
+      "caseStudyId": "sql-backend",
+      "tech": [
+        "SQL"
+      ],
+      "summary": "Designed database tables and views for a backend system and worked on connecting it to a frontend."
+    },
+    {
+      "title": "Personal Discord bot",
+      "tech": [
+        "Node.js",
+        "Discord.js"
+      ],
+      "summary": "Bot for managing server tasks. Private repository, code available on request."
     }
   ],
   "skills": [
@@ -18,5 +82,6 @@
     "Java",
     "SQL",
     "Git"
-  ]
+  ],
+  "interests": "Competitive osu! since 2018. YouTube channel (@TfxNexusOsu) with over 1,000 subscribers."
 }

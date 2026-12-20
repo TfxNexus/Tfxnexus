@@ -147,3 +147,63 @@ html.dark {
   .marquee { overflow-x: auto; }
   .marquee-track { animation: none !important; }
 }
+
+/* Print: /resume prints as a clean document. The resume page marks itself with
+   .resume-page, so :has() keeps every other page untouched. */
+@page { margin: 14mm; }
+
+@media print {
+  html:has(.resume-page),
+  html.dark:has(.resume-page) {
+    color-scheme: light;
+    --bg: #FFFFFF;
+    --bg-raised: #FFFFFF;
+    --border-hairline: #CFC6DA;
+    --border-hairline-strong: #9C93AA;
+    --text-primary: #1D1826;
+    --text-secondary: #333;
+    --text-muted: #4F485C;
+    --accent-dev: #2A40B0;
+    --accent-dev-dim: transparent;
+    --glass: transparent;
+    --on-accent: #FFFFFF;
+  }
+
+  body:has(.resume-page) nav,
+  body:has(.resume-page) aside,
+  body:has(.resume-page) footer,
+  body:has(.resume-page) a[href="#main-content"],
+  body:has(.resume-page) [aria-hidden="true"].fixed,
+  .resume-page a[download],
+  .resume-page img,
+  .resume-page [role="group"][aria-label^="Skills"] {
+    display: none !important;
+  }
+
+  .resume-page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .resume-page,
+  .resume-page * {
+    transform: none !important;
+    box-shadow: none !important;
+    opacity: 1 !important;
+  }
+
+  .resume-page .border {
+    break-inside: avoid;
+  }
+
+  .resume-page a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    word-break: break-all;
+  }
+
+  .resume-page a[href^="/"]::after {
+    content: " (tfxnexus.vercel.app" attr(href) ")";
+    font-size: 0.8em;
+  }
+}
