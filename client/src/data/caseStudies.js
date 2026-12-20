@@ -16,6 +16,7 @@ export const caseStudies = [
     tech: ['React', 'JavaScript', 'Vite', 'Web Workers', 'Vitest', 'Algorithms'],
     links: [
       { label: 'Play it now', href: '/chess', internal: true },
+      { label: 'Standalone site', href: 'https://knightfall-chess-eight.vercel.app' },
       { label: 'Source on GitHub', href: 'https://github.com/TfxNexus/knightfall-chess' },
     ],
   },
