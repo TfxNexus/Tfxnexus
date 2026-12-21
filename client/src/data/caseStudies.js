@@ -1,6 +1,11 @@
 export const caseStudies = [
   {
     id: 'knightfall-chess',
+    projectId: 'knightfall',
+    problem:
+      'A chess web app where the rules engine, computer opponent and piece artwork are all written from scratch, with React and React DOM as the only runtime dependencies. Chess has many edge cases, so the move generator has to be demonstrably correct before anything built on it can be trusted.',
+    solution:
+      'Legal moves are checked against published perft node counts for six test positions. The computer opponent uses alpha-beta search with a transposition table, quiescence and null-move pruning, and runs in a Web Worker. Around that sit five difficulty levels, clocks, PGN and FEN import, an analysis board and an evaluation bar, backed by a Vitest suite and CI on GitHub Actions.',
     image: '/art/chess.svg',
     title: 'Knightfall: a chess app built from scratch',
     context: 'Solo project, playable on this site',
@@ -22,6 +27,10 @@ export const caseStudies = [
   },
   {
     id: 'pet-clinic',
+    problem:
+      'The Pet Clinic Release 2.0 candidate needed an independent verdict on whether it was ready to ship.',
+    solution:
+      'Our team of 5 planned the testing, automated key scenarios with Selenium WebDriver in Java and Maven and with Katalon BDD feature files, load tested with JMeter at 1, 10, 25 and 50 users, tracked tests and defects in Jira with QAlity, and presented a release recommendation to the client.',
     image: '/art/pet-clinic.svg',
     title: 'Pet Clinic release testing',
     context: 'Team of 5, software testing course',
@@ -39,6 +48,10 @@ export const caseStudies = [
   },
   {
     id: 'rmit-store-pipeline',
+    problem:
+      'A Django and Vue e-commerce app needed an automated way to build, test and deploy it, delivered in a 4-week group DevOps hackathon.',
+    solution:
+      'A Jenkins pipeline builds and ships the app, Docker containers package the Django and Vue services, Ansible configures the servers, CloudFormation makes the infrastructure repeatable, and containers are orchestrated with Swarm or Kubernetes.',
     image: '/art/ci-pipeline.svg',
     title: 'RMIT Store CI/CD pipeline',
     context: 'Group project, 4-week DevOps hackathon',
@@ -56,6 +69,10 @@ export const caseStudies = [
   },
   {
     id: 'rentxe',
+    problem:
+      'A team software engineering project had to be delivered in milestones, with its documentation and AI usage disclosure kept in the repository.',
+    solution:
+      'Documentation is committed alongside the code at each milestone, the team keeps an AI usage statement plus a log per team member, and decisions are driven by GitHub issues and meeting minutes.',
     image: '/art/rentxe.svg',
     title: 'RentXe',
     context: 'Team of 5, software engineering course',
@@ -70,6 +87,11 @@ export const caseStudies = [
   },
   {
     id: 'sql-backend',
+    projectId: 'sql-database',
+    problem:
+      'A backend system needed a database design, and the database had to connect to a frontend application.',
+    solution:
+      'I designed the database tables and views and worked on connecting the database to a frontend application. Built with a friend in 2024.',
     image: '/art/sql-database.svg',
     title: 'SQL backend project',
     context: 'Built with a friend, 2024',
@@ -83,3 +105,9 @@ export const caseStudies = [
     tech: ['SQL'],
   },
 ]
+
+export const getCaseStudy = id => caseStudies.find(c => c.id === id)
+
+// Optional fields per case study, rendered on /projects/:id when present:
+//   screenshots: [{ src: '/screenshots/<id>/home.png', alt: 'What the image shows', caption: 'Optional' }]
+//   links: [{ label, href, internal? }]
