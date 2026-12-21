@@ -3,6 +3,7 @@ import cors from 'cors'
 import rateLimit from 'express-rate-limit'
 import { fileURLToPath } from 'url'
 import statsRouter from './routes/stats.js'
+import { createGithubRouter } from './routes/github.js'
 
 const PORT = process.env.PORT || 3001
 
@@ -38,6 +39,7 @@ export function createApp() {
     next()
   })
   app.use('/api', statsRouter)
+  app.use('/api', createGithubRouter())
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }))
   return app
