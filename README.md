@@ -1,85 +1,177 @@
-# Johnny Tran, portfolio
+<div align="center">
 
-Personal portfolio with live stats for the games I play.
-Live at [tfxnexus.vercel.app](https://tfxnexus.vercel.app).
+<a href="https://tfxnexus.vercel.app"><img src=".github/assets/banner.svg" alt="Johnny Tran (TfxNexus), web and games developer" width="100%"></a>
 
-## Stack
+[![Portfolio](https://img.shields.io/badge/ENTER_THE_PORTFOLIO-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://tfxnexus.vercel.app)
+[![Chess](https://img.shields.io/badge/PLAY_MY_CHESS_APP-81B64C?style=for-the-badge&logo=lichess&logoColor=white)](https://tfxnexus.vercel.app/chess)
+[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@TfxNexusOsu)
+[![osu!](https://img.shields.io/badge/osu!-FF66AA?style=for-the-badge&logo=osu&logoColor=white)](https://osu.ppy.sh/users/Tfx%20Nexus)
+[![Chess.com](https://img.shields.io/badge/Chess.com-769656?style=for-the-badge&logo=chessdotcom&logoColor=white)](https://chess.com/member/Tfx_Nexus)
 
-- **Client** (`client/`): React 19, Vite, Tailwind CSS 4, Framer Motion, React Three Fiber. Hosted on Vercel.
-- **Server** (`server/`): Express. Proxies and caches stats from osu!, Chess.com, YouTube, Clash Royale, Clash of Clans and Draftout. Hosted on Render.
+**🎓 RMIT University (50% Merit Scholarship)** • **📍 Ho Chi Minh City** • **🟢 Open to internships**
 
+</div>
+
+---
+
+## 🚀 Player Profile
+
+Born in Bangkok 🇹🇭, raised in Vietnam 🇻🇳, now building web apps and games while studying IT at **RMIT**. I wrote my first HTML in 2021 and haven't stopped since.
+
+```yaml
+player:      Johnny Tran (TfxNexus)
+class:       Web & Games Developer
+guild:       RMIT University, Bachelor of IT (March 2025 - now)
+main_weapon: React + Node.js + SQL
+side_quest:  1,000+ YouTube subscribers
+status:      Looking for an internship
 ```
-browser ──> Vercel (static React app)
-   │
-   └─ /api/stats/* ──> Render (Express, 10 min in-memory cache) ──> third-party APIs
-```
 
-Every stats card ships with saved fallback numbers, so the site still works when the
-server is asleep or an upstream API is down. Requests time out after 5 seconds.
+---
 
-## Chess
+## ⚔️ Boss Fights (Featured Projects)
 
-`/chess` is a full chess app (play the computer, pass and play, analysis board, PGN/FEN import). The
-rules engine and AI are written from scratch and live in `client/src/chess/`, with perft tests in
-`client/src/chess/perft.test.js`. It is also published as a standalone repo (Knightfall) with the
-same source. The AI runs in a Web Worker, so it needs no server.
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://tfxnexus.vercel.app/chess"><img src="client/public/art/chess.svg" alt="Knightfall Chess" width="100%"></a>
+<h3>♞ Knightfall Chess</h3>
+A chess app with a rules engine, AI and piece art <b>written from scratch</b>. Alpha-beta search in a Web Worker, five difficulty levels, clocks, analysis board, and move generation verified with perft tests.
+<br><br>
+<a href="https://tfxnexus.vercel.app/chess"><b>▶ Play</b></a> • <a href="https://github.com/TfxNexus/knightfall-chess">Source</a> • <a href="https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft">Devlog</a>
+</td>
+<td width="50%" valign="top">
+<a href="https://tfxnexus.vercel.app"><img src="client/public/art/portfolio-v2.svg" alt="Portfolio v2" width="100%"></a>
+<h3>🌌 Portfolio v2 (this repo)</h3>
+Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, dark mode, and English + Vietnamese. Tested with Vitest, Playwright and Lighthouse.
+<br><br>
+<a href="https://tfxnexus.vercel.app"><b>▶ Visit</b></a> • <a href="docs/DEVELOPMENT.md">How it works</a>
+</td>
+</tr>
+</table>
 
-## Run locally
+### 🛡️ Co-op Missions (Team Projects)
+
+| Mission | What the team did | Loadout |
+| --- | --- | --- |
+| [**Pet Clinic release testing**](https://tfxnexus.vercel.app/projects/pet-clinic) | Team of 5 acting as test consultants: automation, load tests and a release recommendation | Java, Selenium, Katalon, JMeter, Jira |
+| [**RMIT Store CI/CD pipeline**](https://tfxnexus.vercel.app/projects/rmit-store-pipeline) | 4-week hackathon: automated build, test and deploy for a Django + Vue store | Jenkins, Docker, Ansible, CloudFormation |
+| [**RentXe**](https://tfxnexus.vercel.app/projects/rentxe) | Team software engineering project delivered in milestones | GitHub |
+| [**SQL backend**](https://tfxnexus.vercel.app/projects/sql-backend) | Built with a friend: tables, views and a frontend connection | SQL |
+
+**Also unlocked:** 🤖 a Node.js + Discord.js bot (private repo, code on request) • 🧱 my first static HTML/CSS portfolio
+
+---
+
+## 🛠️ Inventory
+
+<div align="center">
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React_19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![Java](https://img.shields.io/badge/Java-007396?style=for-the-badge&logo=openjdk&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white)
+
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-0055FF?style=for-the-badge&logo=framer&logoColor=white)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+
+**Used in coursework:** Selenium • Katalon • JMeter • Jira • Jenkins • Docker • Ansible • CloudFormation
+
+</div>
+
+---
+
+## 🏆 Trophy Room
+
+<div align="center">
+
+### 🎵 osu! (main game since 2018)
+
+![Global](https://img.shields.io/badge/GLOBAL-%233%2C022-FF66AA?style=for-the-badge)
+![Country](https://img.shields.io/badge/VIETNAM-%2331-FF66AA?style=for-the-badge)
+![PP](https://img.shields.io/badge/PP-11%2C808-FF66AA?style=for-the-badge)
+![Accuracy](https://img.shields.io/badge/ACC-99.12%25-FF66AA?style=for-the-badge)
+![Peak](https://img.shields.io/badge/PEAK-%232%2C600-FF66AA?style=for-the-badge)
+
+### ♟️ Chess.com
+
+![Bullet](https://img.shields.io/badge/BULLET-2100-769656?style=for-the-badge)
+![Rapid](https://img.shields.io/badge/RAPID-1800-769656?style=for-the-badge)
+![Blitz](https://img.shields.io/badge/BLITZ-1700-769656?style=for-the-badge)
+
+| 🔫 Fortnite | ⛏️ Minecraft Speedrun | 📺 YouTube |
+| :---: | :---: | :---: |
+| **Unreal** (top rank) | **Gold II**, PB **13:41** | **1.4K+** subs, **12K** views |
+
+<sub>Snapshot numbers. For live stats, visit the <a href="https://tfxnexus.vercel.app/projects">projects page</a>.</sub>
+
+</div>
+
+<details>
+<summary><b>🎒 Open the side-quest log (more games)</b></summary>
+<br>
+
+| Game | Progress | Favourite |
+| --- | --- | --- |
+| Genshin Impact | AR 60 | Columbina |
+| Honkai: Star Rail | Equilibrium 70 | Firefly |
+| Zenless Zone Zero | Inter-Knot 60 | Miyabi |
+| Arknights: Endfield | Level 59 | Perlica |
+
+Also playing: Valorant, Draftout, Clash Royale and Clash of Clans.
+
+</details>
+
+---
+
+## 🎯 Current Quests
+
+- [ ] 💼 Land an internship
+- [ ] 🎮 Break into the osu! global top 2000
+- [ ] 🔨 Ship more full-stack projects with React + Express
+- [ ] 📚 Level up database optimization and system design
+- [ ] 🎥 Keep the YouTube channel growing
+
+---
+
+## 🧑‍💻 Run This Portfolio
+
+<details>
+<summary><b>Quick start</b></summary>
 
 ```bash
-npm install            # root (concurrently)
+npm install
 npm install --prefix client
 npm install --prefix server
-cp server/.env.example server/.env   # fill in the keys you have
-npm run dev            # client on :5173, server on :3001
+cp server/.env.example server/.env   # add the API keys you have
+npm run dev                          # client :5173, server :3001
 ```
 
-Missing API keys only disable that one stats card.
+Full setup, scripts and configuration: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
 
-## Scripts
+</details>
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Client and server together |
-| `npm run lint` | ESLint on the client |
-| `npm test` | Vitest for client and server |
-| `npm run build` | Production build of the client (regenerates `sitemap.xml` first) |
-| `npm run generate:seo --prefix client` | Rewrites `sitemap.xml` and `robots.txt` from `client/src/data/siteMeta.js` |
-| `npm run generate:og --prefix client` | Renders the per-route social images in `client/public/og/` |
-| `npm run test:e2e --prefix client` | Playwright end-to-end tests (desktop 1440px and mobile 390px) against the production build served with the real `vercel.json` headers. Run `npm run build` and `npx playwright install chromium` first |
-| `npm run lighthouse --prefix client` | Lighthouse CI on `/`, `/projects` and `/resume`, desktop then mobile. Run `npm run build` first |
-| `npm run generate:blog --prefix client` | Rebuilds `posts.json`, `postBodies.json` and `public/rss.xml` from `client/content/posts/*.md` (runs before dev and build) |
-| `npm run generate:resume --prefix client` | Rebuilds `client/public/resume.pdf` from `resume.json` and `profile.json` |
+---
 
-## Configuration
+<div align="center">
 
-| Where | Variable | Purpose |
-| --- | --- | --- |
-| client | `VITE_API_URL` | Base URL of the stats server (see `client/.env.production`) |
-| server | `ALLOWED_ORIGINS` | Extra CORS origins, comma separated |
-| server | `GITHUB_USERNAME` | Optional. GitHub account for `/api/github`, defaults to the one in `server/data/profile.json` |
-| server | `GITHUB_TOKEN` | Optional. Read-only token with no scopes. Lifts GitHub's limit from 60 to 5000 requests per hour |
-| server | `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM` | Contact form email through Resend's free tier. `CONTACT_TO` is the inbox, `CONTACT_FROM` a verified sender (defaults to Resend's test sender, which only delivers to your own Resend account email). Without the key the form shows a fallback message |
-| server | `EVENTS_ADMIN_TOKEN` | Optional. Enables `GET /api/events/summary` (send `Authorization: Bearer <token>`) |
-| server | `OSU_CLIENT_ID`, `OSU_CLIENT_SECRET`, `YOUTUBE_API_KEY`, `CLASH_*`, `DRAFTOUT_USERNAME` | Third-party API credentials |
+## 📫 Join My Lobby
 
-## Notes
-- Contact form: `POST /api/contact` validates on the server, allows 5 messages per hour per IP, ignores submissions that fill the hidden honeypot field, and sends with Resend. Nothing is stored. The server sets `trust proxy` to 1 so rate limits see real visitor IPs behind Render.
-- Analytics: Vercel Web Analytics (enable it in the Vercel project's Analytics tab) counts page views without cookies. Project, case study, resume download and contact events also go to `POST /api/events`, which writes one JSON line per event to the server log (Render's log stream) and keeps in-memory counts. No IPs or user agents are stored, and the client sends nothing when Do Not Track or Global Privacy Control is on.
-- Language: English and Vietnamese live in `client/src/i18n/en.js` and `vi.js`. Add every new string to both files (a test checks the keys match). The choice is saved in `localStorage` and defaults to the browser language. Project descriptions, case studies, devlog posts, page titles in search results and the resume PDF stay in English.
-- End-to-end tests and Lighthouse run on every pull request (`.github/workflows/e2e-lighthouse.yml`). The e2e server in `client/e2e/serve.mjs` applies the headers from `vercel.json`, so a CSP mistake fails the build. Desktop Lighthouse fails below 0.9 for performance and accessibility. Mobile fails on accessibility and warns on the rest.
-- Project pages (`/projects/:id`) come from `client/src/data/caseStudies.js`, the same data as the resume case studies. Each entry can have `problem`, `solution`, `screenshots` and `links`; sections only render when the field exists. To add screenshots, put images in `client/public/screenshots/<id>/` and list them as `{ src, alt, caption }`. Add `projectId` to link a case study from its card on `/projects`.
-- Devlog posts are Markdown files in `client/content/posts/` with `title`, `date` (YYYY-MM-DD), `description` (160 characters or fewer), `tags: [a, b]` and an optional `draft: true`. Run `generate:blog` and `generate:og`, then commit the generated files. Raw HTML in posts is escaped on purpose.
-- `/api/github` caches for 30 minutes, serves the last good copy if GitHub fails, and falls back to a snapshot built from `projects.json`. The activity chart counts pushes from GitHub's public events feed, which only reaches back about 90 days.
-- Accessibility is checked in tests: axe-core runs against each page in jsdom, and `src/a11y/contrast.test.js` checks the design tokens for WCAG AA in both themes. Real color contrast on rendered pages still needs a browser check (Lighthouse).
+[![Email](https://img.shields.io/badge/Email_me-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lancercrusher2@gmail.com)
+[![Contact](https://img.shields.io/badge/Contact_form-8B5CF6?style=for-the-badge)](https://tfxnexus.vercel.app/contact)
+[![Resume](https://img.shields.io/badge/Resume-22D3EE?style=for-the-badge)](https://tfxnexus.vercel.app/resume)
 
-- `GET /health` exists so an uptime monitor can keep the free Render instance awake.
-- `/api/*` is rate limited to 60 requests per minute per IP.
-- Per-route titles, descriptions and social images live in `client/src/data/siteMeta.js`. To add a page, add an entry there, then run `generate:og` and commit the PNG. The sitemap is rebuilt on every build.
-- The resume PDF is generated, not hand edited. After changing `resume.json` or `profile.json`, run `generate:resume` and commit `resume.pdf` and `client/scripts/resume.lock`. A test fails if they drift. Keep `server/data/resume.json` identical to the client copy.
-- `client/vercel.json` sets a Content Security Policy, `X-Content-Type-Options` and `Referrer-Policy`. If you edit the inline theme script in `client/index.html`, update its `sha256` in the CSP (a test tells you the new value). New third party hosts (fonts, APIs, analytics) must be added to the CSP too.
-- The 3D hero only loads on capable devices (no reduced motion, no Save-Data, more than 2 cores, WebGL available). Everyone else gets a static SVG backdrop.
-- The fonts in `client/scripts/fonts/` are only used to render social images. They are SIL Open Font License.
-- Content lives in `client/src/data/` (`projects.json`, `caseStudies.js`, `profile.json`, `resume.json`).
-- Cover art is generated by `node scripts/generate-art.mjs` into `client/public/art/`. To use real screenshots or official art, drop a PNG/JPG there and change `imageUrl` in `client/src/data/projects.json`.
-- CI (`.github/workflows/ci.yml`) runs lint, tests and a build on every push and pull request.
+### 💡 "I am him."
+
+![Profile Views](https://komarev.com/ghpvc/?username=TfxNexus&color=8B5CF6&style=flat-square)
+
+</div>
