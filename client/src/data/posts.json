@@ -1,0 +1,14 @@
+[
+  {
+    "slug": "how-i-validated-my-chess-engine-with-perft",
+    "title": "How I validated my chess engine with perft",
+    "date": "2026-12-21",
+    "description": "Perft counts every legal move sequence to a fixed depth. Here is how it checks the Knightfall rules engine.",
+    "tags": [
+      "chess",
+      "testing",
+      "algorithms"
+    ],
+    "readingMinutes": 3
+  }
+]
