@@ -114,12 +114,12 @@ function TimelineEvent({ event }) {
         className="flex-1 pb-10"
       >
         <p className="font-mono-label text-xs mb-1" style={{ color: 'var(--accent-dev)' }}>{event.date}</p>
-        <h3 className="text-base font-bold mb-1.5" style={{ color: 'var(--text-primary)' }}>{event.title}</h3>
+        <h2 className="text-base font-bold mb-1.5" style={{ color: 'var(--text-primary)' }}>{event.title}</h2>
         <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{event.description}</p>
         {event.image && (
           <img
             src={event.image}
-            alt={event.title}
+            alt=""
             loading="lazy"
             decoding="async"
             className="w-full h-40 sm:h-48 object-cover border"

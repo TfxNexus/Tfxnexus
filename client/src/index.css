@@ -11,7 +11,7 @@
   --border-hairline-strong: #CFC6DA;
   --text-primary: #1D1826;
   --text-secondary: #4F485C;
-  --text-muted: #7A7288;
+  --text-muted: #6B637B;
   --on-accent: #FFFFFF;
   --glass: rgba(247, 244, 250, 0.72);
 
@@ -20,14 +20,14 @@
   --accent-dev-dim: rgba(53, 80, 214, 0.16);
 
   /* Gaming register, osu! pink */
-  --accent-game: #D62C7E;
+  --accent-game: #C42670;
   --accent-game-dim: rgba(214, 44, 126, 0.16);
   --accent-game-bg: #FFF1F7;
   --accent-game-border: #F2C6DA;
   --game-title: #2B0F1E;
   --game-text: #6B4658;
   --game-label: #B02468;
-  --game-muted: #8A6A7B;
+  --game-muted: #7A5C6C;
   --game-overlay: rgba(214, 44, 126, 0.06);
   --halftone: #F6D7E5;
 
@@ -43,7 +43,7 @@ html.dark {
   --border-hairline-strong: #3A3346;
   --text-primary: #F2EEF6;
   --text-secondary: #B3ACBD;
-  --text-muted: #7E778A;
+  --text-muted: #8C8598;
   --on-accent: #110E16;
   --glass: rgba(17, 14, 22, 0.6);
 
@@ -65,6 +65,7 @@ html.dark {
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* keeps focused elements clear of the sticky nav */
     -webkit-font-smoothing: antialiased;
     background-color: var(--bg);
     color: var(--text-primary);
@@ -207,3 +208,23 @@ html.dark {
     font-size: 0.8em;
   }
 }
+
+/* Devlog posts: Markdown rendered at build time, styled with the site tokens. */
+.post-body { color: var(--text-secondary); line-height: 1.75; font-size: 1.0625rem; }
+.post-body > * + * { margin-top: 1.25rem; }
+.post-body h2 { color: var(--text-primary); font-size: 1.5rem; font-weight: 700; margin-top: 2.5rem; line-height: 1.25; }
+.post-body h3 { color: var(--text-primary); font-size: 1.2rem; font-weight: 700; margin-top: 2rem; }
+.post-body a { color: var(--accent-dev); text-decoration: underline; text-underline-offset: 3px; }
+.post-body ul, .post-body ol { padding-left: 1.25rem; }
+.post-body ul { list-style: disc; }
+.post-body ol { list-style: decimal; }
+.post-body li + li { margin-top: 0.4rem; }
+.post-body strong { color: var(--text-primary); }
+.post-body blockquote { border-left: 2px solid var(--accent-dev); padding-left: 1rem; color: var(--text-muted); }
+.post-body code { font-family: var(--font-mono); font-size: 0.9em; background: var(--bg-raised); border: 1px solid var(--border-hairline); padding: 0.1em 0.35em; }
+.post-body pre { background: var(--bg-raised); border: 1px solid var(--border-hairline); padding: 1rem; overflow-x: auto; }
+.post-body pre code { background: none; border: 0; padding: 0; }
+.post-body img { max-width: 100%; height: auto; border: 1px solid var(--border-hairline-strong); }
+.post-body table { display: block; overflow-x: auto; border-collapse: collapse; }
+.post-body th, .post-body td { border: 1px solid var(--border-hairline); padding: 0.4rem 0.75rem; text-align: left; }
+.post-body hr { border: 0; border-top: 1px solid var(--border-hairline); }

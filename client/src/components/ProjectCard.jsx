@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
-import { Terminal, ExternalLink, Gamepad2, Code2, Lock } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Terminal, ExternalLink, Gamepad2, Code2, Lock, FileText } from 'lucide-react'
 import profile from '../data/profile.json'
 import { SkillTag } from './SkillTag'
 import { TiltCard } from './TiltCard'
+import { caseStudies } from '../data/caseStudies'
 
 const categoryIcon = {
   Games: Gamepad2,
@@ -12,6 +14,7 @@ const categoryIcon = {
 export function ProjectCard({ project, index = 0, category }) {
   const { title, description, techStack, repoUrl, liveUrl, imageUrl, private: isPrivate } = project
   const Icon = categoryIcon[category] || Code2
+  const study = caseStudies.find(c => c.projectId === project.id)
 
   return (
     <motion.div
@@ -37,7 +40,7 @@ export function ProjectCard({ project, index = 0, category }) {
         <div className="relative w-full h-44 overflow-hidden flex-shrink-0" style={{ background: 'var(--bg)' }}>
           <img
             src={imageUrl}
-            alt={title}
+            alt=""
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -67,8 +70,17 @@ export function ProjectCard({ project, index = 0, category }) {
           </div>
         )}
 
-        {(repoUrl || liveUrl || isPrivate) && (
+        {(repoUrl || liveUrl || isPrivate || study) && (
           <div className="flex gap-4 pt-3 mt-auto border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+            {study && (
+              <Link
+                to={`/projects/${study.id}`}
+                className="flex items-center gap-1.5 font-mono-label text-xs transition-colors"
+                style={{ color: 'var(--accent-dev)' }}
+              >
+                <FileText size={13} strokeWidth={1.75} /> Case study
+              </Link>
+            )}
             {repoUrl && (
               <a
                 href={repoUrl}

@@ -9,6 +9,7 @@ const links = [
   { to: '/projects', label: 'Projects' },
   { to: '/resume', label: 'Resume' },
   { to: '/history', label: 'History' },
+  { to: '/blog', label: 'Devlog' },
   { to: '/chess', label: 'Chess' },
 ]
 
@@ -23,6 +24,7 @@ export function NavBar() {
 
   return (
     <nav
+      aria-label="Main"
       className="sticky top-0 z-50 backdrop-blur-md border-b"
       style={{ background: 'var(--glass)', borderColor: 'var(--border-hairline)' }}
     >

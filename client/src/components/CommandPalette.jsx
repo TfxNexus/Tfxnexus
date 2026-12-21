@@ -81,7 +81,7 @@ export function CommandPalette() {
             onKeyDown={onInputKey}
             placeholder="Jump to a page or link"
             aria-label="Search commands"
-            className="flex-1 py-3.5 text-sm bg-transparent outline-none"
+            className="flex-1 py-3.5 text-sm bg-transparent focus-visible:outline-offset-[-2px]"
             style={{ color: 'var(--text-primary)' }}
           />
         </div>
