@@ -5,5 +5,12 @@
   <url><loc>https://tfxnexus.vercel.app/projects</loc></url>
   <url><loc>https://tfxnexus.vercel.app/resume</loc></url>
   <url><loc>https://tfxnexus.vercel.app/chess</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/blog</loc></url>
   <url><loc>https://tfxnexus.vercel.app/history</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/knightfall-chess</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/pet-clinic</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/rmit-store-pipeline</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/rentxe</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/sql-backend</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft</loc></url>
 </urlset>

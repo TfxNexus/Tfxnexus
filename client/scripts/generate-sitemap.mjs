@@ -18,7 +18,14 @@ const SOURCES = {
   '/projects': ['src/pages/ProjectsPage.jsx', 'src/data/projects.json'],
   '/resume': ['src/pages/ResumePage.jsx', 'src/data/resume.json', 'src/data/caseStudies.js'],
   '/history': ['src/pages/HistoryPage.jsx'],
+  '/blog': ['content/posts', 'src/pages/BlogPage.jsx'],
   '/chess': ['src/chess'],
+}
+
+function sourcesFor(path) {
+  if (path.startsWith('/blog/')) return [`content/posts/${path.slice('/blog/'.length)}.md`]
+  if (path.startsWith('/projects/')) return ['src/data/caseStudies.js', 'src/pages/ProjectDetailPage.jsx']
+  return SOURCES[path]
 }
 
 function lastModified(paths) {
@@ -51,7 +58,7 @@ export function buildRobots(site = SITE) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const routes = collectRoutes().map(r => ({ ...r, lastmod: r.lastmod || lastModified(SOURCES[r.path]) }))
+  const routes = collectRoutes().map(r => ({ ...r, lastmod: r.lastmod || lastModified(sourcesFor(r.path)) }))
   writeFileSync(join(root, 'public/sitemap.xml'), buildSitemap(routes))
   writeFileSync(join(root, 'public/robots.txt'), buildRobots())
   console.log(`sitemap.xml: ${routes.length} urls`)

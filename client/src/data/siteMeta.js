@@ -1,3 +1,6 @@
+import { caseStudies } from './caseStudies.js'
+import posts from './posts.json' with { type: 'json' }
+
 // Single source of truth for per-route metadata.
 // Read by RouteEffects (browser) and by scripts/generate-sitemap.mjs and
 // scripts/generate-og.mjs (Node), so keep this file free of JSX and import.meta.env.
@@ -40,6 +43,12 @@ export const ROUTES = {
     description: 'Play Knightfall, a chess app by Johnny Tran with a from-scratch rules engine and computer opponent. Runs in your browser.',
     ogImage: '/og/chess.png',
   },
+  '/blog': {
+    title: 'Devlog | Johnny Tran',
+    heading: 'Devlog',
+    description: 'Notes from Johnny Tran on building web apps, games and a chess engine, with an RSS feed.',
+    ogImage: '/og/blog.png',
+  },
   '/history': {
     title: 'History | Johnny Tran',
     heading: 'History',
@@ -55,17 +64,50 @@ export const NOT_FOUND = {
   ogImage: DEFAULT_OG_IMAGE,
 }
 
-// Routes with a parameter (for example /projects/:id) are added here by the
-// features that introduce them. Each resolver returns route metadata or null.
-export const DYNAMIC_RESOLVERS = []
+const clip = (text, max = 160) => {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 3)
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[ ,.;:]+$/, '') + '...'
+}
+
+// Routes generated from data. Each helper returns { '/path': meta }.
+function projectRoutes() {
+  return Object.fromEntries(
+    caseStudies.map(study => [
+      `/projects/${study.id}`,
+      {
+        title: `${study.title} | ${SITE_NAME}`,
+        heading: study.title,
+        description: clip(study.summary),
+        ogImage: `/og/project-${study.id}.png`,
+      },
+    ]),
+  )
+}
+
+function blogRoutes() {
+  return Object.fromEntries(
+    posts.map(post => [
+      `/blog/${post.slug}`,
+      {
+        title: `${post.title} | ${SITE_NAME}`,
+        heading: post.title,
+        description: clip(post.description),
+        ogImage: `/og/blog-${post.slug}.png`,
+      },
+    ]),
+  )
+}
+
+export const dynamicRoutes = () => ({ ...projectRoutes(), ...blogRoutes() })
+
+// Every indexable route, static and generated. Used by the sitemap and image scripts.
+export const allRoutes = () => ({ ...ROUTES, ...dynamicRoutes() })
 
 export function resolveRoute(pathname) {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
-  if (path in ROUTES) return { path, ...ROUTES[path], known: true }
-  for (const resolve of DYNAMIC_RESOLVERS) {
-    const hit = resolve(path)
-    if (hit) return { path, ...hit, known: true }
-  }
+  const hit = allRoutes()[path]
+  if (hit) return { path, ...hit, known: true }
   return { path: '/', ...NOT_FOUND, known: false }
 }
 

@@ -1,0 +1,123 @@
+import { Fragment } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { ArrowLeft } from 'lucide-react'
+import { AnimatedPage } from '../components/AnimatedPage'
+import { SkillTag } from '../components/SkillTag'
+import { getCaseStudy } from '../data/caseStudies'
+import { NotFoundPage } from './NotFoundPage'
+
+function Section({ label, children }) {
+  return (
+    <section>
+      <div className="flex items-center gap-4 mb-5">
+        <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>{label}</h2>
+        <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
+      </div>
+      {children}
+    </section>
+  )
+}
+
+const linkClass = 'font-mono-label text-xs underline underline-offset-4'
+const linkStyle = { color: 'var(--accent-dev)' }
+
+export function ProjectDetailPage() {
+  const { id } = useParams()
+  const study = getCaseStudy(id)
+  if (!study) return <NotFoundPage />
+
+  return (
+    <AnimatedPage>
+      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-12">
+        <header>
+          <Link to="/projects" className="inline-flex items-center gap-1.5 font-mono-label text-xs mb-8" style={{ color: 'var(--text-muted)' }}>
+            <ArrowLeft size={13} strokeWidth={1.75} /> All projects
+          </Link>
+          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{study.context}</p>
+          <h1 className="text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>{study.title}</h1>
+          <p className="text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.summary}</p>
+        </header>
+
+        {study.image && (
+          <img
+            src={study.image}
+            alt={`${study.title} illustration`}
+            decoding="async"
+            className="w-full h-48 sm:h-64 object-cover border"
+            style={{ borderColor: 'var(--border-hairline-strong)' }}
+          />
+        )}
+
+        {study.problem && (
+          <Section label="The problem">
+            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.problem}</p>
+          </Section>
+        )}
+
+        {study.solution && (
+          <Section label="The solution">
+            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.solution}</p>
+          </Section>
+        )}
+
+        {study.flow && (
+          <Section label="How it fits together">
+            <ol className="flex flex-wrap items-center gap-1.5" aria-label="Stages">
+              {study.flow.map((step, i) => (
+                <Fragment key={step}>
+                  {i > 0 && <li aria-hidden="true" style={{ color: 'var(--text-muted)' }}>→</li>}
+                  <li className="px-2.5 py-1 text-xs border" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--bg-raised)' }}>{step}</li>
+                </Fragment>
+              ))}
+            </ol>
+          </Section>
+        )}
+
+        <Section label="What I did">
+          <ul className="space-y-2 list-disc pl-5" style={{ color: 'var(--text-secondary)' }}>
+            {study.highlights.map(h => <li key={h}>{h}</li>)}
+          </ul>
+        </Section>
+
+        {study.screenshots?.length > 0 && (
+          <Section label="Screenshots">
+            <div className="grid gap-6 sm:grid-cols-2">
+              {study.screenshots.map(shot => (
+                <figure key={shot.src}>
+                  <img
+                    src={shot.src}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full border"
+                    style={{ borderColor: 'var(--border-hairline-strong)' }}
+                  />
+                  {shot.caption && (
+                    <figcaption className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>{shot.caption}</figcaption>
+                  )}
+                </figure>
+              ))}
+            </div>
+          </Section>
+        )}
+
+        <Section label="Tech">
+          <div className="flex flex-wrap gap-1.5">
+            {study.tech.map(t => <SkillTag key={t} skill={t} />)}
+          </div>
+        </Section>
+
+        {study.links?.length > 0 && (
+          <Section label="Links">
+            <div className="flex flex-wrap gap-5">
+              {study.links.map(l => (l.internal
+                ? <Link key={l.href} to={l.href} className={linkClass} style={linkStyle}>{l.label} →</Link>
+                : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={linkClass} style={linkStyle}>{l.label} ↗</a>
+              ))}
+            </div>
+          </Section>
+        )}
+      </article>
+    </AnimatedPage>
+  )
+}
