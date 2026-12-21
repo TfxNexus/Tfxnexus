@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { GraduationCap, Wrench, Mail, Terminal, Code2 } from 'lucide-react'
 import profile from '../data/profile.json'
 import { AnimatedPage } from '../components/AnimatedPage'
+import { useLanguage } from '../i18n/context'
 
 function SectionLabel({ Icon, children }) {
   return (
@@ -13,13 +14,14 @@ function SectionLabel({ Icon, children }) {
 }
 
 const skillGroups = [
-  { title: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
-  { title: 'Backend and data', items: ['Node.js', 'Express', 'Java', 'SQL'] },
-  { title: 'Tools', items: ['Git', 'Vite', 'Vercel', 'Render'] },
-  { title: 'Testing and DevOps (coursework)', items: ['Selenium', 'Katalon', 'JMeter', 'Jira', 'Jenkins', 'Docker', 'Ansible', 'CloudFormation'] },
+  { key: 'about.group.frontend', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind CSS'] },
+  { key: 'about.group.backend', items: ['Node.js', 'Express', 'Java', 'SQL'] },
+  { key: 'about.group.tools', items: ['Git', 'Vite', 'Vercel', 'Render'] },
+  { key: 'about.group.testing', items: ['Selenium', 'Katalon', 'JMeter', 'Jira', 'Jenkins', 'Docker', 'Ansible', 'CloudFormation'] },
 ]
 
 export function AboutPage() {
+  const { t } = useLanguage()
 
 
   return (
@@ -35,9 +37,9 @@ export function AboutPage() {
               JT
             </div>
             <div>
-              <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Profile</p>
+              <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('about.profile')}</p>
               <h1 className="text-4xl font-bold mb-1" style={{ color: 'var(--text-primary)' }}>{profile.name}</h1>
-              <p style={{ color: 'var(--text-secondary)' }}>{profile.tagline}</p>
+              <p style={{ color: 'var(--text-secondary)' }}>{t('profile.tagline')}</p>
             </div>
           </div>
         </div>
@@ -47,9 +49,9 @@ export function AboutPage() {
 
         {/* Bio */}
         <section>
-          <SectionLabel Icon={Code2}>About me</SectionLabel>
+          <SectionLabel Icon={Code2}>{t('about.aboutMe')}</SectionLabel>
           <div className="border p-6" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
-            <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{profile.bio}</p>
+            <p className="text-base leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{t('profile.bio')}</p>
           </div>
         </section>
 
@@ -60,11 +62,11 @@ export function AboutPage() {
               <GraduationCap size={28} strokeWidth={1.5} style={{ color: 'var(--accent-dev)' }} className="flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-mono-label text-xs mb-1" style={{ color: 'var(--accent-dev)' }}>
-                  Academic achievement
+                  {t('about.academic')}
                 </p>
-                <h3 className="text-xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>50% Merit Scholarship, RMIT University</h3>
+                <h3 className="text-xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t('about.scholarship')}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  I started at RMIT University in March 2025 on a 50% merit scholarship.
+                  {t('about.scholarshipP')}
                 </p>
               </div>
             </div>
@@ -73,11 +75,11 @@ export function AboutPage() {
 
         {/* Skills */}
         <section>
-          <SectionLabel Icon={Wrench}>Skills</SectionLabel>
+          <SectionLabel Icon={Wrench}>{t('about.skills')}</SectionLabel>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
             {skillGroups.map(group => (
-              <div key={group.title} className="border p-5" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
-                <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>{group.title}</p>
+              <div key={group.key} className="border p-5" style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }}>
+                <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>{t(group.key)}</p>
                 <div className="flex flex-wrap gap-2">
                   {group.items.map(item => (
                     <span key={item} className="px-2.5 py-1 text-sm border rounded-sm" style={{ borderColor: 'var(--accent-dev-dim)', color: 'var(--text-primary)' }}>{item}</span>
@@ -90,7 +92,7 @@ export function AboutPage() {
 
         {/* Contact */}
         <section>
-          <SectionLabel Icon={Mail}>Get in touch</SectionLabel>
+          <SectionLabel Icon={Mail}>{t('about.getInTouch')}</SectionLabel>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-px" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
             <a
               href={`mailto:${profile.contact.email}`}

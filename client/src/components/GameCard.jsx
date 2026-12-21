@@ -4,6 +4,7 @@ import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { TiltCard } from './TiltCard'
 import { ROWS, cleanRows } from '../lib/statRows'
+import { useLanguage } from '../i18n/context'
 
 function Badge({ state }) {
   const live = state === 'Live'
@@ -25,6 +26,7 @@ function Stat({ label, value }) {
 }
 
 function LiveBlock({ stats, url }) {
+  const { t } = useLanguage()
   const { data, loading, error } = useFetch(`${API_BASE}/api/stats/${stats.type}`)
   const fresh = !error && data ? cleanRows(ROWS[stats.type]?.(data) ?? []) : []
   const saved = (stats.fallback ?? []).map(r => [r.label, r.value])
@@ -34,18 +36,18 @@ function LiveBlock({ stats, url }) {
   return (
     <div className="mt-2">
       <div className="flex items-center justify-between mb-1">
-        <span className="font-mono-label text-xs" style={{ color: 'var(--game-label)' }}>Stats</span>
+        <span className="font-mono-label text-xs" style={{ color: 'var(--game-label)' }}>{t('card.stats')}</span>
         {(rows.length > 0 || !loading) && rows.length > 0 && <Badge state={state} />}
       </div>
       {rows.length > 0 ? (
-        <div className={`grid gap-1.5 ${rows.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`} title={state === 'Saved' ? 'Live stats are unavailable, showing the last saved numbers' : undefined}>
+        <div className={`grid gap-1.5 ${rows.length === 3 ? 'grid-cols-3' : 'grid-cols-2'}`} title={state === 'Saved' ? t('card.saved') : undefined}>
           {rows.map(([label, value]) => <Stat key={label} label={label} value={value} />)}
         </div>
       ) : (
         <p className="text-xs" style={{ color: 'var(--game-muted)' }}>
-          {loading ? 'Loading...' : 'Live stats are offline right now.'}
+          {loading ? t('card.loading') : t('card.offline')}
           {!loading && url && (
-            <> <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-game)' }}>View profile</a></>
+            <> <a href={url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--accent-game)' }}>{t('card.viewProfile')}</a></>
           )}
         </p>
       )}

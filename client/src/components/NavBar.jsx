@@ -2,15 +2,17 @@ import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { DarkModeToggle } from './DarkModeToggle'
+import { LanguageToggle } from './LanguageToggle'
+import { useLanguage } from '../i18n/context'
 
 const links = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/resume', label: 'Resume' },
-  { to: '/history', label: 'History' },
-  { to: '/blog', label: 'Devlog' },
-  { to: '/chess', label: 'Chess' },
+  { to: '/', key: 'nav.home' },
+  { to: '/about', key: 'nav.about' },
+  { to: '/projects', key: 'nav.projects' },
+  { to: '/resume', key: 'nav.resume' },
+  { to: '/history', key: 'nav.history' },
+  { to: '/blog', key: 'nav.devlog' },
+  { to: '/chess', key: 'nav.chess' },
 ]
 
 function navLinkClass({ isActive }) {
@@ -20,11 +22,12 @@ function navLinkClass({ isActive }) {
 }
 
 export function NavBar() {
+  const { t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <nav
-      aria-label="Main"
+      aria-label={t('nav.main')}
       className="sticky top-0 z-50 backdrop-blur-md border-b"
       style={{ background: 'var(--glass)', borderColor: 'var(--border-hairline)' }}
     >
@@ -41,7 +44,7 @@ export function NavBar() {
 
         {/* Desktop links */}
         <div className="hidden md:flex items-center gap-7 font-mono-label text-xs">
-          {links.map(({ to, label }) => (
+          {links.map(({ to, key }) => (
             <NavLink
               key={to}
               to={to}
@@ -51,27 +54,29 @@ export function NavBar() {
                 color: isActive ? 'var(--accent-dev)' : 'var(--text-muted)',
               })}
             >
-              {label}
+              {t(key)}
             </NavLink>
           ))}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('open-palette'))}
-            aria-label="Open command palette"
+            aria-label={t('nav.palette')}
             className="px-2 py-1 border text-xs"
             style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-muted)' }}
           >
             {/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'}
           </button>
+          <LanguageToggle />
           <DarkModeToggle />
         </div>
 
         {/* Mobile controls */}
         <div className="flex items-center gap-1 md:hidden">
+          <LanguageToggle />
           <DarkModeToggle />
           <button
             onClick={() => setMenuOpen(prev => !prev)}
-            aria-label="Toggle menu"
+            aria-label={t('nav.menu')}
             className="p-2 transition-colors"
             style={{ color: 'var(--text-muted)' }}
           >
@@ -86,7 +91,7 @@ export function NavBar() {
           className="md:hidden border-t pb-2 font-mono-label text-xs"
           style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg)' }}
         >
-          {links.map(({ to, label }) => (
+          {links.map(({ to, key }) => (
             <NavLink
               key={to}
               to={to}
@@ -97,7 +102,7 @@ export function NavBar() {
               })}
               onClick={() => setMenuOpen(false)}
             >
-              {label}
+              {t(key)}
             </NavLink>
           ))}
         </div>

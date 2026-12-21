@@ -5,6 +5,8 @@ import profile from '../data/profile.json'
 import { SkillTag } from './SkillTag'
 import { TiltCard } from './TiltCard'
 import { caseStudies } from '../data/caseStudies'
+import { trackEvent } from '../lib/track'
+import { useLanguage } from '../i18n/context'
 
 const categoryIcon = {
   Games: Gamepad2,
@@ -12,6 +14,7 @@ const categoryIcon = {
 }
 
 export function ProjectCard({ project, index = 0, category }) {
+  const { t } = useLanguage()
   const { title, description, techStack, repoUrl, liveUrl, imageUrl, private: isPrivate } = project
   const Icon = categoryIcon[category] || Code2
   const study = caseStudies.find(c => c.projectId === project.id)
@@ -75,21 +78,23 @@ export function ProjectCard({ project, index = 0, category }) {
             {study && (
               <Link
                 to={`/projects/${study.id}`}
+                onClick={() => trackEvent('project_click', { id: project.id, target: 'case_study' })}
                 className="flex items-center gap-1.5 font-mono-label text-xs transition-colors"
                 style={{ color: 'var(--accent-dev)' }}
               >
-                <FileText size={13} strokeWidth={1.75} /> Case study
+                <FileText size={13} strokeWidth={1.75} /> {t('card.caseStudy')}
               </Link>
             )}
             {repoUrl && (
               <a
                 href={repoUrl}
+                onClick={() => trackEvent('project_click', { id: project.id, target: 'source' })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 font-mono-label text-xs transition-colors"
                 style={{ color: 'var(--accent-dev)' }}
               >
-                <Terminal size={13} strokeWidth={1.75} /> Source
+                <Terminal size={13} strokeWidth={1.75} /> {t('card.source')}
               </a>
             )}
             {isPrivate && (
@@ -99,18 +104,19 @@ export function ProjectCard({ project, index = 0, category }) {
                 style={{ color: 'var(--text-muted)' }}
                 title="The repository is private. Email to request access."
               >
-                <Lock size={13} strokeWidth={1.75} /> Private repo, request access
+                <Lock size={13} strokeWidth={1.75} /> {t('card.private')}
               </a>
             )}
             {liveUrl && (
               <a
                 href={liveUrl}
+                onClick={() => trackEvent('project_click', { id: project.id, target: 'visit' })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-1.5 font-mono-label text-xs transition-colors"
                 style={{ color: 'var(--accent-dev)' }}
               >
-                <ExternalLink size={13} strokeWidth={1.75} /> Visit
+                <ExternalLink size={13} strokeWidth={1.75} /> {t('card.visit')}
               </a>
             )}
           </div>

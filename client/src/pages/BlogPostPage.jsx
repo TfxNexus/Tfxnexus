@@ -6,8 +6,10 @@ import { LoadingSpinner } from '../components/LoadingSpinner'
 import posts from '../data/posts.json'
 import { formatPostDate } from '../lib/formatPostDate'
 import { NotFoundPage } from './NotFoundPage'
+import { useLanguage } from '../i18n/context'
 
 export function BlogPostPage() {
+  const { t, lang } = useLanguage()
   const { slug } = useParams()
   const post = posts.find(p => p.slug === slug)
   const [loaded, setLoaded] = useState({ slug: null, html: '' })
@@ -30,10 +32,10 @@ export function BlogPostPage() {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-16">
         <header className="mb-10">
           <Link to="/blog" className="inline-flex items-center gap-1.5 font-mono-label text-xs mb-8" style={{ color: 'var(--text-muted)' }}>
-            <ArrowLeft size={13} strokeWidth={1.75} /> All posts
+            <ArrowLeft size={13} strokeWidth={1.75} /> {t('blog.back')}
           </Link>
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>
-            <time dateTime={post.date}>{formatPostDate(post.date)}</time> · {post.readingMinutes} min read
+            <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {t('blog.read', { n: post.readingMinutes })}
           </p>
           <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>{post.title}</h1>
         </header>

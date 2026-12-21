@@ -1,4 +1,5 @@
 import { Suspense, lazy } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { NavBar } from './components/NavBar'
 import { LeftSidebar, RightSidebar } from './components/PageSidebar'
@@ -15,6 +16,7 @@ const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ defa
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })))
 const BlogPage = lazy(() => import('./pages/BlogPage').then(m => ({ default: m.BlogPage })))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })))
+const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })))
 const ResumePage = lazy(() => import('./pages/ResumePage').then(m => ({ default: m.ResumePage })))
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then(m => ({ default: m.HistoryPage })))
 const ChessPage = lazy(() => import('./pages/ChessPage').then(m => ({ default: m.ChessPage })))
@@ -50,6 +52,7 @@ export default function App() {
                   <Route path="/projects" element={<ProjectsPage />} />
                   <Route path="/projects/:id" element={<ProjectDetailPage />} />
                   <Route path="/blog" element={<BlogPage />} />
+                  <Route path="/contact" element={<ContactPage />} />
                   <Route path="/blog/:slug" element={<BlogPostPage />} />
                   <Route path="/resume" element={<ResumePage />} />
                   <Route path="/history" element={<HistoryPage />} />
@@ -63,6 +66,7 @@ export default function App() {
         </div>
       </div>
       <Footer />
+      <Analytics />
     </div>
   )
 }

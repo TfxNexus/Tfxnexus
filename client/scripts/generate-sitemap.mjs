@@ -19,6 +19,7 @@ const SOURCES = {
   '/resume': ['src/pages/ResumePage.jsx', 'src/data/resume.json', 'src/data/caseStudies.js'],
   '/history': ['src/pages/HistoryPage.jsx'],
   '/blog': ['content/posts', 'src/pages/BlogPage.jsx'],
+  '/contact': ['src/pages/ContactPage.jsx'],
   '/chess': ['src/chess'],
 }
 

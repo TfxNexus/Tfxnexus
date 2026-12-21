@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { Terminal, Video, Music, Mail, Download } from 'lucide-react'
 import profile from '../data/profile.json'
+import { useLanguage } from '../i18n/context'
 
 const links = [
-  { label: 'GitHub', href: 'https://github.com/TfxNexus', Icon: Terminal },
+  { key: 'footer.github', href: 'https://github.com/TfxNexus', Icon: Terminal },
   { label: 'YouTube', href: 'https://www.youtube.com/@TfxNexusOsu', Icon: Video },
-  { label: 'osu! profile', href: 'https://osu.ppy.sh/users/Tfx%20Nexus', Icon: Music },
+  { key: 'side.osuLink', href: 'https://osu.ppy.sh/users/Tfx%20Nexus', Icon: Music },
 ]
 
 const card = { borderColor: 'var(--border-hairline)', background: 'var(--bg-raised)' }
@@ -38,31 +39,33 @@ function PlayfieldArt() {
 }
 
 export function LeftSidebar() {
+  const { t } = useLanguage()
   const time = useVietnamTime()
   return (
-    <aside aria-label="Status" className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
+    <aside aria-label={t('side.status')} className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
       <div className="border p-4" style={card}>
-        <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Right now</p>
+        <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>{t('side.rightNow')}</p>
         <ul className="space-y-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
           <li className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full" style={{ background: 'var(--accent-dev)' }} />
-            Open to internships
+            {t('side.open')}
           </li>
-          <li>Studying IT at RMIT</li>
-          <li>Ho Chi Minh City, {time}</li>
+          <li>{t('side.studying')}</li>
+          <li>{t('side.city', { time })}</li>
         </ul>
       </div>
       <div className="border p-4" style={card}>
         <PlayfieldArt />
-        <p className="font-mono-label text-xs mt-2 text-center" style={{ color: 'var(--text-muted)' }}>osu! since 2018</p>
+        <p className="font-mono-label text-xs mt-2 text-center" style={{ color: 'var(--text-muted)' }}>{t('side.osu')}</p>
       </div>
     </aside>
   )
 }
 
 export function RightSidebar() {
+  const { t } = useLanguage()
   return (
-    <aside aria-label="Profile" className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
+    <aside aria-label={t('side.profile')} className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
       <div className="border p-4 flex flex-col items-center text-center gap-3" style={card}>
         <div
           className="w-16 h-16 flex items-center justify-center text-lg font-bold border"
@@ -79,7 +82,7 @@ export function RightSidebar() {
           className="w-full flex items-center justify-center gap-2 px-3 py-2 font-mono-label text-xs"
           style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
         >
-          <Mail size={13} /> Email me
+          <Mail size={13} /> {t('side.email')}
         </a>
         <a
           href="/resume.pdf"
@@ -87,16 +90,16 @@ export function RightSidebar() {
           className="w-full flex items-center justify-center gap-2 px-3 py-2 font-mono-label text-xs border"
           style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}
         >
-          <Download size={13} /> Resume PDF
+          <Download size={13} /> {t('side.resume')}
         </a>
       </div>
       <div className="border p-4" style={card}>
-        <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Links</p>
+        <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>{t('side.links')}</p>
         <div className="flex flex-col gap-2.5">
-          {links.map(({ label, href, Icon }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
+          {links.map(({ key, label, href, Icon }) => (
+            <a key={key || label} href={href} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-xs" style={{ color: 'var(--text-secondary)' }}>
               <Icon size={14} strokeWidth={1.75} />
-              {label}
+              {key ? t(key) : label}
             </a>
           ))}
         </div>
