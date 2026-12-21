@@ -1,1 +1,0 @@
-var e=e=>new Date(`${e}T00:00:00Z`).toLocaleDateString(`en`,{month:`long`,day:`numeric`,year:`numeric`,timeZone:`UTC`});export{e as t};
