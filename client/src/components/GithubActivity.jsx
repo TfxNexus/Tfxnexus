@@ -2,16 +2,18 @@ import { GitBranch, Star } from 'lucide-react'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { githubFallback } from '../lib/githubFallback'
+import { useLanguage } from '../i18n/context'
 
-const formatDate = iso => new Date(iso).toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' })
+const formatDate = (iso, lang) => new Date(iso).toLocaleDateString(lang, { month: 'short', day: 'numeric', year: 'numeric' })
 
 function WeeklyPushes({ weeks, total }) {
+  const { t } = useLanguage()
   const max = Math.max(...weeks, 1)
   return (
     <figure className="border p-4" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
       <div
         role="img"
-        aria-label={`Pushes per week over the last 12 weeks, oldest first: ${weeks.join(', ')}. ${total} in total.`}
+        aria-label={t('github.chart', { list: weeks.join(', '), n: total })}
         className="flex items-end gap-1.5 h-20"
       >
         {weeks.map((count, i) => (
@@ -27,23 +29,24 @@ function WeeklyPushes({ weeks, total }) {
         ))}
       </div>
       <figcaption className="font-mono-label text-xs mt-3" style={{ color: 'var(--text-muted)' }}>
-        {total} {total === 1 ? 'push' : 'pushes'} in the last 12 weeks
+        {t('github.caption', { n: total })}
       </figcaption>
     </figure>
   )
 }
 
 export function GithubActivity() {
+  const { t, lang } = useLanguage()
   const { data, loading } = useFetch(`${API_BASE}/api/github`, { timeoutMs: 8000 })
   const view = data?.repos ? data : githubFallback()
   const live = view.source === 'live'
-  const status = loading ? 'Updating' : live ? (view.stale ? 'Live, last good copy' : 'Live') : 'Saved snapshot'
+  const status = loading ? t('github.updating') : live ? (view.stale ? t('github.stale') : t('github.live')) : t('github.snapshot')
 
   return (
     <section aria-labelledby="github-heading">
       <div className="flex items-center gap-3 mb-5">
         <GitBranch size={18} strokeWidth={1.75} style={{ color: 'var(--accent-dev)' }} />
-        <h2 id="github-heading" className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>GitHub</h2>
+        <h2 id="github-heading" className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('github.title')}</h2>
         <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
         <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{status}</span>
       </div>
@@ -74,7 +77,7 @@ export function GithubActivity() {
                 {repo.stars > 0 && (
                   <span className="inline-flex items-center gap-1"><Star size={12} strokeWidth={1.75} aria-hidden="true" /> {repo.stars}<span className="sr-only"> stars</span></span>
                 )}
-                {repo.pushedAt && <span>Pushed {formatDate(repo.pushedAt)}</span>}
+                {repo.pushedAt && <span>{t('github.pushed', { date: formatDate(repo.pushedAt, lang) })}</span>}
               </p>
             </li>
           ))}
@@ -83,7 +86,7 @@ export function GithubActivity() {
 
       <p className="mt-4">
         <a href={view.profileUrl} target="_blank" rel="noopener noreferrer" className="font-mono-label text-xs underline underline-offset-4" style={{ color: 'var(--accent-dev)' }}>
-          See everything on GitHub ↗
+          {t('github.more')}
         </a>
       </p>
     </section>

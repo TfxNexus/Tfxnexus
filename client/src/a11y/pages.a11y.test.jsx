@@ -7,7 +7,7 @@ import App from '../App'
 
 // Runs axe-core against each page in jsdom. Real color contrast cannot be computed
 // here, so it is covered by contrast.test.js. The /chess page is left to the browser tests.
-const ROUTES = ['/', '/about', '/projects', '/projects/knightfall-chess', '/resume', '/history', '/blog', '/blog/how-i-validated-my-chess-engine-with-perft', '/does-not-exist']
+const ROUTES = ['/', '/about', '/projects', '/projects/knightfall-chess', '/resume', '/history', '/contact', '/blog', '/blog/how-i-validated-my-chess-engine-with-perft', '/does-not-exist']
 
 beforeAll(() => {
   const mq = q => ({ matches: false, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} })

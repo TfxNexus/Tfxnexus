@@ -43,6 +43,12 @@ export const ROUTES = {
     description: 'Play Knightfall, a chess app by Johnny Tran with a from-scratch rules engine and computer opponent. Runs in your browser.',
     ogImage: '/og/chess.png',
   },
+  '/contact': {
+    title: 'Contact | Johnny Tran',
+    heading: 'Contact',
+    description: 'Send Johnny Tran a message about internships, projects or a game of chess.',
+    ogImage: '/og/contact.png',
+  },
   '/blog': {
     title: 'Devlog | Johnny Tran',
     heading: 'Devlog',

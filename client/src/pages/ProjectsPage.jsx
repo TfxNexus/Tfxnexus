@@ -6,6 +6,7 @@ import { GithubActivity } from '../components/GithubActivity'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
+import { useLanguage } from '../i18n/context'
 
 const CATEGORY_ORDER = ['Projects', 'Games', 'Hobbies']
 const CATEGORY_ICONS = {
@@ -29,6 +30,7 @@ function groupByCategory(projects) {
 }
 
 export function ProjectsPage() {
+  const { t } = useLanguage()
   const [activeFilter, setActiveFilter] = useState({})
   const [visibleCount, setVisibleCount] = useState({})
   const [searchQuery, setSearchQuery] = useState({})
@@ -40,9 +42,9 @@ export function ProjectsPage() {
     <AnimatedPage>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
         <div>
-          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>Projects and games</p>
-          <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>What I build and play</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>Games I play, hobbies, and things I've built.</p>
+          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('projects.label')}</p>
+          <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t('projects.title')}</h1>
+          <p style={{ color: 'var(--text-secondary)' }}>{t('projects.intro')}</p>
         </div>
 
         {Object.entries(grouped).map(([category, items]) => {
@@ -66,9 +68,9 @@ export function ProjectsPage() {
                   strokeWidth={1.75}
                   style={{ color: isGameRegister ? 'var(--accent-game)' : 'var(--accent-dev)' }}
                 />
-                <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{category}</h2>
+                <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{t(`projects.cat.${category}`)}</h2>
                 <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
-                <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{filtered.length} items</span>
+                <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{t('projects.items', { n: filtered.length })}</span>
               </div>
 
               {/* Subcategory filter tabs + search */}
@@ -90,7 +92,7 @@ export function ProjectsPage() {
                           borderColor: isActive ? 'var(--accent-game)' : 'var(--border-hairline-strong)',
                         }}
                       >
-                        {sub}
+                        {t(`projects.sub.${sub}`)}
                       </button>
                     )
                   })}
@@ -98,7 +100,7 @@ export function ProjectsPage() {
                     <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2" style={{ color: 'var(--text-muted)' }} />
                     <input
                       type="text"
-                      placeholder="Search..."
+                      placeholder={t('projects.search')}
                       value={searchQuery[category] || ''}
                       onChange={e => setSearchQuery(prev => ({ ...prev, [category]: e.target.value }))}
                       className="pl-7 pr-3 py-1.5 font-mono-label text-xs border w-32"
@@ -129,7 +131,7 @@ export function ProjectsPage() {
                     className="px-6 py-2.5 border font-mono-label text-xs transition-all"
                     style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)', background: 'var(--bg-raised)' }}
                   >
-                    Load more ({filtered.length - shown} remaining)
+                    {t('projects.loadMore', { n: filtered.length - shown })}
                   </button>
                 </div>
               )}

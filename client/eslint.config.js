@@ -5,7 +5,7 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import { defineConfig, globalIgnores } from 'eslint/config'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'playwright-report', 'test-results', '.lighthouseci']),
   {
     files: ['**/*.{js,jsx}'],
     extends: [
@@ -26,5 +26,10 @@ export default defineConfig([
       // `motion` is used as <motion.div>, which core no-unused-vars can't see.
       'no-unused-vars': ['error', { varsIgnorePattern: '^(motion$|[A-Z_])', argsIgnorePattern: '^[A-Z_]' }],
     },
+  },
+  {
+    // Playwright config and end-to-end tests run in Node.
+    files: ['playwright.config.js', 'e2e/**/*.js'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
   },
 ])

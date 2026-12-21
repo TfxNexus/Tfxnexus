@@ -4,6 +4,8 @@ import rateLimit from 'express-rate-limit'
 import { fileURLToPath } from 'url'
 import statsRouter from './routes/stats.js'
 import { createGithubRouter } from './routes/github.js'
+import { createContactRouter } from './routes/contact.js'
+import { createEventsRouter } from './routes/events.js'
 
 const PORT = process.env.PORT || 3001
 
@@ -18,6 +20,9 @@ const allowedOrigins = [
 export function createApp() {
   const app = express()
   app.disable('x-powered-by')
+  // Render sits behind one proxy. Without this every visitor shares the proxy's IP
+  // and the rate limiters would count all traffic together.
+  app.set('trust proxy', 1)
 
   app.use(cors({
     origin: (origin, cb) => cb(null, !origin || allowedOrigins.includes(origin)),
@@ -40,8 +45,17 @@ export function createApp() {
   })
   app.use('/api', statsRouter)
   app.use('/api', createGithubRouter())
+  app.use('/api', createContactRouter())
+  app.use('/api', createEventsRouter())
 
   app.use((req, res) => res.status(404).json({ error: 'Not found' }))
+
+  // Body parser errors (too large, bad JSON) should be JSON, not an HTML stack trace.
+  // eslint-disable-next-line no-unused-vars
+  app.use((err, req, res, next) => {
+    const status = err.status && err.status < 500 ? err.status : 500
+    res.status(status).json({ error: status === 500 ? 'Server error' : 'Bad request' })
+  })
   return app
 }
 

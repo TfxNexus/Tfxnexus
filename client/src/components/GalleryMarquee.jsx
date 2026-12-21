@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import projects from '../data/projects.json'
+import { trackEvent } from '../lib/track'
 
 const games = projects.filter(p => p.category === 'Games' || p.category === 'Hobbies')
 const builds = projects.filter(p => p.category === 'Projects')
@@ -20,6 +21,7 @@ function Row({ items, reverse = false, accent }) {
           <Link
             key={`${p.id}-${i}`}
             to="/projects"
+            onClick={() => trackEvent('project_click', { id: p.id, target: 'marquee' })}
             tabIndex={i >= items.length ? -1 : 0}
             aria-hidden={i >= items.length ? 'true' : undefined}
             className="group relative block w-56 sm:w-64 aspect-[16/9] overflow-hidden border flex-shrink-0"

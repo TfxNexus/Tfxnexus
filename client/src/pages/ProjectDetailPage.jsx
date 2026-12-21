@@ -5,6 +5,7 @@ import { AnimatedPage } from '../components/AnimatedPage'
 import { SkillTag } from '../components/SkillTag'
 import { getCaseStudy } from '../data/caseStudies'
 import { NotFoundPage } from './NotFoundPage'
+import { useLanguage } from '../i18n/context'
 
 function Section({ label, children }) {
   return (
@@ -22,6 +23,7 @@ const linkClass = 'font-mono-label text-xs underline underline-offset-4'
 const linkStyle = { color: 'var(--accent-dev)' }
 
 export function ProjectDetailPage() {
+  const { t } = useLanguage()
   const { id } = useParams()
   const study = getCaseStudy(id)
   if (!study) return <NotFoundPage />
@@ -31,7 +33,7 @@ export function ProjectDetailPage() {
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-12">
         <header>
           <Link to="/projects" className="inline-flex items-center gap-1.5 font-mono-label text-xs mb-8" style={{ color: 'var(--text-muted)' }}>
-            <ArrowLeft size={13} strokeWidth={1.75} /> All projects
+            <ArrowLeft size={13} strokeWidth={1.75} /> {t('detail.back')}
           </Link>
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{study.context}</p>
           <h1 className="text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>{study.title}</h1>
@@ -49,20 +51,20 @@ export function ProjectDetailPage() {
         )}
 
         {study.problem && (
-          <Section label="The problem">
+          <Section label={t('detail.problem')}>
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.problem}</p>
           </Section>
         )}
 
         {study.solution && (
-          <Section label="The solution">
+          <Section label={t('detail.solution')}>
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.solution}</p>
           </Section>
         )}
 
         {study.flow && (
-          <Section label="How it fits together">
-            <ol className="flex flex-wrap items-center gap-1.5" aria-label="Stages">
+          <Section label={t('detail.flow')}>
+            <ol className="flex flex-wrap items-center gap-1.5" aria-label={t('case.stages')}>
               {study.flow.map((step, i) => (
                 <Fragment key={step}>
                   {i > 0 && <li aria-hidden="true" style={{ color: 'var(--text-muted)' }}>→</li>}
@@ -73,14 +75,14 @@ export function ProjectDetailPage() {
           </Section>
         )}
 
-        <Section label="What I did">
+        <Section label={t('detail.did')}>
           <ul className="space-y-2 list-disc pl-5" style={{ color: 'var(--text-secondary)' }}>
             {study.highlights.map(h => <li key={h}>{h}</li>)}
           </ul>
         </Section>
 
         {study.screenshots?.length > 0 && (
-          <Section label="Screenshots">
+          <Section label={t('detail.screenshots')}>
             <div className="grid gap-6 sm:grid-cols-2">
               {study.screenshots.map(shot => (
                 <figure key={shot.src}>
@@ -101,14 +103,14 @@ export function ProjectDetailPage() {
           </Section>
         )}
 
-        <Section label="Tech">
+        <Section label={t('detail.tech')}>
           <div className="flex flex-wrap gap-1.5">
             {study.tech.map(t => <SkillTag key={t} skill={t} />)}
           </div>
         </Section>
 
         {study.links?.length > 0 && (
-          <Section label="Links">
+          <Section label={t('detail.links')}>
             <div className="flex flex-wrap gap-5">
               {study.links.map(l => (l.internal
                 ? <Link key={l.href} to={l.href} className={linkClass} style={linkStyle}>{l.label} →</Link>

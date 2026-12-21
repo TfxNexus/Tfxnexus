@@ -1,9 +1,12 @@
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
+import { trackEvent } from '../lib/track'
 import { TiltCard } from './TiltCard'
 import { caseStudies } from '../data/caseStudies'
+import { useLanguage } from '../i18n/context'
 
 export function CaseStudies({ active }) {
+  const { t } = useLanguage()
   return (
     <div className="space-y-4" style={{ perspective: 1200 }}>
       {caseStudies.map(study => {
@@ -35,7 +38,7 @@ export function CaseStudies({ active }) {
             </div>
             <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{study.summary}</p>
             {study.flow && (
-              <div className="flex flex-wrap items-center gap-1.5 mb-4" aria-label="Stages">
+              <div className="flex flex-wrap items-center gap-1.5 mb-4" aria-label={t('case.stages')}>
                 {study.flow.map((step, i) => (
                   <Fragment key={step}>
                     {i > 0 && <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>→</span>}
@@ -48,8 +51,8 @@ export function CaseStudies({ active }) {
               {study.highlights.map(h => <li key={h}>{h}</li>)}
             </ul>
             <div className="flex flex-wrap gap-4 mb-4">
-              <Link to={`/projects/${study.id}`} className="font-mono-label text-xs underline underline-offset-4" style={{ color: 'var(--accent-dev)' }}>
-                Read the case study →
+              <Link to={`/projects/${study.id}`} onClick={() => trackEvent('case_study_open', { id: study.id })} className="font-mono-label text-xs underline underline-offset-4" style={{ color: 'var(--accent-dev)' }}>
+                {t('case.read')}
               </Link>
               {study.links?.map(l => {
                 const style = { color: 'var(--accent-dev)' }
