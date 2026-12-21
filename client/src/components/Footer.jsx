@@ -10,7 +10,7 @@ export function Footer() {
         <p className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>
           © {year} Johnny Tran
         </p>
-        <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono-label text-xs">
+        <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono-label text-xs">
           <Link to="/about" style={{ color: 'var(--text-muted)' }}>About</Link>
           <Link to="/projects" style={{ color: 'var(--text-muted)' }}>Projects</Link>
           <Link to="/resume" style={{ color: 'var(--text-muted)' }}>Resume</Link>

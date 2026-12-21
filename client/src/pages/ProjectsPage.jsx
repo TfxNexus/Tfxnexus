@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Gamepad2, Target, Code2, Search } from 'lucide-react'
 import projects from '../data/projects.json'
+import { GithubActivity } from '../components/GithubActivity'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
@@ -100,7 +101,7 @@ export function ProjectsPage() {
                       placeholder="Search..."
                       value={searchQuery[category] || ''}
                       onChange={e => setSearchQuery(prev => ({ ...prev, [category]: e.target.value }))}
-                      className="pl-7 pr-3 py-1.5 font-mono-label text-xs border focus:outline-none w-32"
+                      className="pl-7 pr-3 py-1.5 font-mono-label text-xs border w-32"
                       style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}
                     />
                   </div>
@@ -135,6 +136,8 @@ export function ProjectsPage() {
             </section>
           )
         })}
+
+        <GithubActivity />
       </div>
     </AnimatedPage>
   )

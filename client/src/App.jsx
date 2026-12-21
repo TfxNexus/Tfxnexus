@@ -12,6 +12,9 @@ import { CursorGlow } from './components/CursorGlow'
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })))
+const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })))
+const BlogPage = lazy(() => import('./pages/BlogPage').then(m => ({ default: m.BlogPage })))
+const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })))
 const ResumePage = lazy(() => import('./pages/ResumePage').then(m => ({ default: m.ResumePage })))
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then(m => ({ default: m.HistoryPage })))
 const ChessPage = lazy(() => import('./pages/ChessPage').then(m => ({ default: m.ChessPage })))
@@ -38,13 +41,16 @@ export default function App() {
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full">
         <div className="flex gap-6 xl:gap-8 py-0">
           {!hideSidebars && <LeftSidebar />}
-          <main id="main-content" className="flex-1 min-w-0">
+          <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 focus:outline-none">
             <ErrorBoundary key={pathname}>
               <Suspense fallback={<LoadingSpinner />}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/projects/:id" element={<ProjectDetailPage />} />
+                  <Route path="/blog" element={<BlogPage />} />
+                  <Route path="/blog/:slug" element={<BlogPostPage />} />
                   <Route path="/resume" element={<ResumePage />} />
                   <Route path="/history" element={<HistoryPage />} />
                   <Route path="/chess" element={<ChessPage />} />

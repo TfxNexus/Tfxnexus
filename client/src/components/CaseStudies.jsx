@@ -47,17 +47,18 @@ export function CaseStudies({ active }) {
             <ul className="text-sm space-y-1 mb-4 list-disc pl-5" style={{ color: 'var(--text-secondary)' }}>
               {study.highlights.map(h => <li key={h}>{h}</li>)}
             </ul>
-            {study.links && (
-              <div className="flex flex-wrap gap-4 mb-4">
-                {study.links.map(l => {
-                  const style = { color: 'var(--accent-dev)' }
-                  const cls = 'font-mono-label text-xs underline underline-offset-4'
-                  return l.internal
-                    ? <Link key={l.href} to={l.href} className={cls} style={style}>{l.label} →</Link>
-                    : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{l.label} ↗</a>
-                })}
-              </div>
-            )}
+            <div className="flex flex-wrap gap-4 mb-4">
+              <Link to={`/projects/${study.id}`} className="font-mono-label text-xs underline underline-offset-4" style={{ color: 'var(--accent-dev)' }}>
+                Read the case study →
+              </Link>
+              {study.links?.map(l => {
+                const style = { color: 'var(--accent-dev)' }
+                const cls = 'font-mono-label text-xs underline underline-offset-4'
+                return l.internal
+                  ? <Link key={l.href} to={l.href} className={cls} style={style}>{l.label} →</Link>
+                  : <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={cls} style={style}>{l.label} ↗</a>
+              })}
+            </div>
             <div className="flex flex-wrap gap-1.5">
               {study.tech.map(t => (
                 <span

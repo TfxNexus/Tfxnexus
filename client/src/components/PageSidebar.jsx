@@ -40,7 +40,7 @@ function PlayfieldArt() {
 export function LeftSidebar() {
   const time = useVietnamTime()
   return (
-    <aside className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
+    <aside aria-label="Status" className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
       <div className="border p-4" style={card}>
         <p className="font-mono-label text-xs mb-3" style={{ color: 'var(--text-muted)' }}>Right now</p>
         <ul className="space-y-2.5 text-sm" style={{ color: 'var(--text-secondary)' }}>
@@ -62,7 +62,7 @@ export function LeftSidebar() {
 
 export function RightSidebar() {
   return (
-    <aside className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
+    <aside aria-label="Profile" className="hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-20 self-start">
       <div className="border p-4 flex flex-col items-center text-center gap-3" style={card}>
         <div
           className="w-16 h-16 flex items-center justify-center text-lg font-bold border"

@@ -91,7 +91,7 @@ export function GameCard({ project, index = 0 }) {
         {imageUrl ? (
           <img
             src={imageUrl}
-            alt={title}
+            alt=""
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
