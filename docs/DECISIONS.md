@@ -27,3 +27,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-006: No-cookie analytics events
 - **Decision:** Allow-listed events, no IPs stored in logs; Vercel Analytics also used.
 - **Consequences:** Counts reset on restart.
+
+## D-007: Chess is the live Knightfall app in a frame
+- **Decision:** `/chess` is an iframe of the deployed Knightfall app. The old copy in `client/src/chess/` is removed.
+- **Consequences:** Updates arrive with each Knightfall deploy. The CSP lists its origin in `frame-src`. Games and settings saved by the old copy are not visible in the framed app.

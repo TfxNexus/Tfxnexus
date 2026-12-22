@@ -8,6 +8,8 @@ export default {
   'nav.history': 'Hành trình', 'nav.devlog': 'Nhật ký dev', 'nav.chess': 'Cờ vua', 'nav.contact': 'Liên hệ',
   'nav.main': 'Chính', 'nav.palette': 'Mở bảng lệnh', 'nav.menu': 'Bật tắt menu',
 
+  'chess.heading': 'Chơi cờ vua', 'chess.frame': 'Trò chơi cờ vua Knightfall', 'chess.newTab': 'Mở trò chơi trong tab mới',
+
   'theme.toLight': 'Chuyển sang chế độ sáng', 'theme.toDark': 'Chuyển sang chế độ tối', 'theme.light': 'Sáng', 'theme.dark': 'Tối',
 
   'footer.nav': 'Chân trang', 'footer.email': 'Email', 'footer.github': 'GitHub',

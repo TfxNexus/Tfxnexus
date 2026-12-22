@@ -8,7 +8,6 @@ client/
   src/data/         JSON content, case studies, site metadata
   src/i18n/         en.js, vi.js, provider
   src/lib/, hooks/  helpers, useFetch, dark mode
-  src/chess/        embedded Knightfall copy
   content/posts/    devlog Markdown
   scripts/          blog, sitemap, social image and resume generators
   e2e/              Playwright tests
@@ -35,3 +34,5 @@ Draftout stats are scraped from HTML and can break if that page changes.
 `PORT`, `ALLOWED_ORIGINS`, `OSU_CLIENT_ID`, `OSU_CLIENT_SECRET`, `DRAFTOUT_USERNAME`, `YOUTUBE_API_KEY`, `CLASH_ROYALE_API_KEY`, `CLASH_OF_CLANS_API_KEY`, `CLASH_ROYALE_API_BASE`, `CLASH_OF_CLANS_API_BASE`, `GITHUB_USERNAME`, `GITHUB_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `EVENTS_ADMIN_TOKEN`.
 
 Client: `VITE_API_URL`.
+## Chess
+`/chess` frames the live Knightfall app. The URL is in `client/src/lib/knightfall.js` and its origin is in `frame-src` in `client/vercel.json`.

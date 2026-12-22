@@ -53,7 +53,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 4. `client/src/data/resume.json` and `server/data/resume.json` must be identical (tested).
 5. `projects.json` exists twice and the copies **differ**. The site reads the client copy; the server copy only feeds the GitHub activity fallback.
 6. `posts.json`, `postBodies.json` and `rss.xml` are generated from `client/content/posts/`. Don't edit them by hand. `dev` and `build` rewrite them.
-7. `client/src/chess/` is an older copy of the `Knightfall-chess` repo. Port changes on purpose.
+7. `/chess` frames the live `Knightfall-chess` app. Change the game in that repo, not here.
 8. The API URL fallback differs: `lib/apiBase.js` uses `tfxnexus-1.onrender.com`; the files in `src/api/` use `tfxnexus.onrender.com` and appear unused.
 
 ## 6. How to work on a task
