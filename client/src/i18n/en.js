@@ -10,6 +10,8 @@ export default {
   'nav.history': 'History', 'nav.devlog': 'Devlog', 'nav.chess': 'Chess', 'nav.contact': 'Contact',
   'nav.main': 'Main', 'nav.palette': 'Open command palette', 'nav.menu': 'Toggle menu',
 
+  'chess.heading': 'Play chess', 'chess.frame': 'Knightfall chess game', 'chess.newTab': 'Open the game in a new tab',
+
   'theme.toLight': 'Switch to light mode', 'theme.toDark': 'Switch to dark mode', 'theme.light': 'Light', 'theme.dark': 'Dark',
 
   'footer.nav': 'Footer', 'footer.email': 'Email', 'footer.github': 'GitHub',

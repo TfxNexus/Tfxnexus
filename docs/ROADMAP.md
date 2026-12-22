@@ -9,7 +9,7 @@ From a review on 2026-12-22. The owner sets the order.
 - [ ] Sync or trim `server/data/projects.json`, with a test.
 
 ## M2: Chess
-- [ ] Bring the embedded chess up to date with `Knightfall-chess`, or link to it instead.
+- [x] Bring the embedded chess up to date with `Knightfall-chess`, or link to it instead.
 
 ## M3: Polish
 - [ ] Reduce build chunks over 500 kB.
