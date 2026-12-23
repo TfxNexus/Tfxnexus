@@ -9,12 +9,13 @@ const reply = body => vi.fn(async () => ({ ok: true, json: async () => body, tex
 describe('game stats', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('does not cache a Draftout page without stats, then reads a good one', async () => {
-    vi.stubGlobal('fetch', reply('<body>nothing here</body>'))
-    expect((await request(app).get('/api/stats/draftout')).status).toBe(500)
-    vi.stubGlobal('fetch', reply('<body><p><b>1712</b> ELO<span>Peak 1729</span></p><p><b>62.1%</b>winrate</p><p><b>9</b>best winstreak</p></body>'))
+  it('does not cache a failed Draftout reply, then maps a good one', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 403 })))
+    const bad = await request(app).get('/api/stats/draftout')
+    expect(bad.body.reason).toBe('Draftout 403')
+    vi.stubGlobal('fetch', reply({ player: { elo: 1407 }, record: { winRate: 0.6041666 }, aggregate: { peakElo: 1407, bestStreak: 6 } }))
     const res = await request(app).get('/api/stats/draftout')
-    expect(res.body).toMatchObject({ elo: 1729, winRate: 62.1, bestStreak: 9 })
+    expect(res.body).toMatchObject({ elo: 1407, winRate: 60.4, bestStreak: 6 })
   })
 
   it('maps the MCSR Ranked response', async () => {
