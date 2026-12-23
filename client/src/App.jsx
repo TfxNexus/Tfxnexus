@@ -13,6 +13,7 @@ import { CursorGlow } from './components/CursorGlow'
 
 const AboutPage = lazy(() => import('./pages/AboutPage').then(m => ({ default: m.AboutPage })))
 const ProjectsPage = lazy(() => import('./pages/ProjectsPage').then(m => ({ default: m.ProjectsPage })))
+const GamesPage = lazy(() => import('./pages/GamesPage').then(m => ({ default: m.GamesPage })))
 const ProjectDetailPage = lazy(() => import('./pages/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })))
 const BlogPage = lazy(() => import('./pages/BlogPage').then(m => ({ default: m.BlogPage })))
 const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ default: m.BlogPostPage })))
@@ -50,7 +51,7 @@ export default function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
-                  <Route path="/games" element={<ProjectsPage key="games" categories={['Games', 'Hobbies']} ns="games" />} />
+                  <Route path="/games" element={<GamesPage />} />
                   <Route path="/projects/:id" element={<ProjectDetailPage />} />
                   <Route path="/blog" element={<BlogPage />} />
                   <Route path="/contact" element={<ContactPage />} />
