@@ -10,12 +10,10 @@ _Last reviewed: 2026-12-23._
 
 ## Known issues
 1. Build warns about chunks over 500 kB.
-2. Two different API fallback URLs (see `AGENTS.md`).
-3. `server/routes/profile.js`, `projects.js`, `resume.js` are not mounted.
-4. The two `projects.json` copies differ; the server copy lacks Deepforge and Wildlands.
-5. `.kiro/` and `.vscode/` are ignored but present in the repo.
-6. Some Playwright tests fail locally: language button label, resume contrast, `getByLabel('Name')` matching several elements, and a CSP-blocked image.
-7. Deepforge and Wildlands use placeholder art.
+2. The two `projects.json` copies differ; the server copy lacks Deepforge and Wildlands.
+3. `.kiro/` and `.vscode/` are ignored but present in the repo.
+4. Some Playwright tests fail locally: language button label, resume contrast, `getByLabel('Name')` matching several elements, and a CSP-blocked image.
+5. Deepforge and Wildlands use placeholder art.
 
 ## Next up (proposed, owner to confirm)
 R1 in `ROADMAP.md`, then R2 so stats history starts collecting.
@@ -28,3 +26,4 @@ R1 in `ROADMAP.md`, then R2 so stats history starts collecting.
 | 2026-12-22 | `/chess` now frames the live Knightfall app; old copy removed. |
 | 2026-12-23 | Added Deepforge and Wildlands project pages and two devlog posts. |
 | 2026-12-23 | New roadmap (graphs, stats history, extras) and docs refresh. No code changed. |
+| 2026-12-23 | One API URL; removed unused client API files and server routes. |
