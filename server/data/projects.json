@@ -2,7 +2,7 @@
   {
     "id": "osu",
     "title": "osu!",
-    "description": "My main game, played competitively since 2018. Live rank and stats.",
+    "description": "My main game. I've played it competitively since 2018.",
     "category": "Games",
     "subcategory": "Rhythm",
     "techStack": [],
@@ -38,7 +38,7 @@
   {
     "id": "valorant",
     "title": "Valorant",
-    "description": "Tactical 5v5 shooter by Riot Games.",
+    "description": "I play as TfxNexus#6969.",
     "category": "Games",
     "subcategory": "Shooter",
     "techStack": [],
@@ -58,12 +58,12 @@
   {
     "id": "fortnite",
     "title": "Fortnite",
-    "description": "Battle royale with building. Reached Unreal, the top rank in Ranked.",
+    "description": "I reached Unreal, the top rank in Ranked.",
     "category": "Games",
     "subcategory": "Shooter",
     "techStack": [],
     "repoUrl": null,
-    "liveUrl": "https://www.fortnite.com",
+    "liveUrl": "https://fortnitetracker.com/profile/all/Tfx%20Nexus%20YT",
     "imageUrl": "https://cdn2.unrealengine.com/fortnite-chapter-4-season-4-key-art-1920x1080-d0e5e3b7c0b0.jpg",
     "bgImage": "https://images.unsplash.com/photo-1589241062272-c0a000072dfa?w=600&q=80",
     "themeColor": "#00D4FF",
@@ -78,7 +78,7 @@
   {
     "id": "draftout",
     "title": "Draftout",
-    "description": "Ranked 1v1 Minecraft lockout gamemode. Draft goals to a 5x5 board, race to 13 first. Live ELO tracked.",
+    "description": "I play ranked 1v1 Minecraft lockout here as TfxNexus.",
     "category": "Games",
     "subcategory": "Minecraft",
     "techStack": [],
@@ -96,7 +96,7 @@
   {
     "id": "minecraft",
     "title": "Minecraft Speedrun",
-    "description": "Competitive Minecraft speedrunning. Ranked community Gold II with a PB of 13:41.",
+    "description": "I speedrun in MCSR Ranked as TfxNexus.",
     "category": "Games",
     "subcategory": "Minecraft",
     "techStack": [],
@@ -107,29 +107,19 @@
     "themeColor": "#84CC16",
     "stats": {
       "live": true,
-      "type": "mcsr",
-      "fallback": [
-        {
-          "label": "Ranked PB",
-          "value": "13:41"
-        },
-        {
-          "label": "Rank",
-          "value": "Gold II"
-        }
-      ]
+      "type": "mcsr"
     },
     "characterImage": null
   },
   {
     "id": "genshin",
     "title": "Genshin Impact",
-    "description": "Open-world action RPG by HoYoverse. AR 60 with Columbina as my favourite character.",
+    "description": "I'm AR 60, and Columbina is my favourite character.",
     "category": "Games",
     "subcategory": "RPG",
     "techStack": [],
     "repoUrl": null,
-    "liveUrl": "https://genshin.hoyoverse.com",
+    "liveUrl": "https://enka.network/u/861642218/",
     "imageUrl": null,
     "bgImage": "https://images.unsplash.com/photo-1614680376408-81e91ffe3db7?w=600&q=80",
     "themeColor": "#4A90D9",
@@ -144,12 +134,12 @@
   {
     "id": "hsr",
     "title": "Honkai: Star Rail",
-    "description": "Turn-based space RPG by HoYoverse. Equilibrium Level 70 with Firefly as my favourite.",
+    "description": "I'm at Equilibrium Level 70, and Firefly is my favourite.",
     "category": "Games",
     "subcategory": "RPG",
     "techStack": [],
     "repoUrl": null,
-    "liveUrl": "https://hsr.hoyoverse.com",
+    "liveUrl": "https://enka.network/hsr/840862055/",
     "imageUrl": null,
     "bgImage": "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=600&q=80",
     "themeColor": "#A78BFA",
@@ -164,12 +154,12 @@
   {
     "id": "zzz",
     "title": "Zenless Zone Zero",
-    "description": "Action RPG in a post-apocalyptic urban world. Inter-Knot Level 60, Miyabi main.",
+    "description": "I'm Inter-Knot Level 60, and I main Miyabi.",
     "category": "Games",
     "subcategory": "RPG",
     "techStack": [],
     "repoUrl": null,
-    "liveUrl": "https://zenless.hoyoverse.com",
+    "liveUrl": "https://enka.network/zzz/1305339026/",
     "imageUrl": null,
     "bgImage": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=600&q=80",
     "themeColor": "#F59E0B",
@@ -184,7 +174,7 @@
   {
     "id": "arknights",
     "title": "Arknights: Endfield",
-    "description": "3D action strategy RPG. Level 60 with Perlica as my favourite operator.",
+    "description": "I'm Level 60, and Perlica is my favourite operator.",
     "category": "Games",
     "subcategory": "RPG",
     "techStack": [],
@@ -204,7 +194,7 @@
   {
     "id": "clash-royale",
     "title": "Clash Royale",
-    "description": "Real-time card battler by Supercell. Live stats from my account.",
+    "description": "My Clash Royale account, tag #8GC8LR2C.",
     "category": "Games",
     "subcategory": "Strategy",
     "techStack": [],
@@ -223,7 +213,7 @@
   {
     "id": "clash-of-clans",
     "title": "Clash of Clans",
-    "description": "Village-building strategy game by Supercell. Live stats from my account.",
+    "description": "My village, tag #89LC00PL8.",
     "category": "Games",
     "subcategory": "Strategy",
     "techStack": [],
@@ -242,7 +232,7 @@
   {
     "id": "chess",
     "title": "Chess",
-    "description": "Live ratings from Chess.com across all time controls.",
+    "description": "My Chess.com ratings in rapid, blitz and bullet.",
     "category": "Hobbies",
     "subcategory": "Strategy",
     "techStack": [],
@@ -274,7 +264,7 @@
   {
     "id": "youtube",
     "title": "YouTube Channel",
-    "description": "Channel with over 1,000 subscribers, mostly osu! gameplay and gaming highlights.",
+    "description": "My channel: mostly osu! gameplay and gaming highlights, with 1.4K+ subscribers.",
     "category": "Hobbies",
     "subcategory": "Content Creation",
     "techStack": [],

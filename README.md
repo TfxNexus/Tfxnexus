@@ -108,9 +108,9 @@ Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd
 ![Rapid](https://img.shields.io/badge/RAPID-1800-769656?style=for-the-badge)
 ![Blitz](https://img.shields.io/badge/BLITZ-1700-769656?style=for-the-badge)
 
-| 🔫 Fortnite | ⛏️ Minecraft Speedrun | 📺 YouTube |
+| 🔫 [Fortnite](https://fortnitetracker.com/profile/all/Tfx%20Nexus%20YT) | ⛏️ MCSR Ranked | 📺 YouTube |
 | :---: | :---: | :---: |
-| **Unreal** (top rank) | **Gold II**, PB **13:41** | **1.4K+** subs, **12K** views |
+| **Unreal** (top rank) | [**TfxNexus**](https://mcsrranked.com/stats/TfxNexus) | **1.4K+** subs, **12K** views |
 
 <sub>Snapshot numbers. For live stats, visit the <a href="https://tfxnexus.vercel.app/projects">projects page</a>.</sub>
 
@@ -122,12 +122,12 @@ Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd
 
 | Game | Progress | Favourite |
 | --- | --- | --- |
-| Genshin Impact | AR 60 | Columbina |
-| Honkai: Star Rail | Equilibrium 70 | Firefly |
-| Zenless Zone Zero | Inter-Knot 60 | Miyabi |
+| [Genshin Impact](https://enka.network/u/861642218/) | AR 60 | Columbina |
+| [Honkai: Star Rail](https://enka.network/hsr/840862055/) | Equilibrium 70 | Firefly |
+| [Zenless Zone Zero](https://enka.network/zzz/1305339026/) | Inter-Knot 60 | Miyabi |
 | Arknights: Endfield | Level 60 | Perlica |
 
-Also playing: Valorant, Draftout, Clash Royale and Clash of Clans.
+Also playing: [Valorant](https://tracker.gg/valorant/profile/riot/TfxNexus%236969/overview), [Draftout](https://draftoutmc.com/leaderboard/TfxNexus), [Clash Royale](https://royaleapi.com/player/8GC8LR2C) and [Clash of Clans](https://www.clashofstats.com/players/89LC00PL8/summary).
 
 </details>
 
