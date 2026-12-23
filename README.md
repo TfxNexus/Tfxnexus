@@ -125,7 +125,7 @@ Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd
 | [Genshin Impact](https://enka.network/u/861642218/) | AR 60 | Columbina |
 | [Honkai: Star Rail](https://enka.network/hsr/840862055/) | Equilibrium 70 | Firefly |
 | [Zenless Zone Zero](https://enka.network/zzz/1305339026/) | Inter-Knot 60 | Miyabi |
-| Arknights: Endfield | Level 60 | Perlica |
+| [Arknights: Endfield](https://enka.network/ef/4415577858/) | Level 60 | Perlica |
 
 Also playing: [Valorant](https://tracker.gg/valorant/profile/riot/TfxNexus%236969/overview), [Draftout](https://draftoutmc.com/leaderboard/TfxNexus), [Clash Royale](https://royaleapi.com/player/8GC8LR2C) and [Clash of Clans](https://www.clashofstats.com/players/89LC00PL8/summary).
 

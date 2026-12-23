@@ -93,11 +93,7 @@
       "fallback": [
         {
           "label": "ELO",
-          "value": "1225"
-        },
-        {
-          "label": "Win rate",
-          "value": "83.3%"
+          "value": "~1400"
         }
       ]
     },
@@ -189,7 +185,7 @@
     "subcategory": "RPG",
     "techStack": [],
     "repoUrl": null,
-    "liveUrl": "https://endfield.arknights.global",
+    "liveUrl": "https://enka.network/ef/4415577858/",
     "imageUrl": null,
     "bgImage": "https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80",
     "themeColor": "#10B981",
