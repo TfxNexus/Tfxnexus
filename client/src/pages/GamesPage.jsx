@@ -19,14 +19,53 @@ function useStats({ stats }) {
   return { rows: (stats.fallback ?? []).map(r => [r.label, r.value]), state: loading ? 'loading' : 'saved' }
 }
 
-function Headline({ id, pick, label }) {
-  const { rows } = useStats(byId(id))
-  const row = rows.find(([name]) => name === pick)
-  return (
-    <div>
-      <strong>{row ? row[1] : '—'}</strong>
+// Picks named stats from one game, with a dash while a value is missing.
+function Figures({ id, picks }) {
+  const game = byId(id)
+  const { rows } = useStats(game)
+  return picks.map(([pick, label]) => (
+    <a key={label} href={game.liveUrl} target="_blank" rel="noopener noreferrer">
+      <strong>{rows.find(([name]) => name === pick)?.[1] ?? '—'}</strong>
       <span>{label}</span>
-    </div>
+    </a>
+  ))
+}
+
+function PlayerCard({ t }) {
+  return (
+    <header className="gp-player">
+      <div className="gp-id">
+        <div className="gp-avatar" aria-hidden="true">TN</div>
+        <div>
+          <p>{t('games.label')}</p>
+          <h1>TfxNexus</h1>
+          <p>{t('games.intro')}</p>
+        </div>
+      </div>
+      <section>
+        <h2>{t('games.group.osu')}</h2>
+        <div className="gp-heads gp-main"><Figures id="osu" picks={[['Global rank', t('games.head.osu')], ['Country rank', t('games.head.country')], ['PP', 'pp'], ['Accuracy', t('games.head.acc')]]} /></div>
+      </section>
+      <section>
+        <h2>{t('games.group.ladders')}</h2>
+        <div className="gp-heads">
+          <Figures id="fortnite" picks={[['Peak Rank', 'Fortnite']]} />
+          <Figures id="draftout" picks={[['ELO', 'Draftout ELO']]} />
+          <Figures id="minecraft" picks={[['Rank', 'MCSR Ranked']]} />
+          <Figures id="chess" picks={[['Bullet', 'Chess bullet'], ['Blitz', 'Chess blitz']]} />
+          <Figures id="youtube" picks={[['Subscribers', t('games.head.youtube')]]} />
+        </div>
+      </section>
+      <section>
+        <h2>{t('games.group.levels')}</h2>
+        <div className="gp-chips">
+          {['genshin', 'hsr', 'zzz', 'arknights'].map(id => {
+            const g = byId(id)
+            return <a key={id} href={g.liveUrl} target="_blank" rel="noopener noreferrer" style={{ '--c': g.themeColor }}>{g.title}<b>{g.stats.value}</b></a>
+          })}
+        </div>
+      </section>
+    </header>
   )
 }
 
@@ -63,17 +102,7 @@ export function GamesPage() {
   const shown = games.filter(g => filter === 'All' || g.subcategory === filter)
   return (
     <div className="gp">
-      <header className="gp-player">
-        <p>{t('games.label')}</p>
-        <h1>TfxNexus</h1>
-        <p>{t('games.intro')}</p>
-        <div className="gp-heads">
-          <Headline id="osu" pick="Global rank" label={t('games.head.osu')} />
-          <Headline id="fortnite" pick="Peak Rank" label={t('games.head.fortnite')} />
-          <Headline id="chess" pick="Bullet" label={t('games.head.chess')} />
-          <Headline id="youtube" pick="Subscribers" label={t('games.head.youtube')} />
-        </div>
-      </header>
+      <PlayerCard t={t} />
       <div className="gp-filters">
         {filters.map(f => <button key={f} type="button" aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}
       </div>
