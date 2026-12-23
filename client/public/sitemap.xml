@@ -1,17 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tfxnexus.vercel.app/</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/about</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/projects</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/resume</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/chess</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/contact</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/blog</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/history</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/projects/knightfall-chess</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/projects/pet-clinic</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/projects/rmit-store-pipeline</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/projects/rentxe</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/projects/sql-backend</loc></url>
-  <url><loc>https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/about</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/resume</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/chess</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/contact</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/blog</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/history</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/knightfall-chess</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/pet-clinic</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/rmit-store-pipeline</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/rentxe</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/sql-backend</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/deepforge</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/projects/wildlands</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://tfxnexus.vercel.app/blog/one-seed-one-island-in-wildlands</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/blog/when-my-idle-game-numbers-ran-away</loc></url>
+  <url><loc>https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

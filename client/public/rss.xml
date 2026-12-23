@@ -6,7 +6,37 @@
     <atom:link href="https://tfxnexus.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on building web apps, games and a chess engine.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>One seed, one island: world generation in Wildlands</title>
+      <link>https://tfxnexus.vercel.app/blog/one-seed-one-island-in-wildlands</link>
+      <guid isPermaLink="true">https://tfxnexus.vercel.app/blog/one-seed-one-island-in-wildlands</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How Wildlands builds islands from a seed with Godot's noise generator, and keeps old saves loading the same map.</description>
+      <content:encoded><![CDATA[<p>Wildlands is my pixel-art survival game, built with Godot 4. Each island comes from a single number, the seed.</p>
+<h2>Shaping an island</h2>
+<p><code>FastNoiseLite</code> provides simplex noise for the height of each cell. I then subtract more the further a cell is from the centre, which pushes the edges under water. A second noise layer bends the borders between the warm and cold regions.</p>
+<h2>Saving very little</h2>
+<p>Because the same seed gives the same world, a save does not need the whole map. It keeps the seed and the changes made to it.</p>
+<h2>The catch</h2>
+<p>Changing the generator changes what an old seed produces. When I added smoother coastlines and more space between objects, I versioned the generator so that older saves keep their old map.</p>
+]]></content:encoded>
+    </item>
+    <item>
+      <title>When my idle game's numbers ran away</title>
+      <link>https://tfxnexus.vercel.app/blog/when-my-idle-game-numbers-ran-away</link>
+      <guid isPermaLink="true">https://tfxnexus.vercel.app/blog/when-my-idle-game-numbers-ran-away</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Two balance problems in Deepforge: multipliers that applied twice, and tapping that left idle players far behind.</description>
+      <content:encoded><![CDATA[<p>Deepforge is my idle mining game, written in plain HTML, CSS and JavaScript. Idle games are mostly multipliers, so a small mistake in a formula grows very fast.</p>
+<h2>Multipliers that applied twice</h2>
+<p>A tap pays a hand part plus a share of what the crew produces. The crew share already included the Starlight, Core, relic, award and zone bonuses, and the tap formula multiplied by them again. The bonuses were squared and the economy overflowed. The fix was to apply them to the hand part only.</p>
+<h2>Active against idle</h2>
+<p>A simulator later showed an active player passing 1e47 lifetime ore in 10 hours, while an idle one had about 1e8. I slowed the pacing so that idling and planning matter more than clicking.</p>
+<h2>What made it manageable</h2>
+<p>The formulas now live in <code>rules.js</code>, apart from the screen code. The game, the tests and the simulator all use that file, so I can check a change without playing for hours. You can <a href="https://tfxnexus.github.io/Deepforge/" target="_blank" rel="noopener noreferrer">try the game</a>.</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>How I validated my chess engine with perft</title>
       <link>https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft</link>

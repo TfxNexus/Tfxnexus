@@ -349,7 +349,7 @@
   {
     "id": "knightfall",
     "title": "Knightfall Chess",
-    "description": "A chess.com style chess app with a from-scratch rules engine and AI. Play the computer, pass and play, or analyse games. Playable right here.",
+    "description": "A chess app with a from-scratch rules engine and AI. Play the computer, solve puzzles, review your games or play rated matches online.",
     "category": "Projects",
     "subcategory": "Web",
     "techStack": [
@@ -363,6 +363,44 @@
     "imageUrl": "/art/chess.svg",
     "bgImage": null,
     "themeColor": "#81B64C",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "deepforge",
+    "title": "Deepforge",
+    "description": "A phone-friendly idle mining game: hire eight miners, forge upgrades and go deeper. Installable, works offline, with optional cloud saves.",
+    "category": "Projects",
+    "subcategory": "Web",
+    "techStack": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Firebase"
+    ],
+    "repoUrl": "https://github.com/TfxNexus/Deepforge",
+    "liveUrl": "https://tfxnexus.github.io/Deepforge/",
+    "imageUrl": "/art/deepforge.svg",
+    "bgImage": null,
+    "themeColor": "#E8A33D",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "wildlands",
+    "title": "Wildlands",
+    "description": "A pixel-art survival game on procedurally generated islands. Gather, craft, survive the night and build a raft to escape.",
+    "category": "Projects",
+    "subcategory": "Web",
+    "techStack": [
+      "Godot 4",
+      "GDScript"
+    ],
+    "repoUrl": "https://github.com/TfxNexus/Wildlands",
+    "liveUrl": "https://github.com/TfxNexus/Wildlands/releases",
+    "imageUrl": "/art/wildlands.svg",
+    "bgImage": null,
+    "themeColor": "#3FA66B",
     "stats": null,
     "characterImage": null
   },

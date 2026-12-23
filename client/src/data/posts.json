@@ -1,5 +1,29 @@
 [
   {
+    "slug": "one-seed-one-island-in-wildlands",
+    "title": "One seed, one island: world generation in Wildlands",
+    "date": "2026-12-23",
+    "description": "How Wildlands builds islands from a seed with Godot's noise generator, and keeps old saves loading the same map.",
+    "tags": [
+      "games",
+      "godot",
+      "procedural-generation"
+    ],
+    "readingMinutes": 1
+  },
+  {
+    "slug": "when-my-idle-game-numbers-ran-away",
+    "title": "When my idle game's numbers ran away",
+    "date": "2026-12-23",
+    "description": "Two balance problems in Deepforge: multipliers that applied twice, and tapping that left idle players far behind.",
+    "tags": [
+      "games",
+      "javascript",
+      "balance"
+    ],
+    "readingMinutes": 1
+  },
+  {
     "slug": "how-i-validated-my-chess-engine-with-perft",
     "title": "How I validated my chess engine with perft",
     "date": "2026-12-21",
