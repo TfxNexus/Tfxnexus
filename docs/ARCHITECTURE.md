@@ -34,5 +34,8 @@ Draftout stats are scraped from HTML and can break if that page changes.
 `PORT`, `ALLOWED_ORIGINS`, `OSU_CLIENT_ID`, `OSU_CLIENT_SECRET`, `DRAFTOUT_USERNAME`, `YOUTUBE_API_KEY`, `CLASH_ROYALE_API_KEY`, `CLASH_OF_CLANS_API_KEY`, `CLASH_ROYALE_API_BASE`, `CLASH_OF_CLANS_API_BASE`, `GITHUB_USERNAME`, `GITHUB_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `EVENTS_ADMIN_TOKEN`.
 
 Client: `VITE_API_URL`.
+## Planned: stats history and graphs
+Not built yet. A scheduled GitHub Action would write `client/src/data/history.json`; the client would draw SVG graphs from that file, so they work while the API is asleep.
+
 ## Chess
 `/chess` frames the live Knightfall app. The URL is in `client/src/lib/knightfall.js` and its origin is in `frame-src` in `client/vercel.json`.

@@ -1,26 +1,24 @@
 # Status
 
-_Last reviewed: 2026-12-22 (state of the default branch on that day)._
+_Last reviewed: 2026-12-23._
 
 ## Verified
-
-- Client: lint clean, 13 test files and 93 tests passed (the 22 removed belonged to the old chess copy), build succeeds.
-- Server: 4 test files and 23 tests passed.
-- Playwright: the two `/chess` tests pass. 46 other tests fail the same way with or without the chess change (local Chromium, Vercel Analytics errors ignored).
-- Lighthouse and the live services were **not** run.
+- Client (2026-12-23): lint clean, 15 test files and 116 tests passed, build succeeds.
+- Server (2026-12-22, not re-run): 4 test files and 23 tests passed.
+- Playwright (2026-12-22, not re-run): the two `/chess` tests passed; 46 others failed locally.
+- Lighthouse, the live services and the new project links were **not** checked.
 
 ## Known issues
-
 1. Build warns about chunks over 500 kB.
 2. Two different API fallback URLs (see `AGENTS.md`).
 3. `server/routes/profile.js`, `projects.js`, `resume.js` are not mounted.
-4. The two `projects.json` copies differ.
+4. The two `projects.json` copies differ; the server copy lacks Deepforge and Wildlands.
 5. `.kiro/` and `.vscode/` are ignored but present in the repo.
 6. Some Playwright tests fail locally: language button label, resume contrast, `getByLabel('Name')` matching several elements, and a CSP-blocked image.
+7. Deepforge and Wildlands use placeholder art.
 
 ## Next up (proposed, owner to confirm)
-
-M1 in `ROADMAP.md`: cleanup.
+R1 in `ROADMAP.md`, then R2 so stats history starts collecting.
 
 ## Session log
 
@@ -28,7 +26,5 @@ M1 in `ROADMAP.md`: cleanup.
 |---|---|
 | 2026-12-22 | Added AI handoff documentation. No code changed. |
 | 2026-12-22 | `/chess` now frames the live Knightfall app; old copy removed. |
-
-## 2026-12-23
-
-Added Deepforge and Wildlands project pages and two devlog posts; refreshed the Knightfall description. Lint, unit tests and build passed. Not checked in a browser.
+| 2026-12-23 | Added Deepforge and Wildlands project pages and two devlog posts. |
+| 2026-12-23 | New roadmap (graphs, stats history, extras) and docs refresh. No code changed. |

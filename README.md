@@ -158,6 +158,8 @@ npm run dev                          # client :5173, server :3001
 
 Full setup, scripts and configuration: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md)
 
+What is planned next: [docs/ROADMAP.md](docs/ROADMAP.md)
+
 </details>
 
 ---

@@ -31,3 +31,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-007: Chess is the live Knightfall app in a frame
 - **Decision:** `/chess` is an iframe of the deployed Knightfall app. The old copy in `client/src/chess/` is removed.
 - **Consequences:** Updates arrive with each Knightfall deploy. The CSP lists its origin in `frame-src`. Games and settings saved by the old copy are not visible in the framed app.
+
+## D-008: Stats history as a committed file (proposed)
+- **Decision:** A scheduled GitHub Action snapshots stats into JSON; graphs are hand-built SVG.
+- **Consequences:** No database or new library. History starts when the job starts, and adds a commit per run.
