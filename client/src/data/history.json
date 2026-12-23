@@ -1,1 +1,26 @@
-[]
+[
+  {
+    "date": "2026-12-24",
+    "osu": {
+      "rank": 3902,
+      "countryRank": 42,
+      "pp": 11352,
+      "accuracy": 99.12
+    },
+    "chess": {
+      "bullet": 2044,
+      "blitz": 1843,
+      "rapid": 1982
+    },
+    "youtube": {
+      "subscribers": 1410,
+      "views": 12799
+    },
+    "draftout": {
+      "elo": 1407
+    },
+    "mcsr": {
+      "elo": 1245
+    }
+  }
+]
