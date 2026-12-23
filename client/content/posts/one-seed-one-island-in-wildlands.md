@@ -18,3 +18,13 @@ Because the same seed gives the same world, a save does not need the whole map. 
 ## The catch
 
 Changing the generator changes what an old seed produces. When I added smoother coastlines and more space between objects, I versioned the generator so that older saves keep their old map.
+
+## What sits on top of the map
+
+The island is only the stage. You gather materials, craft better tools, watch your hunger, fight and fish through a day and night cycle, and finally build a raft to leave.
+
+Items and recipes are defined in JSON files, so adding a tool or changing a cost is a data edit and not a code change.
+
+## Why determinism is worth protecting
+
+A seeded world is easy to reproduce. If something looks wrong on one island, the seed brings the same island back. That only holds while the generator stays the same, which is the reason for versioning it. It is a small piece of bookkeeping that keeps someone's saved game from changing under their feet.

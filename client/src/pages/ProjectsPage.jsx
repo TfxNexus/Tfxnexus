@@ -29,22 +29,22 @@ function groupByCategory(projects) {
   }, {})
 }
 
-export function ProjectsPage() {
+export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
   const { t } = useLanguage()
   const [activeFilter, setActiveFilter] = useState({})
   const [visibleCount, setVisibleCount] = useState({})
   const [searchQuery, setSearchQuery] = useState({})
 
 
-  const grouped = groupByCategory(projects)
+  const grouped = groupByCategory(projects.filter(p => categories.includes(p.category)))
 
   return (
     <AnimatedPage>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
         <div>
-          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('projects.label')}</p>
-          <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t('projects.title')}</h1>
-          <p style={{ color: 'var(--text-secondary)' }}>{t('projects.intro')}</p>
+          <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t(`${ns}.label`)}</p>
+          <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t(`${ns}.title`)}</h1>
+          <p style={{ color: 'var(--text-secondary)' }}>{t(`${ns}.intro`)}</p>
         </div>
 
         {Object.entries(grouped).map(([category, items]) => {
@@ -139,7 +139,7 @@ export function ProjectsPage() {
           )
         })}
 
-        <GithubActivity />
+        {ns === 'projects' && <GithubActivity />}
       </div>
     </AnimatedPage>
   )

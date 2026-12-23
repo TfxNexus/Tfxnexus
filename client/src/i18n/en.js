@@ -6,7 +6,7 @@ export default {
   'lang.switch': 'Switch to Vietnamese',
   'lang.short': 'VI',
 
-  'nav.home': 'Home', 'nav.about': 'About', 'nav.projects': 'Projects', 'nav.resume': 'Resume',
+  'nav.home': 'Home', 'nav.about': 'About', 'nav.projects': 'Projects', 'nav.games': 'Games', 'games.label': 'Off the clock', 'games.title': 'Games', 'games.intro': 'What I play and what I make outside of code.', 'nav.resume': 'Resume',
   'nav.history': 'History', 'nav.devlog': 'Devlog', 'nav.chess': 'Chess', 'nav.contact': 'Contact',
   'nav.main': 'Main', 'nav.palette': 'Open command palette', 'nav.menu': 'Toggle menu',
 
@@ -45,17 +45,17 @@ export default {
   'home.dev.title': 'How I got into code',
   'home.dev.p': "I started with HTML and CSS because I wanted to build things from scratch. Since then I've moved on to React, Node and SQL, and built a backend database project with a friend, worked on group projects at RMIT, and made this site.",
   'home.rmit.label': 'Academic', 'home.rmit.title': '50% RMIT scholarship',
-  'home.rmit.p': 'I started my Bachelor of Information Technology at RMIT University in March 2025 with a 50% merit scholarship.',
+  'home.rmit.p': 'I started my Bachelor of Information Technology at RMIT University in October 2024 with a 50% merit scholarship.',
   'home.gaming.title': 'Competitive gaming',
   'home.gaming.before': "I've played osu! competitively since 2018, and it taught me to practise deliberately and stay calm under pressure. Live stats for osu!, Valorant, Fortnite and more are on the ",
-  'home.gaming.link': 'projects page', 'home.gaming.after': '.',
+  'home.gaming.link': 'games page', 'home.gaming.after': '.',
   'home.next.title': 'Looking for an internship',
   'home.next.p': "I want to work on real products with a team. I'm comfortable with React, Node and SQL, and I've tested and deployed projects in group work at RMIT.",
   'home.next.see': 'See my work →',
 
   'about.profile': 'Profile', 'about.aboutMe': 'About me', 'about.academic': 'Academic achievement',
   'about.scholarship': '50% Merit Scholarship, RMIT University',
-  'about.scholarshipP': 'I started at RMIT University in March 2025 on a 50% merit scholarship.',
+  'about.scholarshipP': 'I started at RMIT University in October 2024 on a 50% merit scholarship.',
   'about.skills': 'Skills', 'about.getInTouch': 'Get in touch',
   'about.group.frontend': 'Frontend', 'about.group.backend': 'Backend and data', 'about.group.tools': 'Tools',
   'about.group.testing': 'Testing and DevOps (coursework)',
@@ -93,7 +93,7 @@ export default {
   'history.e6.date': '2023', 'history.e6.title': 'Reached Fortnite Unreal rank', 'history.e6.text': 'Reached Unreal, the top rank in Fortnite Ranked.',
   'history.e7.date': '2023', 'history.e7.title': 'Started YouTube channel', 'history.e7.text': 'Launched @TfxNexusOsu to share osu! gameplay and gaming highlights. It now has over 1,000 subscribers.',
   'history.e8.date': '2024', 'history.e8.title': 'Backend project', 'history.e8.text': 'Built a SQL database with a friend for a backend project: tables, views and a connection to a frontend.',
-  'history.e9.date': 'March 2025', 'history.e9.title': 'Started at RMIT University', 'history.e9.text': 'Began my degree at RMIT with a 50% merit scholarship.',
+  'history.e9.date': 'October 2024', 'history.e9.title': 'Started at RMIT University', 'history.e9.text': 'Began my degree at RMIT with a 50% merit scholarship.',
   'history.e10.date': 'Now', 'history.e10.title': 'Studying and building', 'history.e10.text': 'Working on projects, studying at RMIT and looking for an internship.',
 
   'blog.label': 'Devlog', 'blog.title': 'Notes from building things', 'blog.intro': 'Short write-ups on web apps, games and a chess engine.',

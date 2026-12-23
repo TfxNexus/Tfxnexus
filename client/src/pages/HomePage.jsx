@@ -5,7 +5,7 @@ import { motion, useInView } from 'framer-motion'
 import { Cake, MapPin, GraduationCap, Music, Video, Globe2 } from 'lucide-react'
 import { ScrollProgress } from '../components/ScrollProgress'
 import { TiltCard } from '../components/TiltCard'
-import { HitCircleGame } from '../components/HitCircleGame'
+import { HoloCore } from '../components/HoloCore'
 import { GalleryMarquee } from '../components/GalleryMarquee'
 import { HeroBackdrop } from '../components/HeroBackdrop'
 import { useLanguage } from '../i18n/context'
@@ -47,12 +47,11 @@ export function HomePage() {
 
       {/* Hero */}
       <section id="hero" className="relative min-h-[88svh] flex items-center mb-16">
-        <div className="relative px-4 sm:px-8 py-24 max-w-5xl mx-auto w-full">
-          <HitCircleGame />
+        <div className="relative px-4 sm:px-8 py-24 max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-8 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
             <h1
-              className="text-6xl sm:text-8xl lg:text-9xl font-bold leading-[0.9] tracking-tight mb-8"
+              className="text-6xl sm:text-8xl font-bold leading-[0.9] tracking-tight mb-8"
               style={{ color: 'var(--text-primary)' }}
             >
               {profile.name.split(' ').map(word => (
@@ -99,6 +98,7 @@ export function HomePage() {
               </Link>
             </div>
           </motion.div>
+          <HoloCore />
         </div>
       </section>
 
@@ -190,7 +190,7 @@ export function HomePage() {
             </h2>
             <p className="leading-relaxed mb-6 max-w-2xl" style={{ color: 'var(--game-text)' }}>
               {t('home.gaming.before')}
-              <Link to="/projects" style={{ color: 'var(--accent-game)' }}>{t('home.gaming.link')}</Link>
+              <Link to="/games" style={{ color: 'var(--accent-game)' }}>{t('home.gaming.link')}</Link>
               {t('home.gaming.after')}
             </p>
             <div className="flex flex-wrap gap-2 font-mono-label text-xs">

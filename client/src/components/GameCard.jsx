@@ -92,12 +92,12 @@ export function GameCard({ project, index = 0 }) {
       <div className="relative w-full h-40 overflow-hidden flex-shrink-0 flex items-center justify-center" style={{ background: 'var(--game-overlay)' }}>
         {imageUrl ? (
           <img
-            src={imageUrl}
+            src={`/photos/${project.id}.jpg`}
             alt=""
             loading="lazy"
             decoding="async"
             className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-            onError={e => { e.target.style.display = 'none' }}
+            onError={e => { if (e.target.dataset.art) e.target.style.display = 'none'; else { e.target.dataset.art = '1'; e.target.src = imageUrl } }}
           />
         ) : (
           <Gamepad2 size={40} strokeWidth={1.5} style={{ color: 'var(--accent-game)', opacity: 0.4 }} />

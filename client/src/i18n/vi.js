@@ -4,7 +4,7 @@ export default {
   'lang.switch': 'Chuyển sang tiếng Anh',
   'lang.short': 'EN',
 
-  'nav.home': 'Trang chủ', 'nav.about': 'Giới thiệu', 'nav.projects': 'Dự án', 'nav.resume': 'CV',
+  'nav.home': 'Trang chủ', 'nav.about': 'Giới thiệu', 'nav.projects': 'Dự án', 'nav.games': 'Trò chơi', 'games.label': 'Ngoài giờ', 'games.title': 'Trò chơi', 'games.intro': 'Những trò mình chơi và sở thích ngoài lập trình.', 'nav.resume': 'CV',
   'nav.history': 'Hành trình', 'nav.devlog': 'Nhật ký dev', 'nav.chess': 'Cờ vua', 'nav.contact': 'Liên hệ',
   'nav.main': 'Chính', 'nav.palette': 'Mở bảng lệnh', 'nav.menu': 'Bật tắt menu',
 
@@ -43,17 +43,17 @@ export default {
   'home.dev.title': 'Mình đến với lập trình thế nào',
   'home.dev.p': 'Mình bắt đầu với HTML và CSS vì muốn tự tay xây mọi thứ từ đầu. Sau đó mình chuyển sang React, Node và SQL, làm một dự án cơ sở dữ liệu backend cùng một người bạn, tham gia các dự án nhóm ở RMIT và làm ra trang web này.',
   'home.rmit.label': 'Học tập', 'home.rmit.title': 'Học bổng 50% của RMIT',
-  'home.rmit.p': 'Mình bắt đầu chương trình Cử nhân Công nghệ Thông tin tại Đại học RMIT vào tháng 3/2025 với học bổng thành tích 50%.',
+  'home.rmit.p': 'Mình bắt đầu chương trình Cử nhân Công nghệ Thông tin tại Đại học RMIT vào tháng 10/2024 với học bổng thành tích 50%.',
   'home.gaming.title': 'Game thi đấu',
   'home.gaming.before': 'Mình chơi osu! thi đấu từ năm 2018, và game này đã dạy mình luyện tập có chủ đích và giữ bình tĩnh dưới áp lực. Số liệu trực tiếp của osu!, Valorant, Fortnite và nhiều game khác có ở ',
-  'home.gaming.link': 'trang dự án', 'home.gaming.after': '.',
+  'home.gaming.link': 'trang trò chơi', 'home.gaming.after': '.',
   'home.next.title': 'Đang tìm kiếm thực tập',
   'home.next.p': 'Mình muốn làm việc trên các sản phẩm thật cùng một đội ngũ. Mình quen thuộc với React, Node và SQL, và đã kiểm thử, triển khai các dự án trong làm việc nhóm ở RMIT.',
   'home.next.see': 'Xem sản phẩm của mình →',
 
   'about.profile': 'Hồ sơ', 'about.aboutMe': 'Giới thiệu bản thân', 'about.academic': 'Thành tích học tập',
   'about.scholarship': 'Học bổng thành tích 50%, Đại học RMIT',
-  'about.scholarshipP': 'Mình bắt đầu học tại Đại học RMIT vào tháng 3/2025 với học bổng thành tích 50%.',
+  'about.scholarshipP': 'Mình bắt đầu học tại Đại học RMIT vào tháng 10/2024 với học bổng thành tích 50%.',
   'about.skills': 'Kỹ năng', 'about.getInTouch': 'Liên hệ',
   'about.group.frontend': 'Frontend', 'about.group.backend': 'Backend và dữ liệu', 'about.group.tools': 'Công cụ',
   'about.group.testing': 'Kiểm thử và DevOps (bài tập môn học)',
@@ -91,7 +91,7 @@ export default {
   'history.e6.date': '2023', 'history.e6.title': 'Đạt hạng Unreal trong Fortnite', 'history.e6.text': 'Đạt hạng Unreal, hạng cao nhất của chế độ xếp hạng Fortnite.',
   'history.e7.date': '2023', 'history.e7.title': 'Mở kênh YouTube', 'history.e7.text': 'Ra mắt @TfxNexusOsu để chia sẻ gameplay osu! và những khoảnh khắc game nổi bật. Hiện kênh có hơn 1.000 người đăng ký.',
   'history.e8.date': '2024', 'history.e8.title': 'Dự án backend', 'history.e8.text': 'Xây dựng cơ sở dữ liệu SQL cùng một người bạn cho dự án backend: các bảng, view và kết nối với frontend.',
-  'history.e9.date': 'Tháng 3/2025', 'history.e9.title': 'Bắt đầu học tại Đại học RMIT', 'history.e9.text': 'Bắt đầu chương trình đại học tại RMIT với học bổng thành tích 50%.',
+  'history.e9.date': 'Tháng 10/2024', 'history.e9.title': 'Bắt đầu học tại Đại học RMIT', 'history.e9.text': 'Bắt đầu chương trình đại học tại RMIT với học bổng thành tích 50%.',
   'history.e10.date': 'Hiện tại', 'history.e10.title': 'Vừa học vừa làm', 'history.e10.text': 'Làm dự án, học tại RMIT và tìm kiếm cơ hội thực tập.',
 
   'blog.label': 'Nhật ký dev', 'blog.title': 'Ghi chép khi xây dựng sản phẩm', 'blog.intro': 'Những bài viết ngắn về ứng dụng web, game và một engine cờ vua.',

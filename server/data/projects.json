@@ -89,7 +89,17 @@
     "themeColor": "#22D3EE",
     "stats": {
       "live": true,
-      "type": "draftout"
+      "type": "draftout",
+      "fallback": [
+        {
+          "label": "ELO",
+          "value": "1225"
+        },
+        {
+          "label": "Win rate",
+          "value": "83.3%"
+        }
+      ]
     },
     "characterImage": null
   },

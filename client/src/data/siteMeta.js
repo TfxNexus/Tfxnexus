@@ -25,6 +25,12 @@ export const ROUTES = {
     description: 'About Johnny Tran: RMIT Information Technology student, web developer and competitive gamer based in Vietnam.',
     ogImage: '/og/about.png',
   },
+  '/games': {
+    title: 'Games | Johnny Tran',
+    heading: 'Games',
+    description: 'The games Johnny Tran plays, with ranks, live stats and profile links.',
+    ogImage: '/og/games.png',
+  },
   '/projects': {
     title: 'Projects | Johnny Tran',
     heading: 'Projects',
