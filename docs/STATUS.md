@@ -28,3 +28,7 @@ M1 in `ROADMAP.md`: cleanup.
 |---|---|
 | 2026-12-22 | Added AI handoff documentation. No code changed. |
 | 2026-12-22 | `/chess` now frames the live Knightfall app; old copy removed. |
+
+## 2026-12-23
+
+Added Deepforge and Wildlands project pages and two devlog posts; refreshed the Knightfall description. Lint, unit tests and build passed. Not checked in a browser.

@@ -104,6 +104,80 @@ export const caseStudies = [
     flow: ['Tables', 'Views', 'Frontend connection'],
     tech: ['SQL'],
   },
+  {
+    "id": "deepforge",
+    "projectId": "deepforge",
+    "problem": "An idle game has to reward both tapping and waiting, without the numbers running away.",
+    "solution": "Formulas live in their own file, shared by the game, the automated tests and a pacing simulator, so balance changes can be checked without playing for hours.",
+    "image": "/art/deepforge.svg",
+    "title": "Deepforge: an idle mining game",
+    "context": "Solo project, plays in the browser",
+    "summary": "An idle mining game in plain HTML, CSS and JavaScript, with no build step.",
+    "highlights": [
+      "Eight heroes with unlockable story chapters",
+      "Two reset layers: Ascension and Transcend",
+      "Offline earnings, installable as a PWA",
+      "Optional Firebase accounts, cloud saves and leaderboard"
+    ],
+    "flow": [
+      "Game data",
+      "Rules",
+      "Simulator and tests",
+      "GitHub Pages"
+    ],
+    "tech": [
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Firebase"
+    ],
+    "links": [
+      {
+        "label": "Play it",
+        "href": "https://tfxnexus.github.io/Deepforge/"
+      },
+      {
+        "label": "Source on GitHub",
+        "href": "https://github.com/TfxNexus/Deepforge"
+      }
+    ]
+  },
+  {
+    "id": "wildlands",
+    "projectId": "wildlands",
+    "problem": "Every new game should have a different island, while a saved game must load the same one.",
+    "solution": "The map is generated from a seed with simplex noise and an island falloff, so a save only needs the seed and what changed. A generator version keeps older saves on their old map.",
+    "image": "/art/wildlands.svg",
+    "title": "Wildlands: a pixel-art survival game",
+    "context": "Solo project, Windows download",
+    "summary": "A Godot 4 survival game where you gather and craft on a generated island until you can sail away.",
+    "highlights": [
+      "Seeded islands with snow and desert regions",
+      "Day and night cycle, hunger, combat and fishing",
+      "Items and recipes defined in JSON",
+      "Raft ending with a run summary"
+    ],
+    "flow": [
+      "Seed",
+      "World generator",
+      "Gather and craft",
+      "Raft"
+    ],
+    "tech": [
+      "Godot 4",
+      "GDScript"
+    ],
+    "links": [
+      {
+        "label": "Download",
+        "href": "https://github.com/TfxNexus/Wildlands/releases"
+      },
+      {
+        "label": "Source on GitHub",
+        "href": "https://github.com/TfxNexus/Wildlands"
+      }
+    ]
+  },
 ]
 
 export const getCaseStudy = id => caseStudies.find(c => c.id === id)
