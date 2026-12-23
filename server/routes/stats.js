@@ -29,18 +29,20 @@ router.get('/stats/draftout', async (req, res) => {
       if (!r.ok) throw new Error(`Draftout ${r.status}`)
       const html = await r.text()
       const $ = cheerio.load(html)
-      const text = $('body').text()
+      // Turn tags into spaces so neighbouring numbers don't run together.
+      $('script, style').remove()
+      const text = ($('body').html() || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ')
 
       // The rendered page has no stable class hooks, so we pattern-match the
       // label/value pairs that always appear together on a player's stat block.
       // If Draftout changes their markup this will need updating.
-      const eloMatch = text.match(/(\d{3,4})Peak ELO/)
-      const winRateMatch = text.match(/([\d.]+)%Win Rate/)
-      const streakMatch = text.match(/(\d+)Best Streak/)
-      const diffMatch = text.match(/([\d.-]+)Goal Diff/)
-      const avgFinishMatch = text.match(/([\d:]+)Avg\. Finish/)
-      const pbMatch = text.match(/([\d:]+)PB/)
-      const forfeitMatch = text.match(/([\d.]+)%Forfeit Rate/)
+      const eloMatch = text.match(/Peak\s*(\d{3,4})/)
+      const winRateMatch = text.match(/([\d.]+)\s*%\s*win\s*rate/i)
+      const streakMatch = text.match(/(\d+)\s*best\s*(?:win\s*)?streak/i)
+      const diffMatch = text.match(/([+-]?[\d.]+)\s*goal\s*diff(?!:)/i)
+      const avgFinishMatch = text.match(/([\d:]+)\s*avg\.\s*(?:win|finish)/i)
+      const pbMatch = text.match(/([\d:]+)\s*PB/)
+      const forfeitMatch = text.match(/([\d.]+)\s*%\s*forfeit/i)
       const matchesMatch = text.match(/(\d+) matches/)
       // Don't cache an empty result if the markup changed or the player was not found.
       if (!eloMatch && !winRateMatch && !streakMatch) throw new Error('Draftout page had no stats')
