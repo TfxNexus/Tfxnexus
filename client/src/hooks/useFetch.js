@@ -10,6 +10,7 @@ export function useFetch(url, { timeoutMs = DEFAULT_TIMEOUT_MS } = {}) {
   const [error, setError] = useState(null)
 
   useEffect(() => {
+    if (!url) return undefined
     const controller = new AbortController()
     let timedOut = false
     const timer = setTimeout(() => { timedOut = true; controller.abort() }, timeoutMs)

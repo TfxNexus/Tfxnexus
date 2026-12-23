@@ -4,7 +4,7 @@ export default {
   'lang.switch': 'Chuyển sang tiếng Anh',
   'lang.short': 'EN',
 
-  'nav.home': 'Trang chủ', 'nav.about': 'Giới thiệu', 'nav.projects': 'Dự án', 'nav.games': 'Trò chơi', 'games.label': 'Ngoài giờ', 'games.title': 'Trò chơi', 'games.intro': 'Những trò mình chơi và sở thích ngoài lập trình.', 'nav.resume': 'CV',
+  'nav.home': 'Trang chủ', 'nav.about': 'Giới thiệu', 'nav.projects': 'Dự án', 'nav.games': 'Trò chơi', 'games.label': 'Hồ sơ người chơi', 'games.title': 'Trò chơi', 'games.intro': 'Nơi mình thi đấu, leo hạng và làm video. Mỗi thẻ dẫn đến hồ sơ của mình.', 'games.head.osu': 'Hạng osu! toàn cầu', 'games.head.fortnite': 'Fortnite cao nhất', 'games.head.chess': 'Bullet trên Chess.com', 'games.head.youtube': 'Người đăng ký YouTube', 'games.state.live': 'Trực tiếp', 'games.state.saved': 'Đã lưu', 'games.state.loading': 'Đang cập nhật', 'nav.resume': 'CV',
   'nav.history': 'Hành trình', 'nav.devlog': 'Nhật ký dev', 'nav.chess': 'Cờ vua', 'nav.contact': 'Liên hệ',
   'nav.main': 'Chính', 'nav.palette': 'Mở bảng lệnh', 'nav.menu': 'Bật tắt menu',
 

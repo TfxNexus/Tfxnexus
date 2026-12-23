@@ -6,7 +6,7 @@ export default {
   'lang.switch': 'Switch to Vietnamese',
   'lang.short': 'VI',
 
-  'nav.home': 'Home', 'nav.about': 'About', 'nav.projects': 'Projects', 'nav.games': 'Games', 'games.label': 'Off the clock', 'games.title': 'Games', 'games.intro': 'What I play and what I make outside of code.', 'nav.resume': 'Resume',
+  'nav.home': 'Home', 'nav.about': 'About', 'nav.projects': 'Projects', 'nav.games': 'Games', 'games.label': 'Player profile', 'games.title': 'Games', 'games.intro': 'Where I compete, what I climb, and what I film. Every card opens my own profile.', 'games.head.osu': 'osu! global rank', 'games.head.fortnite': 'Fortnite peak', 'games.head.chess': 'Chess.com bullet', 'games.head.youtube': 'YouTube subscribers', 'games.state.live': 'Live', 'games.state.saved': 'Saved', 'games.state.loading': 'Updating', 'nav.resume': 'Resume',
   'nav.history': 'History', 'nav.devlog': 'Devlog', 'nav.chess': 'Chess', 'nav.contact': 'Contact',
   'nav.main': 'Main', 'nav.palette': 'Open command palette', 'nav.menu': 'Toggle menu',
 
