@@ -17,6 +17,8 @@ cd client && npm run lighthouse
 - **Resume:** edit both `resume.json` copies, run `npm run generate:resume` in `client/`.
 - **Social images:** `npm run generate:og`.
 
+- **New graph (planned):** follow the rules under R3 in `ROADMAP.md`; never fill missing data with made-up values.
+
 ## CI and deploy
 - `ci.yml`: client lint, test, build and server tests on `main` and pull requests.
 - `e2e-lighthouse.yml`: Playwright and Lighthouse on pull requests.

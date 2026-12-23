@@ -13,4 +13,4 @@ Vite proxies `/api` to the local server, but the app calls `VITE_API_URL` or the
 
 Copy `server/.env.example` to `server/.env` for keys. `npm start` and `npm run dev` do not load that file by themselves; export the variables, or run `node --env-file=.env index.js` inside `server/`.
 
-See [ARCHITECTURE.md](ARCHITECTURE.md), [WORKFLOW.md](WORKFLOW.md) and [../AGENTS.md](../AGENTS.md).
+Planned work is in [ROADMAP.md](ROADMAP.md). See [ARCHITECTURE.md](ARCHITECTURE.md), [WORKFLOW.md](WORKFLOW.md) and [../AGENTS.md](../AGENTS.md).

@@ -16,7 +16,7 @@ Personal portfolio of Johnny Tran, and the GitHub profile README. React 19 + Vit
 |---|------|-----|
 | 1 | `AGENTS.md` | Rules, gotchas, how to work |
 | 2 | `docs/STATUS.md` | What works, known issues, what is next |
-| 3 | `docs/ROADMAP.md` | Candidate tasks with acceptance criteria |
+| 3 | `docs/ROADMAP.md` | Milestones R1 to R6, graph ideas and acceptance criteria |
 | 4 | `docs/ARCHITECTURE.md` | How the code works |
 | 5 | `docs/PROJECT_SCOPE.md` | Vision, scope, non-goals |
 | 6 | `docs/DECISIONS.md` | Why things are the way they are |

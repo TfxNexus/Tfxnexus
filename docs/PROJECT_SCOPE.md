@@ -16,6 +16,9 @@ Internship recruiters (primary), classmates and players.
 ## In scope (already built)
 Home with 3D hero and mini-game, about, projects and case studies, devlog with RSS, resume with PDF, history, contact form, playable chess, command palette, dark mode, live game stats, GitHub activity, privacy-friendly events.
 
+## Planned (see ROADMAP.md)
+Stats history, graphs with text alternatives, richer project pages and small interactive demos.
+
 ## Non-goals (proposed)
 User accounts, a database, a CMS, tracking cookies.
 
