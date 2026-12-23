@@ -54,7 +54,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 5. `projects.json` exists twice and the copies **differ**. The site reads the client copy; the server copy only feeds the GitHub activity fallback.
 6. `posts.json`, `postBodies.json` and `rss.xml` are generated from `client/content/posts/`. Don't edit them by hand. `dev` and `build` rewrite them.
 7. `/chess` frames the live `Knightfall-chess` app. Change the game in that repo, not here.
-8. The API URL fallback differs: `lib/apiBase.js` uses `tfxnexus-1.onrender.com`; the files in `src/api/` use `tfxnexus.onrender.com` and appear unused.
+8. The API URL comes from `client/src/lib/apiBase.js` only (`tfxnexus-1.onrender.com` unless `VITE_API_URL` is set). Its origin must be in `connect-src` in `client/vercel.json`.
 
 ## 6. How to work on a task
 

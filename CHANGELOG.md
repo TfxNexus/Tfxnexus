@@ -6,6 +6,7 @@ History before these docs were added is in `git log`.
 
 - Added Deepforge and Wildlands project pages and two devlog posts; refreshed the Knightfall description.
 - New roadmap with graph and feature ideas; docs refreshed.
+- Removed unused API files and routes; the security header now allows only the live API address.
 
 ## Unreleased
 
