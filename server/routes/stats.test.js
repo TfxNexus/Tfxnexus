@@ -12,9 +12,9 @@ describe('game stats', () => {
   it('does not cache a Draftout page without stats, then reads a good one', async () => {
     vi.stubGlobal('fetch', reply('<body>nothing here</body>'))
     expect((await request(app).get('/api/stats/draftout')).status).toBe(500)
-    vi.stubGlobal('fetch', reply('<body><p>1300Peak ELO</p><p>83.3%Win Rate</p><p>4Best Streak</p></body>'))
+    vi.stubGlobal('fetch', reply('<body><p><b>1712</b> ELO<span>Peak 1729</span></p><p><b>62.1%</b>winrate</p><p><b>9</b>best winstreak</p></body>'))
     const res = await request(app).get('/api/stats/draftout')
-    expect(res.body).toMatchObject({ elo: 1300, winRate: 83.3, bestStreak: 4 })
+    expect(res.body).toMatchObject({ elo: 1729, winRate: 62.1, bestStreak: 9 })
   })
 
   it('maps the MCSR Ranked response', async () => {
