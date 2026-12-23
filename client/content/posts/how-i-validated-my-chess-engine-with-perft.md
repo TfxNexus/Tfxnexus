@@ -34,3 +34,11 @@ Perft also exercises make and undo move thousands of times, which makes it a goo
 ## What it does not prove
 
 Perft only proves that the legal moves are right. It says nothing about whether the search picks good ones or whether the evaluation is sensible. For that, Knightfall has its own tests on the search and the interface. You can try the result on the [chess page](/chess).
+
+## Where the search begins
+
+Once the move counts are right, the search can rely on them. Knightfall uses negamax with alpha-beta pruning, which skips replies that cannot change the decision.
+
+Iterative deepening searches one move deep, then two, and so on, so there is always a finished answer when time runs out. A transposition table remembers positions reached by different move orders, which is why the hash check above matters: a wrong hash would hand back the result for another position.
+
+Quiescence search keeps looking at captures after the normal depth ends. Without it, the engine could stop in the middle of an exchange and think it had won a piece.

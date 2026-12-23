@@ -24,12 +24,12 @@ export function BlogPage() {
         ) : (
           <ul className="space-y-6">
             {posts.map(post => (
-              <li key={post.slug} className="border p-5" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
+              <li key={post.slug} className="relative border p-5 transition-colors hover:!border-[var(--accent-dev)]" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
                 <p className="font-mono-label text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
                   <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {t('blog.read', { n: post.readingMinutes })}
                 </p>
                 <h2 className="text-xl font-bold mb-2">
-                  <Link to={`/blog/${post.slug}`} style={{ color: 'var(--text-primary)' }}>{post.title}</Link>
+                  <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0" style={{ color: 'var(--text-primary)' }}>{post.title}</Link>
                 </h2>
                 <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{post.description}</p>
                 {post.tags.length > 0 && (

@@ -21,7 +21,7 @@ Born in Bangkok 🇹🇭, raised in Vietnam 🇻🇳, now building web apps and 
 ```yaml
 player:      Johnny Tran (TfxNexus)
 class:       Web & Games Developer
-guild:       RMIT University, Bachelor of IT (March 2025 - now)
+guild:       RMIT University, Bachelor of IT (October 2024 - now)
 main_weapon: React + Node.js + SQL
 side_quest:  1,000+ YouTube subscribers
 status:      Looking for an internship

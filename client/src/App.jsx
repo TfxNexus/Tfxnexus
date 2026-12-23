@@ -50,6 +50,7 @@ export default function App() {
                   <Route path="/" element={<HomePage />} />
                   <Route path="/about" element={<AboutPage />} />
                   <Route path="/projects" element={<ProjectsPage />} />
+                  <Route path="/games" element={<ProjectsPage key="games" categories={['Games', 'Hobbies']} ns="games" />} />
                   <Route path="/projects/:id" element={<ProjectDetailPage />} />
                   <Route path="/blog" element={<BlogPage />} />
                   <Route path="/contact" element={<ContactPage />} />

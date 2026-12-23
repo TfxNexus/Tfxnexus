@@ -87,7 +87,8 @@ function TimelineEvent({ event, index }) {
         <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{t(`history.e${index}.text`)}</p>
         {event.image && (
           <img
-            src={event.image}
+            src={event.image.replace('/art/', '/photos/').replace('.svg', '.jpg')}
+            onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = event.image }}
             alt=""
             loading="lazy"
             decoding="async"

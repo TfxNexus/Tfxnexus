@@ -9,7 +9,7 @@
       "godot",
       "procedural-generation"
     ],
-    "readingMinutes": 1
+    "readingMinutes": 2
   },
   {
     "slug": "when-my-idle-game-numbers-ran-away",
@@ -21,7 +21,7 @@
       "javascript",
       "balance"
     ],
-    "readingMinutes": 1
+    "readingMinutes": 2
   },
   {
     "slug": "how-i-validated-my-chess-engine-with-perft",
