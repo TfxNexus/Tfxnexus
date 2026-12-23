@@ -27,7 +27,9 @@ Effort: S (one sitting), M (a few), L (a larger milestone).
 ## R2: Stats history
 - [ ] A scheduled GitHub Action appends one dated snapshot a day to `client/src/data/history.json` (no database). **Done when:** a week of entries exists and a failed source is skipped, not written as zero.
 - [ ] Record: osu! rank, pp and accuracy; Chess.com bullet, blitz and rapid; YouTube subscribers and views.
-- [ ] Keys stay in GitHub Actions secrets.
+- [x] No keys in GitHub: the job reads the site's own API.
+
+*Job written 2026-12-23. Tick the first two items after a week of entries.*
 
 ## R3: Graphs
 
