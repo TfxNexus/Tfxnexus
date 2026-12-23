@@ -1,5 +1,4 @@
 import { Router } from 'express'
-import * as cheerio from 'cheerio'
 
 const router = Router()
 
@@ -18,51 +17,29 @@ async function cached(key, ttlMs, fetcher) {
   return data
 }
 
-// Draftout — no public JSON API, so we scrape the rendered player page.
+// Draftout — the JSON endpoint behind its profile pages (undocumented, so it may change).
 router.get('/stats/draftout', async (req, res) => {
   const username = process.env.DRAFTOUT_USERNAME || 'TfxNexus'
-
   try {
     const data = await cached(`draftout:${username}`, DEFAULT_TTL_MS, async () => {
-      const url = `https://draftoutmc.com/leaderboard/${encodeURIComponent(username)}?metric=elo&filter=competitive`
-      const r = await fetch(url, { headers: { 'User-Agent': 'portfolio-site/1.0' } })
+      const r = await fetch(`https://draftoutmc.com/api/stats/${encodeURIComponent(username)}?page=1&filter=competitive`, {
+        headers: { 'User-Agent': 'portfolio-site/1.0', Accept: 'application/json' },
+      })
       if (!r.ok) throw new Error(`Draftout ${r.status}`)
-      const html = await r.text()
-      const $ = cheerio.load(html)
-      // Turn tags into spaces so neighbouring numbers don't run together.
-      $('script, style').remove()
-      const text = ($('body').html() || '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, ' ')
-
-      // The rendered page has no stable class hooks, so we pattern-match the
-      // label/value pairs that always appear together on a player's stat block.
-      // If Draftout changes their markup this will need updating.
-      const eloMatch = text.match(/Peak\s*(\d{3,4})/)
-      const winRateMatch = text.match(/([\d.]+)\s*%\s*win\s*rate/i)
-      const streakMatch = text.match(/(\d+)\s*best\s*(?:win\s*)?streak/i)
-      const diffMatch = text.match(/([+-]?[\d.]+)\s*goal\s*diff(?!:)/i)
-      const avgFinishMatch = text.match(/([\d:]+)\s*avg\.\s*(?:win|finish)/i)
-      const pbMatch = text.match(/([\d:]+)\s*PB/)
-      const forfeitMatch = text.match(/([\d.]+)\s*%\s*forfeit/i)
-      const matchesMatch = text.match(/(\d+) matches/)
-      // Don't cache an empty result if the markup changed or the player was not found.
-      if (!eloMatch && !winRateMatch && !streakMatch) throw new Error('Draftout page had no stats')
-
+      const { player, record, aggregate } = await r.json()
+      if (player?.elo == null) throw new Error('Draftout returned no rating')
       return {
         username,
-        elo: eloMatch ? parseInt(eloMatch[1]) : null,
-        winRate: winRateMatch ? parseFloat(winRateMatch[1]) : null,
-        bestStreak: streakMatch ? parseInt(streakMatch[1]) : null,
-        goalDiff: diffMatch ? parseFloat(diffMatch[1]) : null,
-        avgFinish: avgFinishMatch ? avgFinishMatch[1] : null,
-        personalBest: pbMatch ? pbMatch[1] : null,
-        forfeitRate: forfeitMatch ? parseFloat(forfeitMatch[1]) : null,
-        matchesPlayed: matchesMatch ? parseInt(matchesMatch[1]) : null,
+        elo: player.elo,
+        peakElo: aggregate?.peakElo ?? null,
+        winRate: Number.isFinite(record?.winRate) ? Math.round(record.winRate * 1000) / 10 : null,
+        bestStreak: aggregate?.bestStreak ?? null,
       }
     })
     res.json(data)
   } catch (e) {
     console.error('draftout stats error:', e.message)
-    res.status(500).json({ error: 'Failed to fetch Draftout stats' })
+    res.status(500).json({ error: 'Failed to fetch Draftout stats', reason: e.message })
   }
 })
 

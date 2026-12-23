@@ -93,7 +93,15 @@
       "fallback": [
         {
           "label": "ELO",
-          "value": "~1400"
+          "value": "1407"
+        },
+        {
+          "label": "Win rate",
+          "value": "60.4%"
+        },
+        {
+          "label": "Best streak",
+          "value": "6"
         }
       ]
     },
