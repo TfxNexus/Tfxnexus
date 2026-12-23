@@ -125,7 +125,7 @@ Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd
 | Genshin Impact | AR 60 | Columbina |
 | Honkai: Star Rail | Equilibrium 70 | Firefly |
 | Zenless Zone Zero | Inter-Knot 60 | Miyabi |
-| Arknights: Endfield | Level 59 | Perlica |
+| Arknights: Endfield | Level 60 | Perlica |
 
 Also playing: Valorant, Draftout, Clash Royale and Clash of Clans.
 

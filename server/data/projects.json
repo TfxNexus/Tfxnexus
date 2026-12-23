@@ -106,9 +106,18 @@
     "bgImage": "https://images.unsplash.com/photo-1607513746994-51f730a44832?w=600&q=80",
     "themeColor": "#84CC16",
     "stats": {
-      "live": false,
-      "label": "Ranked PB",
-      "value": "13:41 (Gold II)"
+      "live": true,
+      "type": "mcsr",
+      "fallback": [
+        {
+          "label": "Ranked PB",
+          "value": "13:41"
+        },
+        {
+          "label": "Rank",
+          "value": "Gold II"
+        }
+      ]
     },
     "characterImage": null
   },
@@ -175,7 +184,7 @@
   {
     "id": "arknights",
     "title": "Arknights: Endfield",
-    "description": "3D action strategy RPG. Level 59 with Perlica as my favourite operator.",
+    "description": "3D action strategy RPG. Level 60 with Perlica as my favourite operator.",
     "category": "Games",
     "subcategory": "RPG",
     "techStack": [],
@@ -187,7 +196,7 @@
     "stats": {
       "live": false,
       "label": "Level",
-      "value": "59"
+      "value": "60"
     },
     "characterImage": "https://rerollcdn.com/ARKNIGHTS/Operators/Perlica.png",
     "characterName": "Perlica"

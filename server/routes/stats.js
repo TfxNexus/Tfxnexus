@@ -20,10 +20,7 @@ async function cached(key, ttlMs, fetcher) {
 
 // Draftout — no public JSON API, so we scrape the rendered player page.
 router.get('/stats/draftout', async (req, res) => {
-  const username = process.env.DRAFTOUT_USERNAME
-  if (!username) {
-    return res.status(400).json({ error: 'DRAFTOUT_USERNAME not configured' })
-  }
+  const username = process.env.DRAFTOUT_USERNAME || 'TfxNexus'
 
   try {
     const data = await cached(`draftout:${username}`, DEFAULT_TTL_MS, async () => {
@@ -45,6 +42,8 @@ router.get('/stats/draftout', async (req, res) => {
       const pbMatch = text.match(/([\d:]+)PB/)
       const forfeitMatch = text.match(/([\d.]+)%Forfeit Rate/)
       const matchesMatch = text.match(/(\d+) matches/)
+      // Don't cache an empty result if the markup changed or the player was not found.
+      if (!eloMatch && !winRateMatch && !streakMatch) throw new Error('Draftout page had no stats')
 
       return {
         username,
@@ -62,6 +61,31 @@ router.get('/stats/draftout', async (req, res) => {
   } catch (e) {
     console.error('draftout stats error:', e.message)
     res.status(500).json({ error: 'Failed to fetch Draftout stats' })
+  }
+})
+
+// MCSR Ranked — public API, no key needed. Times are in milliseconds.
+router.get('/stats/mcsr', async (req, res) => {
+  const username = process.env.MCSR_USERNAME || 'TfxNexus'
+  try {
+    const data = await cached(`mcsr:${username}`, DEFAULT_TTL_MS, async () => {
+      const r = await fetch(`https://api.mcsrranked.com/users/${encodeURIComponent(username)}`, {
+        headers: { 'User-Agent': 'portfolio-site/1.0' },
+      })
+      if (!r.ok) throw new Error(`MCSR ${r.status}`)
+      const { data: user } = await r.json()
+      if (!user) throw new Error('MCSR player not found')
+      const total = user.statistics?.total
+      return {
+        elo: user.eloRate ?? null,
+        bestTimeMs: total?.bestTime?.ranked ?? null,
+        wins: total?.wins?.ranked ?? null,
+      }
+    })
+    res.json(data)
+  } catch (e) {
+    console.error('mcsr stats error:', e.message)
+    res.status(500).json({ error: 'Failed to fetch MCSR stats' })
   }
 })
 
