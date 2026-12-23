@@ -32,6 +32,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 - **Decision:** `/chess` is an iframe of the deployed Knightfall app. The old copy in `client/src/chess/` is removed.
 - **Consequences:** Updates arrive with each Knightfall deploy. The CSP lists its origin in `frame-src`. Games and settings saved by the old copy are not visible in the framed app.
 
-## D-008: Stats history as a committed file (proposed)
+## D-008: Stats history as a committed file
 - **Decision:** A scheduled GitHub Action snapshots stats into JSON; graphs are hand-built SVG.
+- **Source:** The job reads the deployed `/api/stats/*`, so it needs no keys.
 - **Consequences:** No database or new library. History starts when the job starts, and adds a commit per run.

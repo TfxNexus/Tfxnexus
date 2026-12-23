@@ -8,6 +8,7 @@ History before these docs were added is in `git log`.
 - New roadmap with graph and feature ideas; docs refreshed.
 - Added live MCSR Ranked stats; Draftout works without extra configuration; Arknights: Endfield level 60.
 - Game cards and README link to my own profiles, with personal descriptions and a live MCSR rank.
+- Added a daily stats history job.
 - Removed unused API files and routes; the security header now allows only the live API address.
 
 ## Unreleased
