@@ -23,7 +23,7 @@ scripts/generate-art.mjs   cover art SVGs
 | Endpoint | Purpose |
 |---|---|
 | `GET /health` | Uptime check |
-| `GET /api/stats/{draftout,osu,chess,clashroyale,clashofclans,youtube}` | Game stats, cached in memory |
+| `GET /api/stats/{draftout,osu,chess,clashroyale,clashofclans,youtube,mcsr}` | Game stats, cached in memory |
 | `GET /api/github` | Repos and activity, with fallback |
 | `POST /api/contact` | Sends mail through Resend, with honeypot and validation |
 | `POST /api/events`, `GET /api/events/summary` | Allow-listed event counts; summary needs a token |
@@ -31,7 +31,7 @@ scripts/generate-art.mjs   cover art SVGs
 Draftout stats are scraped from HTML and can break if that page changes.
 
 ## Environment variables (server)
-`PORT`, `ALLOWED_ORIGINS`, `OSU_CLIENT_ID`, `OSU_CLIENT_SECRET`, `DRAFTOUT_USERNAME`, `YOUTUBE_API_KEY`, `CLASH_ROYALE_API_KEY`, `CLASH_OF_CLANS_API_KEY`, `CLASH_ROYALE_API_BASE`, `CLASH_OF_CLANS_API_BASE`, `GITHUB_USERNAME`, `GITHUB_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `EVENTS_ADMIN_TOKEN`.
+`PORT`, `ALLOWED_ORIGINS`, `OSU_CLIENT_ID`, `OSU_CLIENT_SECRET`, `DRAFTOUT_USERNAME`, `MCSR_USERNAME`, `YOUTUBE_API_KEY`, `CLASH_ROYALE_API_KEY`, `CLASH_OF_CLANS_API_KEY`, `CLASH_ROYALE_API_BASE`, `CLASH_OF_CLANS_API_BASE`, `GITHUB_USERNAME`, `GITHUB_TOKEN`, `RESEND_API_KEY`, `CONTACT_TO`, `CONTACT_FROM`, `EVENTS_ADMIN_TOKEN`.
 
 Client: `VITE_API_URL`.
 ## Planned: stats history and graphs

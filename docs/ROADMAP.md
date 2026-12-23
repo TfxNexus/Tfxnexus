@@ -16,7 +16,8 @@ Effort: S (one sitting), M (a few), L (a larger milestone).
 | R6 | Writing and reach | Ongoing | S each |
 
 ## R1: Fix the foundations
-- [ ] One API base URL; remove unused `src/api/*` and unmounted server routes. **Done when:** tests pass and live stats load. *(Code done 2026-12-23; check live stats after deploy, then tick.)*
+- [x] One API base URL; remove unused `src/api/*` and unmounted server routes. **Done when:** tests pass and live stats load. *(Done 2026-12-23; owner confirmed stats load.)*
+- [ ] Fix game stats: Draftout, MCSR Ranked, Clash Royale, Clash of Clans. **Done when:** all four show "Live" on the site.
 - [ ] Add Deepforge and Wildlands to `server/data/projects.json`, with a test that every client repo URL is there. **Done when:** the GitHub fallback lists them.
 - [ ] Add screenshots to the Knightfall, Deepforge and Wildlands pages and replace the placeholder art.
 - [ ] Fix the failing Playwright tests listed in `STATUS.md`.
