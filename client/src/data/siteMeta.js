@@ -43,6 +43,12 @@ export const ROUTES = {
     description: 'Resume, case studies and skills of Johnny Tran: Selenium testing, CI/CD pipelines, React, Node and SQL.',
     ogImage: '/og/resume.png',
   },
+  '/deepforge': {
+    title: 'Play Deepforge | Johnny Tran',
+    heading: 'Play Deepforge',
+    description: 'Play Deepforge, an idle mining game by Johnny Tran, right in your browser.',
+    ogImage: '/og/deepforge.png',
+  },
   '/chess': {
     title: 'Play Chess | Johnny Tran',
     heading: 'Play Chess',

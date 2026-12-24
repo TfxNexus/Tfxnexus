@@ -20,13 +20,14 @@ const BlogPostPage = lazy(() => import('./pages/BlogPostPage').then(m => ({ defa
 const ContactPage = lazy(() => import('./pages/ContactPage').then(m => ({ default: m.ContactPage })))
 const ResumePage = lazy(() => import('./pages/ResumePage').then(m => ({ default: m.ResumePage })))
 const HistoryPage = lazy(() => import('./pages/HistoryPage').then(m => ({ default: m.HistoryPage })))
+const DeepforgePage = lazy(() => import('./pages/DeepforgePage').then(m => ({ default: m.DeepforgePage })))
 const ChessPage = lazy(() => import('./pages/ChessPage').then(m => ({ default: m.ChessPage })))
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ default: m.NotFoundPage })))
 
 export default function App() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
-  const hideSidebars = isHome || pathname === '/chess'
+  const hideSidebars = isHome || pathname === '/chess' || pathname === '/deepforge'
 
   return (
     <div className="min-h-screen flex flex-col isolate" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
@@ -59,6 +60,7 @@ export default function App() {
                   <Route path="/resume" element={<ResumePage />} />
                   <Route path="/history" element={<HistoryPage />} />
                   <Route path="/chess" element={<ChessPage />} />
+                  <Route path="/deepforge" element={<DeepforgePage />} />
                   <Route path="*" element={<NotFoundPage />} />
                 </Routes>
               </Suspense>

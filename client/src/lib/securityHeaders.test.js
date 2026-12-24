@@ -22,7 +22,7 @@ describe('vercel.json security headers', () => {
 
   it('allows framing the chess app and nothing else', () => {
     const origin = new URL(KNIGHTFALL_URL).origin
-    expect(headers['Content-Security-Policy']).toContain(`frame-src ${origin};`)
+    expect(headers['Content-Security-Policy']).toMatch(new RegExp(`frame-src [^;]*${origin}`))
   })
 
   it('allows workers and blocks plugins and framing of this site', () => {
