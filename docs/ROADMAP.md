@@ -59,7 +59,7 @@ Every graph: built with SVG (no new library without a decision), has a text or t
 
 ## R5: Cool extras
 - [ ] **Island previewer** (L): type a seed and see a Wildlands-style island on a canvas. A JavaScript copy of the generator will not match the game exactly unless the noise is ported; label it as a demo.
-- [ ] **Perft visualiser** (M): pick a depth and watch the node count grow. Run it in a Web Worker.
+- [x] **Perft visualiser** (M): pick a depth and watch the node count grow. Run it in a Web Worker.
 - [ ] **Play Deepforge in a frame** (S), like `/chess`. Needs a CSP `frame-src` entry.
 - [ ] **Hit-circle leaderboard** (M): personal best saved in the browser first.
 - [ ] **Journey map** (M): Bangkok to Ho Chi Minh City on the history page.
