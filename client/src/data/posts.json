@@ -1,5 +1,21 @@
 [
   {
+    "slug": "drawing-my-own-graphs-in-svg",
+    "title": "Drawing my own graphs in plain SVG",
+    "date": "2026-12-24",
+    "description": "How this site charts my game stats with a daily GitHub Action, a JSON file and hand-drawn SVG, with no database or chart library.",
+    "tags": [
+      "javascript",
+      "svg",
+      "testing"
+    ],
+    "readingMinutes": 2,
+    "vi": {
+      "title": "Tự vẽ biểu đồ bằng SVG thuần",
+      "description": "Trang này vẽ số liệu game bằng GitHub Action chạy hằng ngày, một tệp JSON và SVG tự viết, không cần cơ sở dữ liệu hay thư viện."
+    }
+  },
+  {
     "slug": "one-seed-one-island-in-wildlands",
     "title": "One seed, one island: world generation in Wildlands",
     "date": "2026-12-23",
