@@ -24,6 +24,24 @@
       "link": "tfxnexus.vercel.app"
     },
     {
+      "title": "Deepforge",
+      "tech": [
+        "JavaScript",
+        "Firebase"
+      ],
+      "summary": "Idle mining game in the browser with offline play, cloud saves and a pacing simulator.",
+      "link": "tfxnexus.github.io/Deepforge"
+    },
+    {
+      "title": "Wildlands",
+      "tech": [
+        "Godot 4",
+        "GDScript"
+      ],
+      "summary": "Pixel-art survival game on seeded, procedurally generated islands.",
+      "link": "github.com/TfxNexus/Wildlands"
+    },
+    {
       "title": "Pet Clinic release testing",
       "caseStudyId": "pet-clinic",
       "tech": [
