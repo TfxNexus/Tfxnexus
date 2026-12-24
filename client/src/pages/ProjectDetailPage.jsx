@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { AnimatedPage } from '../components/AnimatedPage'
+import { IslandLab } from '../components/IslandLab'
 import { PerftLab } from '../components/PerftLab'
 import { SkillTag } from '../components/SkillTag'
 import { getCaseStudy } from '../data/caseStudies'
@@ -120,6 +121,10 @@ export function ProjectDetailPage() {
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{text}</p>
           </Section>
         ))}
+
+        {id === 'wildlands' && (
+          <Section label={t('island.title')}><IslandLab /></Section>
+        )}
 
         {id === 'knightfall' && (
           <Section label={t('perft.title')}><PerftLab /></Section>
