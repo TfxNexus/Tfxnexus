@@ -38,7 +38,7 @@ var e={"how-i-validated-my-chess-engine-with-perft":`<p>A chess engine can look 
 <h2>Active against idle</h2>
 <p>A simulator later showed an active player passing 1e47 lifetime ore in 10 hours, while an idle one had about 1e8. I slowed the pacing so that idling and planning matter more than clicking.</p>
 <h2>What made it manageable</h2>
-<p>The formulas now live in <code>rules.js</code>, apart from the screen code. The game, the tests and the simulator all use that file, so I can check a change without playing for hours. You can <a href="https://tfxnexus.github.io/Deepforge/" target="_blank" rel="noopener noreferrer">try the game</a>.</p>
+<p>The formulas now live in <code>rules.js</code>, apart from the screen code. The game, the tests and the simulator all use that file, so I can check a change without playing for hours.</p>
 <h2>Time away has to count, within limits</h2>
 <p>An idle game should reward coming back. Deepforge pays offline ore from the crew&#39;s rate per second, at a reduced share of normal speed, and only up to a time cap. It starts at eight hours, and upgrades raise both the cap and the share.</p>
 <p>The cap matters for balance. Without it, leaving the game closed for a month could beat playing it.</p>
