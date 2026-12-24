@@ -47,9 +47,9 @@ export function BlogPage() {
                   <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {t('blog.read', { n: post.readingMinutes })}
                 </p>
                 <h2 className="text-xl font-bold mb-2">
-                  <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0" style={{ color: 'var(--text-primary)' }}>{post.title}</Link>
+                  <Link to={`/blog/${post.slug}`} className="after:absolute after:inset-0" style={{ color: 'var(--text-primary)' }}>{(lang === 'vi' && post.vi?.title) || post.title}</Link>
                 </h2>
-                <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{post.description}</p>
+                <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{(lang === 'vi' && post.vi?.description) || post.description}</p>
                 {post.tags.length > 0 && (
                   <ul className="relative z-10 flex flex-wrap gap-1.5 w-fit" aria-label={t('blog.tags')}>
                     {post.tags.map(name => (

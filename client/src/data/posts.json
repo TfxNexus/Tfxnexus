@@ -9,7 +9,11 @@
       "godot",
       "procedural-generation"
     ],
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "vi": {
+      "title": "Một hạt giống, một hòn đảo: tạo thế giới trong Wildlands",
+      "description": "Wildlands tạo đảo từ một hạt giống bằng bộ sinh nhiễu của Godot, và vẫn giữ nguyên bản đồ cho các file lưu cũ."
+    }
   },
   {
     "slug": "when-my-idle-game-numbers-ran-away",
@@ -21,7 +25,11 @@
       "javascript",
       "balance"
     ],
-    "readingMinutes": 2
+    "readingMinutes": 2,
+    "vi": {
+      "title": "Khi những con số trong game idle của mình vượt tầm kiểm soát",
+      "description": "Hai vấn đề cân bằng trong Deepforge: hệ số nhân bị áp dụng hai lần, và người bấm bỏ xa người chơi nhàn rỗi."
+    }
   },
   {
     "slug": "how-i-validated-my-chess-engine-with-perft",
@@ -33,6 +41,10 @@
       "testing",
       "algorithms"
     ],
-    "readingMinutes": 3
+    "readingMinutes": 3,
+    "vi": {
+      "title": "Mình kiểm chứng engine cờ vua bằng perft như thế nào",
+      "description": "Perft đếm mọi chuỗi nước đi hợp lệ đến một độ sâu cố định, và đây là cách nó kiểm tra bộ luật cờ của Knightfall."
+    }
   }
 ]
