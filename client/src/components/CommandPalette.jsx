@@ -21,18 +21,18 @@ const ITEMS = [
 // Every project page and devlog post can be found by its title.
 const CONTENT = [
   ...caseStudies.map(c => ({ key: `project-${c.id}`, title: c.title, type: 'palette.type.project', kw: 'project', to: `/projects/${c.id}` })),
-  ...posts.map(p => ({ key: `post-${p.slug}`, title: p.title, type: 'palette.type.post', kw: 'post devlog blog', to: `/blog/${p.slug}` })),
+  ...posts.map(p => ({ key: `post-${p.slug}`, title: p.title, vi: p.vi?.title, type: 'palette.type.post', kw: 'post devlog blog', to: `/blog/${p.slug}` })),
 ]
 
 export function CommandPalette() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
   const [index, setIndex] = useState(0)
   const navigate = useNavigate()
 
   const results = useMemo(
-    () => [...ITEMS, ...CONTENT].filter(i => `${i.title ?? t(i.key)} ${i.kw}`.toLowerCase().includes(query.toLowerCase())),
+    () => [...ITEMS, ...CONTENT].filter(i => `${i.title ?? t(i.key)} ${i.vi ?? ''} ${i.kw}`.toLowerCase().includes(query.toLowerCase())),
     [query, t]
   )
 
@@ -116,7 +116,7 @@ export function CommandPalette() {
                 background: i === index ? 'var(--accent-dev-dim)' : 'transparent',
               }}
             >
-              <span>{item.title ?? t(item.key)}</span>
+              <span>{(lang === 'vi' && item.vi) || item.title || t(item.key)}</span>
               {item.type && <span className="text-xs flex-shrink-0" style={{ color: 'var(--text-muted)' }}>{t(item.type)}</span>}
             </li>
           ))}

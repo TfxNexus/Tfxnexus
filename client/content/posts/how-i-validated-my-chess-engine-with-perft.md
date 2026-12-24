@@ -33,7 +33,7 @@ Perft also exercises make and undo move thousands of times, which makes it a goo
 
 ## What it does not prove
 
-Perft only proves that the legal moves are right. It says nothing about whether the search picks good ones or whether the evaluation is sensible. For that, Knightfall has its own tests on the search and the interface. You can try the result on the [chess page](/chess).
+Perft only proves that the legal moves are right. It says nothing about whether the search picks good ones or whether the evaluation is sensible. For that, Knightfall has its own tests on the search and the interface. You can run perft yourself on the [project page](/projects/knightfall-chess).
 
 ## Where the search begins
 

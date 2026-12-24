@@ -19,11 +19,12 @@ export function BlogPostPage() {
     let cancelled = false
     // Post bodies live in their own chunk so the list page and the rest of the site stay small.
     import('../data/postBodies.json').then(mod => {
-      if (!cancelled) setLoaded({ slug: post.slug, html: mod.default[post.slug] || '' })
+      if (!cancelled) setLoaded({ slug: post.slug, html: mod.default[post.slug] || '', vi: mod.default[`${post.slug}.vi`] })
     })
     return () => { cancelled = true }
   }, [post])
 
+  const vi = lang === 'vi' ? post?.vi : null
   if (!post) return <NotFoundPage />
   if (loaded.slug !== post.slug) return <LoadingSpinner />
 
@@ -37,9 +38,9 @@ export function BlogPostPage() {
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>
             <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {t('blog.read', { n: post.readingMinutes })}
           </p>
-          <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>{post.title}</h1>
+          <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>{vi?.title ?? post.title}</h1>
         </header>
-        <div className="post-body" dangerouslySetInnerHTML={{ __html: loaded.html }} />
+        <div className="post-body" dangerouslySetInnerHTML={{ __html: (vi && loaded.vi) || loaded.html }} />
       </article>
     </AnimatedPage>
   )

@@ -5,7 +5,7 @@
 // Runs before dev and build. Post files need front matter:
 //   title, date (YYYY-MM-DD), description (160 characters or fewer), tags: [a, b], draft: true (optional)
 // Raw HTML in Markdown is escaped, so posts can only produce the markup below.
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
 import { Marked } from 'marked'
@@ -104,6 +104,15 @@ export function buildBlog(dir = POSTS_DIR) {
       readingMinutes: Math.max(1, Math.ceil(words / 200)),
     })
     bodies[slug] = marked.parse(body)
+
+    // Optional Vietnamese version with the same file name in vi/.
+    const viFile = join(dir, 'vi', file)
+    if (existsSync(viFile)) {
+      const vi = parseFrontMatter(readFileSync(viFile, 'utf8'), `vi/${file}`)
+      validate({ ...vi.meta, date: meta.date }, `vi/${file}`)
+      posts.at(-1).vi = { title: vi.meta.title, description: vi.meta.description }
+      bodies[`${slug}.vi`] = marked.parse(vi.body)
+    }
   }
   posts.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug))
   return { posts, bodies, rss: buildRss(posts, bodies) }
