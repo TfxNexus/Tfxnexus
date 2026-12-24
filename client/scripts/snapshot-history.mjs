@@ -68,6 +68,23 @@ async function chessHistory(user = 'Tfx_Nexus') {
   return monthly(games, user)
 }
 
+// Last push and latest release of each repo shown on the Projects page.
+async function repoInfo() {
+  const projects = JSON.parse(readFileSync(new URL('../src/data/projects.json', import.meta.url), 'utf8'))
+  const headers = { 'User-Agent': 'portfolio-site/1.0', ...(process.env.GITHUB_TOKEN && { Authorization: `Bearer ${process.env.GITHUB_TOKEN}` }) }
+  const info = {}
+  for (const { repoUrl } of projects) {
+    const repo = repoUrl?.match(/github\.com\/([\w.-]+\/[\w.-]+?)\/?$/)?.[1]
+    if (!repo) continue
+    const get = path => fetch(`https://api.github.com/repos/${repo}${path}`, { headers, signal: AbortSignal.timeout(30_000) })
+    const res = await get('')
+    if (!res.ok) continue
+    const release = await get('/releases/latest')
+    info[repoUrl] = { updated: (await res.json()).pushed_at.slice(0, 10), ...(release.ok && { release: (await release.json()).tag_name }) }
+  }
+  return info
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = fileURLToPath(new URL('../src/data/history.json', import.meta.url))
   try {
@@ -76,6 +93,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } catch (e) {
     console.warn(`skipped chess history: ${e.message}`)
   }
+  const info = await repoInfo().catch(e => console.warn(`skipped repo info: ${e.message}`))
+  if (info && Object.keys(info).length) writeFileSync(new URL('../src/data/repo-info.json', import.meta.url), `${JSON.stringify(info, null, 2)}\n`)
   const snapshot = await collect(process.env.API_BASE || 'https://tfxnexus-1.onrender.com')
   if (!Object.keys(snapshot).length) {
     console.error('No source answered; nothing saved.')

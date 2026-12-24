@@ -50,6 +50,8 @@ Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd
 </tr>
 </table>
 
+**Side quests:** [**Deepforge**](https://tfxnexus.github.io/Deepforge/), an idle mining game in plain JavaScript • [**Wildlands**](https://github.com/TfxNexus/Wildlands), a pixel-art survival game in Godot 4
+
 ### 🛡️ Co-op Missions (Team Projects)
 
 | Mission | What the team did | Loadout |

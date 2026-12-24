@@ -36,7 +36,10 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
   const [searchQuery, setSearchQuery] = useState({})
 
 
-  const grouped = groupByCategory(projects.filter(p => categories.includes(p.category)))
+  const [tech, setTech] = useState('')
+  const inPage = projects.filter(p => categories.includes(p.category))
+  const techs = [...new Set(inPage.flatMap(p => p.techStack ?? []))].sort()
+  const grouped = groupByCategory(inPage.filter(p => !tech || p.techStack?.includes(tech)))
 
   return (
     <AnimatedPage>
@@ -45,6 +48,16 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t(`${ns}.label`)}</p>
           <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t(`${ns}.title`)}</h1>
           <p style={{ color: 'var(--text-secondary)' }}>{t(`${ns}.intro`)}</p>
+          {techs.length > 0 && (
+            <div className="flex flex-wrap gap-2 mt-6" role="group" aria-label={t('detail.tech')}>
+              {['', ...techs].map(name => (
+                <button key={name} type="button" aria-pressed={tech === name} onClick={() => setTech(name)} className="px-3 py-1 text-xs border rounded-full"
+                  style={{ borderColor: 'var(--border-hairline-strong)', background: tech === name ? 'var(--accent-dev)' : 'transparent', color: tech === name ? 'var(--on-accent)' : 'var(--text-secondary)' }}>
+                  {name || t('graph.all')}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
         {Object.entries(grouped).map(([category, items]) => {

@@ -4,6 +4,7 @@ import { ArrowLeft } from 'lucide-react'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { SkillTag } from '../components/SkillTag'
 import { getCaseStudy } from '../data/caseStudies'
+import repoInfo from '../data/repo-info.json'
 import { NotFoundPage } from './NotFoundPage'
 import { useLanguage } from '../i18n/context'
 
@@ -27,6 +28,7 @@ export function ProjectDetailPage() {
   const { id } = useParams()
   const study = getCaseStudy(id)
   if (!study) return <NotFoundPage />
+  const info = study.links?.map(l => repoInfo[l.href]).find(Boolean)
 
   return (
     <AnimatedPage>
@@ -38,6 +40,11 @@ export function ProjectDetailPage() {
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{study.context}</p>
           <h1 className="text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>{study.title}</h1>
           <p className="text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.summary}</p>
+          {info && (
+            <p className="font-mono-label text-xs mt-4" style={{ color: 'var(--text-muted)' }}>
+              {info.release && `${t('detail.release')}: ${info.release} · `}{t('detail.updated')}: {info.updated}
+            </p>
+          )}
         </header>
 
         {study.image && (
@@ -49,6 +56,10 @@ export function ProjectDetailPage() {
             style={{ borderColor: 'var(--border-hairline-strong)' }}
           />
         )}
+
+        {/* Shows only when public/demos/<id>.mp4 exists. */}
+        <video key={id} src={`/demos/${id}.mp4`} controls muted playsInline preload="metadata" className="w-full" style={{ display: 'none' }}
+          onLoadedMetadata={e => { e.currentTarget.style.display = 'block' }} />
 
         {study.problem && (
           <Section label={t('detail.problem')}>
@@ -102,6 +113,12 @@ export function ProjectDetailPage() {
             </div>
           </Section>
         )}
+
+        {[['learned', study.learned], ['change', study.change]].map(([key, text]) => text && (
+          <Section key={key} label={t(`detail.${key}`)}>
+            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{text}</p>
+          </Section>
+        ))}
 
         <Section label={t('detail.tech')}>
           <div className="flex flex-wrap gap-1.5">
