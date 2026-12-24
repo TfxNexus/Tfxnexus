@@ -33,7 +33,7 @@ describe('axe checks in Vietnamese', () => {
     )
     await screen.findByRole('heading', { level: 1 }, { timeout: 15000 })
     expect(document.documentElement.lang).toBe('vi')
-    expect(screen.getAllByRole('button', { name: 'Chuyển sang tiếng Anh' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('button', { name: 'EN: Chuyển sang tiếng Anh' }).length).toBeGreaterThan(0)
     const results = await axe.run(container, { rules: { 'color-contrast': { enabled: false }, region: { enabled: false } } })
     expect(results.violations.map(v => `${v.id}: ${v.nodes.map(n => n.target.join(' ')).join(' | ')}`)).toEqual([])
   }, 30000)
