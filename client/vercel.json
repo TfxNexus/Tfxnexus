@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' 'sha256-++v4j7enZfB3+4pVMD9VtyPU/mlvXgoy5lDG1EegtRU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tfxnexus-1.onrender.com; worker-src 'self' blob:; frame-src https://knightfall-chess-eight.vercel.app; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          "value": "default-src 'self'; script-src 'self' 'sha256-++v4j7enZfB3+4pVMD9VtyPU/mlvXgoy5lDG1EegtRU='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tfxnexus-1.onrender.com; worker-src 'self' blob:; frame-src https://knightfall-chess-eight.vercel.app https://tfxnexus.github.io; media-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
         },
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }

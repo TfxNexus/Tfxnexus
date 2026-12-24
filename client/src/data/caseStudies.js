@@ -136,6 +136,7 @@ export const caseStudies = [
       "Firebase"
     ],
     "links": [
+      { "label": "Play here", "href": "/deepforge", "internal": true },
       {
         "label": "Play it",
         "href": "https://tfxnexus.github.io/Deepforge/"
