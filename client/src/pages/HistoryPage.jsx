@@ -1,3 +1,4 @@
+import { JourneyMap } from '../components/JourneyMap'
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import {
@@ -110,6 +111,7 @@ export function HistoryPage() {
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('history.label')}</p>
           <h1 className="text-4xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>{t('history.title')}</h1>
           <p style={{ color: 'var(--text-secondary)' }}>{t('history.intro')}</p>
+          <JourneyMap />
         </div>
 
         {/* Timeline */}
