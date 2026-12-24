@@ -372,7 +372,6 @@
       "Web Workers"
     ],
     "repoUrl": "https://github.com/TfxNexus/knightfall-chess",
-    "liveUrl": "/chess",
     "imageUrl": "/art/chess.svg",
     "bgImage": null,
     "themeColor": "#81B64C",

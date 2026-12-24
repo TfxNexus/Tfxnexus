@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search } from 'lucide-react'
 import { useLanguage } from '../i18n/context'
+import posts from '../data/posts.json'
+import { caseStudies } from '../data/caseStudies'
 
 const ITEMS = [
   { key: 'palette.home', kw: 'home', to: '/' },
@@ -9,11 +11,17 @@ const ITEMS = [
   { key: 'palette.projects', kw: 'projects', to: '/projects' },
   { key: 'palette.resume', kw: 'resume cv', to: '/resume' },
   { key: 'palette.history', kw: 'history', to: '/history' },
-  { key: 'palette.chess', kw: 'chess', to: '/chess' },
+  { key: 'nav.games', kw: 'games', to: '/games' },
   { key: 'palette.download', kw: 'download resume cv pdf', href: '/resume.pdf', download: true },
   { key: 'palette.github', kw: 'github', href: 'https://github.com/TfxNexus' },
   { key: 'palette.osu', kw: 'osu', href: 'https://osu.ppy.sh/users/Tfx%20Nexus' },
   { key: 'palette.youtube', kw: 'youtube', href: 'https://www.youtube.com/@TfxNexusOsu' },
+]
+
+// Every project page and devlog post can be found by its title.
+const CONTENT = [
+  ...caseStudies.map(c => ({ key: `project-${c.id}`, title: c.title, type: 'palette.type.project', kw: 'project', to: `/projects/${c.id}` })),
+  ...posts.map(p => ({ key: `post-${p.slug}`, title: p.title, type: 'palette.type.post', kw: 'post devlog blog', to: `/blog/${p.slug}` })),
 ]
 
 export function CommandPalette() {
@@ -24,7 +32,7 @@ export function CommandPalette() {
   const navigate = useNavigate()
 
   const results = useMemo(
-    () => ITEMS.filter(i => `${t(i.key)} ${i.kw}`.toLowerCase().includes(query.toLowerCase())),
+    () => [...ITEMS, ...CONTENT].filter(i => `${i.title ?? t(i.key)} ${i.kw}`.toLowerCase().includes(query.toLowerCase())),
     [query, t]
   )
 
@@ -44,6 +52,10 @@ export function CommandPalette() {
       window.removeEventListener('open-palette', onOpen)
     }
   }, [])
+
+  useEffect(() => {
+    document.querySelector('[role="option"][aria-selected="true"]')?.scrollIntoView?.({ block: 'nearest' })
+  }, [index])
 
   const run = item => {
     if (!item) return
@@ -71,7 +83,7 @@ export function CommandPalette() {
     >
       <div
         role="dialog" aria-modal="true" aria-label={t('palette.label')}
-        className="w-full max-w-lg border"
+        className="w-full max-w-lg border rounded-2xl overflow-hidden"
         style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline-strong)' }}
       >
         <div className="flex items-center gap-2 px-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
@@ -83,11 +95,11 @@ export function CommandPalette() {
             onKeyDown={onInputKey}
             placeholder={t('palette.placeholder')}
             aria-label={t('palette.search')}
-            className="flex-1 py-3.5 text-sm bg-transparent focus-visible:outline-offset-[-2px]"
-            style={{ color: 'var(--text-primary)' }}
+            className="flex-1 py-3.5 text-sm bg-transparent"
+            style={{ color: 'var(--text-primary)', outline: 'none' }}
           />
         </div>
-        <ul role="listbox" className="py-1 max-h-72 overflow-auto">
+        <ul role="listbox" className="p-2 max-h-80 overflow-auto" style={{ scrollbarWidth: 'thin', scrollbarColor: 'var(--border-hairline-strong) transparent' }}>
           {results.length === 0 && (
             <li className="px-4 py-3 text-sm" style={{ color: 'var(--text-muted)' }}>{t('palette.empty')}</li>
           )}
@@ -98,13 +110,14 @@ export function CommandPalette() {
               aria-selected={i === index}
               onMouseEnter={() => setIndex(i)}
               onClick={() => run(item)}
-              className="px-4 py-2.5 text-sm cursor-pointer"
+              className="flex justify-between gap-4 rounded-lg px-3 py-2.5 text-sm cursor-pointer"
               style={{
                 color: i === index ? 'var(--text-primary)' : 'var(--text-secondary)',
                 background: i === index ? 'var(--accent-dev-dim)' : 'transparent',
               }}
             >
-              {t(item.key)}
+              <span>{item.title ?? t(item.key)}</span>
+              {item.type && <span className="text-xs flex-shrink-0" style={{ color: 'var(--text-muted)' }}>{t(item.type)}</span>}
             </li>
           ))}
         </ul>

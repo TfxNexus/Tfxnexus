@@ -40,7 +40,6 @@ describe('siteMeta', () => {
   })
 
   it('resolves known, trailing slash and unknown paths', () => {
-    expect(resolveRoute('/chess')).toMatchObject({ known: true, path: '/chess' })
     expect(resolveRoute('/about/')).toMatchObject({ known: true, path: '/about' })
     expect(resolveRoute('/nope')).toMatchObject({ known: false, title: NOT_FOUND.title, ogImage: DEFAULT_OG_IMAGE })
   })

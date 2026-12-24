@@ -126,7 +126,7 @@ export function ProjectDetailPage() {
           <Section label={t('island.title')}><IslandLab /></Section>
         )}
 
-        {id === 'knightfall' && (
+        {id === 'knightfall-chess' && (
           <Section label={t('perft.title')}><PerftLab /></Section>
         )}
 

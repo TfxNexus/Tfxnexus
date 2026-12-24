@@ -20,7 +20,6 @@ const SOURCES = {
   '/history': ['src/pages/HistoryPage.jsx'],
   '/blog': ['content/posts', 'src/pages/BlogPage.jsx'],
   '/contact': ['src/pages/ContactPage.jsx'],
-  '/chess': ['src/pages/ChessPage.jsx'],
 }
 
 function sourcesFor(path) {
