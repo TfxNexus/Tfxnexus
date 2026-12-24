@@ -6,7 +6,25 @@
     <atom:link href="https://tfxnexus.vercel.app/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on building web apps, games and a chess engine.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Drawing my own graphs in plain SVG</title>
+      <link>https://tfxnexus.vercel.app/blog/drawing-my-own-graphs-in-svg</link>
+      <guid isPermaLink="true">https://tfxnexus.vercel.app/blog/drawing-my-own-graphs-in-svg</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>How this site charts my game stats with a daily GitHub Action, a JSON file and hand-drawn SVG, with no database or chart library.</description>
+      <content:encoded><![CDATA[<p>The Games page shows how my ratings change over time. It needs no database and no chart library.</p>
+<h2>Saving the history</h2>
+<p>Most stat APIs only report today&#39;s number, so a scheduled GitHub Action saves a snapshot every day into a JSON file in the repository. Chess is the exception: Chess.com keeps past games, so the same job can rebuild monthly ratings.</p>
+<p>A source that fails is left out of that day. Writing zero instead would draw a crash that never happened. Because the page reads a saved file, the graphs still work while my API server is asleep.</p>
+<h2>Turning numbers into points</h2>
+<p>An SVG line chart is mostly two small functions. One spreads the dates across the width. The other maps a value between the smallest and largest to a height, remembering that SVG counts downwards from the top. A <code>polyline</code> joins the points and a <code>circle</code> marks each one.</p>
+<h2>When lower is better</h2>
+<p>A global rank of 100 beats 1,000, so the rank graph flips the vertical axis. That is one condition in the height function.</p>
+<h2>The parts around the line</h2>
+<p>Each graph has a time range, line, area and table views, and buttons to hide a series. The table matters: it gives the exact numbers to anyone who cannot read the chart.</p>
+]]></content:encoded>
+    </item>
     <item>
       <title>One seed, one island: world generation in Wildlands</title>
       <link>https://tfxnexus.vercel.app/blog/one-seed-one-island-in-wildlands</link>
