@@ -1,3 +1,4 @@
+import { achieve } from '../lib/achievements'
 import { useEffect, useRef, useState } from 'react'
 import { SIZE, island } from '../lib/island'
 import { useLanguage } from '../i18n/context'
@@ -25,9 +26,9 @@ export function IslandLab() {
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <label className="flex items-center gap-2">
           {t('island.seed')}
-          <input type="number" value={seed} onChange={e => setSeed(Math.trunc(Number(e.target.value)) || 0)} className="border rounded-lg px-2 py-1.5 w-32" style={box} />
+          <input type="number" value={seed} onChange={e => { achieve('island'); setSeed(Math.trunc(Number(e.target.value)) || 0) }} className="border rounded-lg px-2 py-1.5 w-32" style={box} />
         </label>
-        <button type="button" onClick={() => setSeed(Math.floor(Math.random() * 1000000))} className="px-4 py-1.5 rounded-lg" style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}>
+        <button type="button" onClick={() => { achieve('island'); setSeed(Math.floor(Math.random() * 1000000)) }} className="px-4 py-1.5 rounded-lg" style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}>
           {t('island.random')}
         </button>
       </div>

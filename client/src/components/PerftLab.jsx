@@ -1,3 +1,4 @@
+import { achieve } from '../lib/achievements'
 import { useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../i18n/context'
 
@@ -23,7 +24,7 @@ export function PerftLab() {
     stop(); setRows([]); setRunning(true)
     const w = new Worker(new URL('../engine/perft.worker.js', import.meta.url), { type: 'module' })
     const target = Math.min(depth, max)
-    w.onmessage = ({ data }) => { setRows(r => [...r, data]); if (data.depth === target) stop() }
+    w.onmessage = ({ data }) => { setRows(r => [...r, data]); if (data.depth === target) { stop(); achieve('perft') } }
     w.onerror = stop
     worker.current = w
     w.postMessage({ fen, depth: target })

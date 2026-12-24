@@ -1,6 +1,7 @@
 import { Suspense, lazy } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { Routes, Route, useLocation } from 'react-router-dom'
+import { Achievements } from './components/Achievements'
 import { NavBar } from './components/NavBar'
 import { LeftSidebar, RightSidebar } from './components/PageSidebar'
 import { Footer } from './components/Footer'
@@ -41,6 +42,7 @@ export default function App() {
       <RouteEffects />
       <CursorGlow />
       <CommandPalette />
+      <Achievements />
       <NavBar />
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full">
         <div className="flex gap-6 xl:gap-8 py-0">

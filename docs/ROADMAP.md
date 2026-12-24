@@ -63,7 +63,7 @@ Every graph: built with SVG (no new library without a decision), has a text or t
 - [ ] **Play Deepforge in a frame** (S), like `/chess`. Needs a CSP `frame-src` entry.
 - [ ] **Hit-circle leaderboard** (M): personal best saved in the browser first.
 - [x] **Journey map** (M): Bangkok to Ho Chi Minh City on the history page.
-- [ ] **Achievements** (S): small unlocks for exploring the site, stored locally.
+- [x] **Achievements** (S): small unlocks for exploring the site, stored locally.
 - [ ] **Command palette additions** (S): jump to any post or project.
 
 ## R6: Writing and reach
