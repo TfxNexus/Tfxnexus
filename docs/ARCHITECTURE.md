@@ -38,4 +38,4 @@ Client: `VITE_API_URL`.
 `.github/workflows/stats-history.yml` runs `client/scripts/snapshot-history.mjs` daily and commits `client/src/data/history.json`. Graphs are not built yet; they will draw from that file.
 
 ## Chess
-`/chess` frames the live Knightfall app. The URL is in `client/src/lib/knightfall.js` and its origin is in `frame-src` in `client/vercel.json`.
+The site no longer embeds Knightfall; `/chess` redirects to its project page. The perft lab there uses a copy of the engine in `client/src/engine/`.

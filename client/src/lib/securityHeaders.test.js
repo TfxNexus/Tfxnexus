@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { KNIGHTFALL_URL } from './knightfall.js'
 
 const read = rel => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8')
 const config = JSON.parse(read('../../vercel.json'))
@@ -18,11 +17,6 @@ describe('vercel.json security headers', () => {
 
   it('keeps the SPA rewrite', () => {
     expect(config.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' })
-  })
-
-  it('allows framing the chess app and nothing else', () => {
-    const origin = new URL(KNIGHTFALL_URL).origin
-    expect(headers['Content-Security-Policy']).toMatch(new RegExp(`frame-src [^;]*${origin}`))
   })
 
   it('allows workers and blocks plugins and framing of this site', () => {

@@ -1,7 +1,7 @@
 // Unlocks are kept in this browser only; nothing is sent anywhere.
 const KEY = 'achievements'
-export const ACHIEVEMENTS = ['games', 'history', 'blog', 'deepforge', 'chess', 'perft', 'island', 'all']
-export const ROUTES = { '/games': 'games', '/history': 'history', '/deepforge': 'deepforge', '/chess': 'chess' }
+export const ACHIEVEMENTS = ['games', 'history', 'blog', 'perft', 'island', 'all']
+export const ROUTES = { '/games': 'games', '/history': 'history' }
 export const EVENT = 'achievement'
 
 export function read() {

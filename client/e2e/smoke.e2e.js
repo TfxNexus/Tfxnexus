@@ -22,7 +22,7 @@ for (const [path, heading] of PAGES) {
 }
 
 test('security headers are served on every route', async ({ request }) => {
-  for (const path of ['/', '/chess', '/projects/knightfall-chess']) {
+  for (const path of ['/', '/games', '/projects/knightfall-chess']) {
     const res = await request.get(path)
     const h = res.headers()
     expect(h['content-security-policy'], path).toContain("default-src 'self'")
@@ -48,7 +48,7 @@ test('sitemap, feed and resume PDF are served with the right types', async ({ re
   const sitemap = await request.get('/sitemap.xml')
   expect(sitemap.headers()['content-type']).toContain('xml')
   const xml = await sitemap.text()
-  for (const path of ['/chess', '/blog', '/contact', '/projects/knightfall-chess']) expect(xml).toContain(`https://tfxnexus.vercel.app${path}</loc>`)
+  for (const path of ['/games', '/blog', '/contact', '/projects/knightfall-chess']) expect(xml).toContain(`https://tfxnexus.vercel.app${path}</loc>`)
   const rss = await request.get('/rss.xml')
   expect(rss.headers()['content-type']).toContain('xml')
   expect(await rss.text()).toContain('<item>')

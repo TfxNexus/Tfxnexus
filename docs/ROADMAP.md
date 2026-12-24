@@ -64,7 +64,7 @@ Every graph: built with SVG (no new library without a decision), has a text or t
 - [ ] **Hit-circle leaderboard** (M): personal best saved in the browser first.
 - [x] **Journey map** (M): Bangkok to Ho Chi Minh City on the history page.
 - [x] **Achievements** (S): small unlocks for exploring the site, stored locally.
-- [ ] **Command palette additions** (S): jump to any post or project.
+- [x] **Command palette additions** (S): jump to any post or project.
 
 ## R6: Writing and reach
 - [ ] One devlog post per finished milestone. Ideas: Knightfall matchmaking and Elo, drawing a graph in SVG, what broke in online play.

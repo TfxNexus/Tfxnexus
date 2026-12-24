@@ -17,7 +17,7 @@ A simulator later showed an active player passing 1e47 lifetime ore in 10 hours,
 
 ## What made it manageable
 
-The formulas now live in `rules.js`, apart from the screen code. The game, the tests and the simulator all use that file, so I can check a change without playing for hours. You can [try the game](https://tfxnexus.github.io/Deepforge/).
+The formulas now live in `rules.js`, apart from the screen code. The game, the tests and the simulator all use that file, so I can check a change without playing for hours.
 
 ## Time away has to count, within limits
 

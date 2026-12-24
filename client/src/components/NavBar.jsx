@@ -13,7 +13,6 @@ const links = [
   { to: '/resume', key: 'nav.resume' },
   { to: '/history', key: 'nav.history' },
   { to: '/blog', key: 'nav.devlog' },
-  { to: '/chess', key: 'nav.chess' },
 ]
 
 function navLinkClass({ isActive }) {
