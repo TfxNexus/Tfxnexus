@@ -1,1 +1,134 @@
-[]
+[
+  {
+    "month": "2025-01",
+    "bullet": 1838,
+    "rapid": 1790,
+    "blitz": 1495
+  },
+  {
+    "month": "2025-02",
+    "blitz": 1618,
+    "bullet": 1876,
+    "rapid": 1812
+  },
+  {
+    "month": "2025-03",
+    "blitz": 1703,
+    "bullet": 1825
+  },
+  {
+    "month": "2025-04",
+    "bullet": 1967,
+    "blitz": 1786
+  },
+  {
+    "month": "2025-05",
+    "blitz": 1804,
+    "bullet": 1912,
+    "rapid": 1835
+  },
+  {
+    "month": "2025-06",
+    "blitz": 1759,
+    "bullet": 1939,
+    "rapid": 1874
+  },
+  {
+    "month": "2025-07",
+    "blitz": 1768,
+    "bullet": 1912
+  },
+  {
+    "month": "2025-08",
+    "blitz": 1661,
+    "bullet": 2001,
+    "rapid": 1860
+  },
+  {
+    "month": "2025-09",
+    "blitz": 1699,
+    "bullet": 1957,
+    "rapid": 1860
+  },
+  {
+    "month": "2025-10",
+    "blitz": 1824,
+    "bullet": 1946
+  },
+  {
+    "month": "2025-11",
+    "blitz": 1809,
+    "rapid": 1788,
+    "bullet": 1842
+  },
+  {
+    "month": "2025-12",
+    "bullet": 2020,
+    "blitz": 1784
+  },
+  {
+    "month": "2026-01",
+    "blitz": 1765,
+    "bullet": 1939,
+    "rapid": 1772
+  },
+  {
+    "month": "2026-02",
+    "bullet": 2106,
+    "blitz": 1815
+  },
+  {
+    "month": "2026-03",
+    "blitz": 1777,
+    "bullet": 2104
+  },
+  {
+    "month": "2026-04",
+    "bullet": 2046,
+    "blitz": 1774,
+    "rapid": 1763
+  },
+  {
+    "month": "2026-05",
+    "bullet": 2143,
+    "blitz": 1836
+  },
+  {
+    "month": "2026-06",
+    "blitz": 1920,
+    "bullet": 2012
+  },
+  {
+    "month": "2026-07",
+    "blitz": 1930,
+    "bullet": 2006,
+    "rapid": 1797
+  },
+  {
+    "month": "2026-08",
+    "bullet": 1966,
+    "blitz": 1937,
+    "rapid": 1853
+  },
+  {
+    "month": "2026-09",
+    "rapid": 1918,
+    "blitz": 1976
+  },
+  {
+    "month": "2026-10",
+    "blitz": 1915,
+    "bullet": 2096
+  },
+  {
+    "month": "2026-11",
+    "bullet": 2045,
+    "rapid": 1982,
+    "blitz": 1886
+  },
+  {
+    "month": "2026-12",
+    "bullet": 2037,
+    "blitz": 1843
+  }
+]
