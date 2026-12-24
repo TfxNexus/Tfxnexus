@@ -24,6 +24,7 @@ function navLinkClass({ isActive }) {
 export function NavBar() {
   const { t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
+  const shortcut = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'
 
   return (
     <nav
@@ -60,11 +61,11 @@ export function NavBar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('open-palette'))}
-            aria-label={t('nav.palette')}
+            aria-label={`${shortcut}: ${t('nav.palette')}`}
             className="px-2 py-1 border text-xs"
             style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-muted)' }}
           >
-            {/Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'}
+            {shortcut}
           </button>
           <LanguageToggle />
           <DarkModeToggle />

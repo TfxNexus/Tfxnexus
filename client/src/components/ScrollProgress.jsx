@@ -29,7 +29,6 @@ export function ScrollProgress({ sections }) {
   return (
     <div
       className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-0"
-      aria-hidden="true"
     >
       {/* Track + fill */}
       <div className="relative w-px h-64" style={{ background: 'var(--border-hairline-strong)' }}>
