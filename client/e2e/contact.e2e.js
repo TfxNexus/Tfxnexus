@@ -1,7 +1,7 @@
 import { test, expect, mockApi } from './helpers.js'
 
 async function fill(page, over = {}) {
-  await page.getByLabel('Name').fill(over.name ?? 'Ada Lovelace')
+  await page.getByLabel('Name', { exact: true }).fill(over.name ?? 'Ada Lovelace')
   await page.getByLabel('Email').fill(over.email ?? 'ada@example.com')
   await page.getByLabel('Message').fill(over.message ?? 'Hello, I would like to talk about an internship.')
 }
@@ -12,10 +12,10 @@ test.describe('contact form', () => {
     await page.route('**/api/contact', route => { called = true; return route.abort() })
     await page.goto('/contact')
     await page.getByRole('button', { name: 'Send message' }).click()
-    await expect(page.getByLabel('Name')).toHaveAttribute('aria-invalid', 'true')
+    await expect(page.getByLabel('Name', { exact: true })).toHaveAttribute('aria-invalid', 'true')
     await expect(page.getByText('Enter your name.')).toBeVisible()
     await expect(page.getByText('Enter your email address.')).toBeVisible()
-    await expect(page.getByLabel('Name')).toBeFocused()
+    await expect(page.getByLabel('Name', { exact: true })).toBeFocused()
     expect(called).toBe(false)
   })
 

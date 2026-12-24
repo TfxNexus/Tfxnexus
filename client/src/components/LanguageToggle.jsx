@@ -7,7 +7,7 @@ export function LanguageToggle() {
     <button
       type="button"
       onClick={() => setLang(next)}
-      aria-label={t('lang.switch')}
+      aria-label={`${t('lang.short')}: ${t('lang.switch')}`}
       title={t('lang.switch')}
       lang={next}
       className="px-3 py-1.5 font-mono-label text-xs border transition-all duration-150"

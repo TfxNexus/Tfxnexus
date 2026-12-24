@@ -51,7 +51,7 @@ export function Achievements() {
           ))}
         </ul>
       )}
-      <button type="button" aria-expanded={open} aria-label={t('achievement.title')} onClick={() => setOpen(o => !o)} className="flex items-center gap-2 border rounded-full px-3 py-2 text-xs shadow-lg" style={box}>
+      <button type="button" aria-expanded={open} aria-label={`${owned.length}/${ACHIEVEMENTS.length} ${t('achievement.title')}`} onClick={() => setOpen(o => !o)} className="flex items-center gap-2 border rounded-full px-3 py-2 text-xs shadow-lg" style={box}>
         <Trophy size={14} /> {owned.length}/{ACHIEVEMENTS.length}
       </button>
     </div>

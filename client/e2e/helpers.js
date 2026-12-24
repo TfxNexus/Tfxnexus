@@ -35,6 +35,8 @@ export const test = base.extend({
     await mockApi(page, '**/api/stats/**', { status: 503, json: { error: 'stubbed' } })
     await mockApi(page, '**/api/github', { status: 503, json: { error: 'stubbed' } })
     await mockApi(page, '**/api/events', { status: 204, json: {} })
+    // Vercel serves its analytics script only when deployed, so answer it locally.
+    await page.route('**/_vercel/**', route => route.fulfill({ status: 200, contentType: 'application/javascript', body: '' }))
     await applyPage(page)
     expect(problems, 'console errors, page errors or CSP violations').toEqual([])
   },

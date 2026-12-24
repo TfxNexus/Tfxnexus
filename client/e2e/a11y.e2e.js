@@ -18,7 +18,7 @@ for (const scheme of ['light', 'dark']) {
       await page.waitForTimeout(1000) // let entrance animations finish so contrast is measured on final colors
       await page.evaluate(axeSource)
       const violations = await page.evaluate(async () => {
-        const result = await window.axe.run(document, { resultTypes: ['violations'] })
+        const result = await window.axe.run(document, { resultTypes: ['violations'], preload: false })
         return result.violations.map(v => `${v.id} (${v.impact}): ${v.nodes.map(n => n.target.join(' ')).slice(0, 3).join(' | ')}`)
       })
       expect(violations).toEqual([])
