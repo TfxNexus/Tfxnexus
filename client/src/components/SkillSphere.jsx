@@ -40,7 +40,7 @@ export function SkillSphere({ skills, active, onActive }) {
         const z2 = p.y * sx + z1 * cx
         const f = 520 / (520 - z2 * R)
         el.style.transform = `translate(-50%,-50%) translate(${x1 * R * f}px,${y2 * R * f}px) scale(${f})`
-        el.style.opacity = 0.3 + 0.7 * (z2 + 1) / 2
+        el.style.opacity = 0.85 + 0.15 * (z2 + 1) / 2 // keeps back labels readable
         el.style.zIndex = Math.round(z2 * 100 + 100)
       })
       raf = requestAnimationFrame(tick)
