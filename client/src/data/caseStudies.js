@@ -2,6 +2,8 @@ export const caseStudies = [
   {
     id: 'knightfall-chess',
     projectId: 'knightfall',
+    learned: 'Testing the move generator against known counts first made everything built on top of it easier to trust.',
+    change: 'I would measure playing strength earlier, so each change to the engine could be compared.',
     problem:
       'A chess web app where the rules engine, computer opponent and piece artwork are all written from scratch, with React and React DOM as the only runtime dependencies. Chess has many edge cases, so the move generator has to be demonstrably correct before anything built on it can be trusted.',
     solution:
@@ -107,6 +109,8 @@ export const caseStudies = [
   {
     "id": "deepforge",
     "projectId": "deepforge",
+    learned: 'Balance is easier to reason about when the formulas live apart from the screen and a simulator can play for me.',
+    change: 'I would set up the simulator before adding bonuses, so pacing problems show up sooner.',
     "problem": "An idle game has to reward both tapping and waiting, without the numbers running away.",
     "solution": "Formulas live in their own file, shared by the game, the automated tests and a pacing simulator, so balance changes can be checked without playing for hours.",
     "image": "/art/deepforge.svg",
@@ -145,6 +149,8 @@ export const caseStudies = [
   {
     "id": "wildlands",
     "projectId": "wildlands",
+    learned: 'Doing something I find fun is a much better motivation than anything else. I really like Wildlands, and building it was fun.',
+    change: 'I would get more people to play it early and let their feedback decide what to improve next.',
     "problem": "Every new game should have a different island, while a saved game must load the same one.",
     "solution": "The map is generated from a seed with simplex noise and an island falloff, so a save only needs the seed and what changed. A generator version keeps older saves on their old map.",
     "image": "/art/wildlands.svg",

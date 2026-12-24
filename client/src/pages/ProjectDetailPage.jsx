@@ -2,6 +2,7 @@ import { Fragment } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { AnimatedPage } from '../components/AnimatedPage'
+import { PerftLab } from '../components/PerftLab'
 import { SkillTag } from '../components/SkillTag'
 import { getCaseStudy } from '../data/caseStudies'
 import repoInfo from '../data/repo-info.json'
@@ -119,6 +120,10 @@ export function ProjectDetailPage() {
             <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{text}</p>
           </Section>
         ))}
+
+        {id === 'knightfall' && (
+          <Section label={t('perft.title')}><PerftLab /></Section>
+        )}
 
         <Section label={t('detail.tech')}>
           <div className="flex flex-wrap gap-1.5">
