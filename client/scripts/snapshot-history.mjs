@@ -42,8 +42,40 @@ export async function collect(base, fetchImpl = fetch) {
   return snapshot
 }
 
+// Last rated standard-chess rating of each month, per time class.
+export function monthly(games, user) {
+  const months = {}
+  for (const g of [...games].sort((a, b) => a.end_time - b.end_time)) {
+    if (!g.rated || g.rules !== 'chess' || !['bullet', 'blitz', 'rapid'].includes(g.time_class)) continue
+    const side = [g.white, g.black].find(p => p.username.toLowerCase() === user.toLowerCase())
+    if (!side) continue
+    const month = new Date(g.end_time * 1000).toISOString().slice(0, 7)
+    months[month] = { ...months[month], month, [g.time_class]: side.rating }
+  }
+  return Object.values(months)
+}
+
+// Chess.com keeps every game, so this history can be rebuilt on each run.
+async function chessHistory(user = 'Tfx_Nexus') {
+  const get = async url => {
+    const res = await fetch(url, { headers: { 'User-Agent': 'portfolio-site/1.0' }, signal: AbortSignal.timeout(30_000) })
+    if (!res.ok) throw new Error(`Chess.com ${res.status}`)
+    return res.json()
+  }
+  const { archives } = await get(`https://api.chess.com/pub/player/${user}/games/archives`)
+  const games = []
+  for (const url of archives.slice(-24)) games.push(...(await get(url)).games)
+  return monthly(games, user)
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const file = fileURLToPath(new URL('../src/data/history.json', import.meta.url))
+  try {
+    const months = await chessHistory()
+    if (months.length) writeFileSync(new URL('../src/data/chess-history.json', import.meta.url), `${JSON.stringify(months, null, 2)}\n`)
+  } catch (e) {
+    console.warn(`skipped chess history: ${e.message}`)
+  }
   const snapshot = await collect(process.env.API_BASE || 'https://tfxnexus-1.onrender.com')
   if (!Object.keys(snapshot).length) {
     console.error('No source answered; nothing saved.')

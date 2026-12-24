@@ -1,0 +1,81 @@
+import { useState } from 'react'
+import history from '../data/history.json'
+import chess from '../data/chess-history.json'
+import './graphs.css'
+
+const METRICS = [
+  ['osu! pp', 'osu', 'pp'], ['osu! rank', 'osu', 'rank', true], ['YouTube subscribers', 'youtube', 'subscribers'],
+  ['YouTube views', 'youtube', 'views'], ['Draftout ELO', 'draftout', 'elo'], ['MCSR ELO', 'mcsr', 'elo'],
+]
+const COLORS = ['#ec4899', '#0891b2', '#8b5cf6']
+
+// Line chart in plain SVG. `invert` puts small values (better ranks) on top.
+function Chart({ title, labels, series, invert, t }) {
+  const values = series.flatMap(s => s.values).filter(v => v != null)
+  if (!values.length) return <p className="gr-note">{t('graph.empty')}</p>
+  const min = Math.min(...values), max = Math.max(...values)
+  const x = i => labels.length < 2 ? 300 : 10 + (i * 580) / (labels.length - 1)
+  const y = v => {
+    const share = max === min ? 0.5 : (v - min) / (max - min)
+    return 10 + (invert ? share : 1 - share) * 180
+  }
+  return (
+    <figure>
+      <div className="gr-scale"><span>{(invert ? min : max).toLocaleString()}</span></div>
+      <svg viewBox="0 0 600 200" role="img" aria-label={title}>
+        {[10, 100, 190].map(v => <line key={v} x1="0" x2="600" y1={v} y2={v} className="gr-grid" />)}
+        {series.map((s, n) => {
+          const points = s.values.map((v, i) => v == null ? null : [x(i), y(v), v, labels[i]]).filter(Boolean)
+          return (
+            <g key={s.name} fill={COLORS[n]} stroke={COLORS[n]}>
+              <polyline fill="none" strokeWidth="2.5" strokeLinejoin="round" points={points.map(p => `${p[0]},${p[1]}`).join(' ')} />
+              {points.map(p => <circle key={p[3]} cx={p[0]} cy={p[1]} r="3.5"><title>{`${s.name}, ${p[3]}: ${p[2]}`}</title></circle>)}
+            </g>
+          )
+        })}
+      </svg>
+      <div className="gr-scale"><span>{(invert ? max : min).toLocaleString()}</span></div>
+      <div className="gr-scale"><span>{labels[0]}</span><span>{labels.at(-1)}</span></div>
+      <figcaption>
+        {series.map((s, n) => <span key={s.name} style={{ '--c': COLORS[n] }}>{s.name}: <b>{s.values.findLast(v => v != null)?.toLocaleString() ?? '—'}</b></span>)}
+      </figcaption>
+      <details>
+        <summary>{t('graph.table')}</summary>
+        <div className="gr-table">
+          <table>
+            <thead><tr><th />{series.map(s => <th key={s.name}>{s.name}</th>)}</tr></thead>
+            <tbody>{labels.map((label, i) => <tr key={label}><th>{label}</th>{series.map(s => <td key={s.name}>{s.values[i] ?? '—'}</td>)}</tr>)}</tbody>
+          </table>
+        </div>
+      </details>
+    </figure>
+  )
+}
+
+export function StatGraphs({ t }) {
+  const [active, setActive] = useState(0)
+  const [name, source, key, invert] = METRICS[active]
+  const days = history.filter(e => e[source]?.[key] != null)
+  return (
+    <section className="gr" aria-label={t('graph.title')}>
+      <h2>{t('graph.title')}</h2>
+      <div className="gr-grid2">
+        <div className="gr-card">
+          <h3>{t('graph.chess')}</h3>
+          <p className="gr-note">Chess.com{chess.length > 0 && ` · ${t('graph.updated')}: ${chess.at(-1).month}`}</p>
+          <Chart t={t} title={t('graph.chess')} labels={chess.map(m => m.month)}
+            series={[['Bullet', 'bullet'], ['Blitz', 'blitz'], ['Rapid', 'rapid']].map(([n, k]) => ({ name: n, values: chess.map(m => m[k] ?? null) }))} />
+        </div>
+        <div className="gr-card">
+          <h3>{t('graph.daily')}</h3>
+          <div className="gr-tabs">{METRICS.map(([label], i) => <button key={label} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{label}</button>)}</div>
+          <p className="gr-note">
+            {days.length > 0 && `${t('graph.updated')}: ${days.at(-1).date}`}{invert && ` · ${t('graph.lower')}`}
+            {days.length === 1 && ` · ${t('graph.collecting')}`}
+          </p>
+          <Chart t={t} title={name} invert={invert} labels={days.map(d => d.date)} series={[{ name, values: days.map(d => d[source][key]) }]} />
+        </div>
+      </div>
+    </section>
+  )
+}
