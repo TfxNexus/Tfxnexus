@@ -4,6 +4,7 @@ import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { ROWS, cleanRows } from '../lib/statRows'
 import { useLanguage } from '../i18n/context'
+import { StatGraphs } from '../components/StatGraphs'
 import './games.css'
 
 const games = projects.filter(p => p.category === 'Games' || p.category === 'Hobbies')
@@ -103,6 +104,7 @@ export function GamesPage() {
   return (
     <div className="gp">
       <PlayerCard t={t} />
+      <StatGraphs t={t} />
       <div className="gp-filters">
         {filters.map(f => <button key={f} type="button" aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}
       </div>

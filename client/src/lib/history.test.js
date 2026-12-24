@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { collect, merge, pick } from '../../scripts/snapshot-history.mjs'
+import { collect, merge, monthly, pick } from '../../scripts/snapshot-history.mjs'
 
 describe('stats history', () => {
   it('never turns a missing value into zero', () => {
@@ -12,6 +12,11 @@ describe('stats history', () => {
       ? { ok: true, json: async () => ({ bullet: 2100 }) }
       : { ok: false, status: 500 })
     expect(await collect('http://x', fetchImpl)).toEqual({ chess: { bullet: 2100 } })
+  })
+
+  it('keeps the last rated rating of each month', () => {
+    const game = (end_time, rating, rated = true) => ({ end_time, rated, rules: 'chess', time_class: 'blitz', white: { username: 'me', rating }, black: { username: 'you', rating: 1 } })
+    expect(monthly([game(1767300000, 1810), game(1767260000, 1800), game(1767400000, 999, false)], 'Me')).toEqual([{ month: '2026-01', blitz: 1810 }])
   })
 
   it('keeps one entry per date, in order', () => {
