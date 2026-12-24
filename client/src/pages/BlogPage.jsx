@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { Rss } from 'lucide-react'
 import { AnimatedPage } from '../components/AnimatedPage'
 import posts from '../data/posts.json'
@@ -7,6 +7,14 @@ import { useLanguage } from '../i18n/context'
 
 export function BlogPage() {
   const { t, lang } = useLanguage()
+  // The tag lives in the address, so a filtered list can be shared.
+  const [params, setParams] = useSearchParams()
+  const tag = params.get('tag') ?? ''
+  const tags = [...new Set(posts.flatMap(p => p.tags))].sort()
+  const shown = posts.filter(p => !tag || p.tags.includes(tag))
+  const choose = name => setParams(name ? { tag: name } : {}, { replace: true })
+  const chip = active => ({ borderColor: 'var(--border-hairline-strong)', background: active ? 'var(--accent-dev)' : 'transparent', color: active ? 'var(--on-accent)' : 'var(--accent-dev)' })
+
   return (
     <AnimatedPage>
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-10">
@@ -19,11 +27,21 @@ export function BlogPage() {
           </a>
         </div>
 
-        {posts.length === 0 ? (
+        {tags.length > 0 && (
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t('blog.tags')}>
+            {['', ...tags].map(name => (
+              <button key={name} type="button" aria-pressed={tag === name} onClick={() => choose(name)} className="px-3 py-1 text-xs border rounded-full" style={chip(tag === name)}>
+                {name || t('graph.all')} ({name ? posts.filter(p => p.tags.includes(name)).length : posts.length})
+              </button>
+            ))}
+          </div>
+        )}
+
+        {shown.length === 0 ? (
           <p style={{ color: 'var(--text-secondary)' }}>{t('blog.empty')}</p>
         ) : (
           <ul className="space-y-6">
-            {posts.map(post => (
+            {shown.map(post => (
               <li key={post.slug} className="relative border p-5 transition-colors hover:!border-[var(--accent-dev)]" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
                 <p className="font-mono-label text-xs mb-1" style={{ color: 'var(--text-muted)' }}>
                   <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {t('blog.read', { n: post.readingMinutes })}
@@ -33,9 +51,11 @@ export function BlogPage() {
                 </h2>
                 <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{post.description}</p>
                 {post.tags.length > 0 && (
-                  <ul className="flex flex-wrap gap-1.5" aria-label={t('blog.tags')}>
-                    {post.tags.map(tag => (
-                      <li key={tag} className="px-2 py-0.5 font-mono-label text-xs border rounded-sm" style={{ color: 'var(--accent-dev)', borderColor: 'var(--accent-dev-dim)' }}>{tag}</li>
+                  <ul className="relative z-10 flex flex-wrap gap-1.5 w-fit" aria-label={t('blog.tags')}>
+                    {post.tags.map(name => (
+                      <li key={name}>
+                        <button type="button" onClick={() => choose(name)} className="px-2 py-0.5 font-mono-label text-xs border rounded-sm" style={chip(tag === name)}>{name}</button>
+                      </li>
                     ))}
                   </ul>
                 )}
