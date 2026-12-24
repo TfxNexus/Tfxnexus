@@ -9,6 +9,7 @@ History before these docs were added is in `git log`.
 - Added live MCSR Ranked stats; Draftout works without extra configuration; Arknights: Endfield level 60.
 - Game cards and README link to my own profiles, with personal descriptions and a live MCSR rank.
 - Added a daily stats history job.
+- Server project list includes Deepforge and Wildlands, with a test.
 - New devlog post on drawing graphs in SVG.
 - Vietnamese versions of the devlog posts.
 - Filter the devlog by tag.
