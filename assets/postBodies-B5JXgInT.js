@@ -1,4 +1,24 @@
-var e={"how-i-validated-my-chess-engine-with-perft":`<p>A chess engine can look right while hiding rules bugs. Castling through check, en passant that exposes your own king and promotions that capture are all rare in normal play, so ordinary testing misses them. Perft is the test that does not.</p>
+var e={"drawing-my-own-graphs-in-svg":`<p>The Games page shows how my ratings change over time. It needs no database and no chart library.</p>
+<h2>Saving the history</h2>
+<p>Most stat APIs only report today&#39;s number, so a scheduled GitHub Action saves a snapshot every day into a JSON file in the repository. Chess is the exception: Chess.com keeps past games, so the same job can rebuild monthly ratings.</p>
+<p>A source that fails is left out of that day. Writing zero instead would draw a crash that never happened. Because the page reads a saved file, the graphs still work while my API server is asleep.</p>
+<h2>Turning numbers into points</h2>
+<p>An SVG line chart is mostly two small functions. One spreads the dates across the width. The other maps a value between the smallest and largest to a height, remembering that SVG counts downwards from the top. A <code>polyline</code> joins the points and a <code>circle</code> marks each one.</p>
+<h2>When lower is better</h2>
+<p>A global rank of 100 beats 1,000, so the rank graph flips the vertical axis. That is one condition in the height function.</p>
+<h2>The parts around the line</h2>
+<p>Each graph has a time range, line, area and table views, and buttons to hide a series. The table matters: it gives the exact numbers to anyone who cannot read the chart.</p>
+`,"drawing-my-own-graphs-in-svg.vi":`<p>Trang Trò chơi cho thấy điểm số của mình thay đổi theo thời gian, mà không cần cơ sở dữ liệu hay thư viện biểu đồ.</p>
+<h2>Lưu lịch sử</h2>
+<p>Phần lớn API chỉ trả về con số của hôm nay, nên một GitHub Action chạy theo lịch sẽ lưu số liệu mỗi ngày vào một tệp JSON trong kho mã. Cờ vua là ngoại lệ: Chess.com giữ lại các ván cũ, nên có thể dựng lại điểm theo tháng.</p>
+<p>Nguồn nào lỗi thì bị bỏ qua trong ngày đó. Ghi số 0 sẽ vẽ ra một cú rơi chưa từng xảy ra. Vì trang đọc tệp đã lưu, biểu đồ vẫn chạy khi máy chủ API đang ngủ.</p>
+<h2>Biến số thành điểm</h2>
+<p>Biểu đồ đường bằng SVG chủ yếu là hai hàm nhỏ. Một hàm trải các ngày theo chiều ngang. Hàm kia đổi giá trị thành độ cao, lưu ý rằng SVG đếm từ trên xuống. <code>polyline</code> nối các điểm và <code>circle</code> đánh dấu từng điểm.</p>
+<h2>Khi càng thấp càng tốt</h2>
+<p>Hạng 100 tốt hơn hạng 1.000, nên biểu đồ thứ hạng lật trục dọc. Chỉ cần một điều kiện trong hàm tính độ cao.</p>
+<h2>Phần xung quanh đường vẽ</h2>
+<p>Mỗi biểu đồ có khoảng thời gian, chế độ đường, vùng và bảng, cùng nút ẩn từng chuỗi. Bảng rất quan trọng vì cho người không đọc được biểu đồ biết con số chính xác.</p>
+`,"how-i-validated-my-chess-engine-with-perft":`<p>A chess engine can look right while hiding rules bugs. Castling through check, en passant that exposes your own king and promotions that capture are all rare in normal play, so ordinary testing misses them. Perft is the test that does not.</p>
 <h2>What perft is</h2>
 <p>Perft, short for performance test, walks the tree of legal moves from a position to a fixed depth and counts the leaf nodes. Depth 1 is the number of legal moves, depth 2 is every legal reply to each of those, and so on.</p>
 <p>The useful part is that the correct totals for well known positions are published. From the starting position the counts are 20, 400, 8,902 and 197,281 for depths 1 to 4. If my move generator returns a different number for any of them, it has a bug, and the size of the gap tells me something about which rule is wrong.</p>
