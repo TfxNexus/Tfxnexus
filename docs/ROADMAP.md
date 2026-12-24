@@ -68,7 +68,7 @@ Every graph: built with SVG (no new library without a decision), has a text or t
 
 ## R6: Writing and reach
 - [ ] One devlog post per finished milestone. Ideas: Knightfall matchmaking and Elo, drawing a graph in SVG, what broke in online play.
-- [ ] Tags and filtering on the devlog.
+- [x] Tags and filtering on the devlog.
 - [ ] Vietnamese versions of posts.
 - [ ] Keep events durably before charting them (counts reset on restart).
 
