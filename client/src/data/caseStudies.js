@@ -8,7 +8,11 @@ export const caseStudies = [
       'A chess web app where the rules engine, computer opponent and piece artwork are all written from scratch, with React and React DOM as the only runtime dependencies. Chess has many edge cases, so the move generator has to be demonstrably correct before anything built on it can be trusted.',
     solution:
       'Legal moves are checked against published perft node counts for six test positions. The computer opponent uses alpha-beta search with a transposition table, quiescence and null-move pruning, and runs in a Web Worker. Around that sit five difficulty levels, clocks, PGN and FEN import, an analysis board and an evaluation bar, backed by a Vitest suite and CI on GitHub Actions.',
-    image: '/art/chess.svg',
+    image: '/screenshots/knightfall/game.webp',
+    screenshots: [
+      { src: '/screenshots/knightfall/setup.webp', alt: 'Knightfall start screen with the board, difficulty levels and time controls', caption: 'Setting up a game against the computer' },
+      { src: '/screenshots/knightfall/game.webp', alt: 'Knightfall board after three moves each, with the move list and opening name', caption: 'A game in progress against the Club level' },
+    ],
     title: 'Knightfall: a chess app built from scratch',
     context: 'Solo project, playable on this site',
     summary:
@@ -112,7 +116,11 @@ export const caseStudies = [
     change: 'I would set up the simulator before adding bonuses, so pacing problems show up sooner.',
     "problem": "An idle game has to reward both tapping and waiting, without the numbers running away.",
     "solution": "Formulas live in their own file, shared by the game, the automated tests and a pacing simulator, so balance changes can be checked without playing for hours.",
-    "image": "/art/deepforge.svg",
+    "image": '/screenshots/deepforge/mine.webp',
+    screenshots: [
+      { src: '/screenshots/deepforge/mine.webp', alt: 'Deepforge mine shaft with two hired heroes, crew output and the hero shop', caption: 'Early game, with the first heroes hired' },
+      { src: '/screenshots/deepforge/forge.webp', alt: 'Deepforge with the Forge tab open', caption: 'The Forge tab' },
+    ],
     "title": "Deepforge: an idle mining game",
     "context": "Solo project, plays in the browser",
     "summary": "An idle mining game in plain HTML, CSS and JavaScript, with no build step.",
@@ -148,7 +156,12 @@ export const caseStudies = [
     change: 'I would get more people to play it early and let their feedback decide what to improve next.',
     "problem": "Every new game should have a different island, while a saved game must load the same one.",
     "solution": "The map is generated from a seed with simplex noise and an island falloff, so a save only needs the seed and what changed. A generator version keeps older saves on their old map.",
-    "image": "/art/wildlands.svg",
+    "image": '/screenshots/wildlands/island.webp',
+    screenshots: [
+      { src: '/screenshots/wildlands/title.webp', alt: 'Wildlands title menu over a pixel-art forest and pond', caption: 'Title screen' },
+      { src: '/screenshots/wildlands/island.webp', alt: 'Wildlands character on a beach, with status bars, clock and minimap', caption: 'Day 1 on a new island' },
+      { src: '/screenshots/wildlands/coast.webp', alt: 'Wildlands character near a rocky area and a sandy shore', caption: 'Another seed, another island' },
+    ],
     "title": "Wildlands: a pixel-art survival game",
     "context": "Solo project, Windows download",
     "summary": "A Godot 4 survival game where you gather and craft on a generated island until you can sail away.",
