@@ -2,6 +2,7 @@ name: E2E and Lighthouse
 
 on:
   pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: e2e-${{ github.ref }}

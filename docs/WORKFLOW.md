@@ -21,7 +21,7 @@ cd client && npm run lighthouse
 
 ## CI and deploy
 - `ci.yml`: client lint, test, build and server tests on `main` and pull requests.
-- `e2e-lighthouse.yml`: Playwright and Lighthouse on pull requests.
+- `e2e-lighthouse.yml`: Playwright and Lighthouse on pull requests, or run by hand from the Actions tab.
 - `deploy.yml`: also publishes `client/dist` to GitHub Pages on `main`. The live site is on Vercel, so confirm whether this is still needed.
 - Vercel and Render settings live in their dashboards, not in this repo.
 
