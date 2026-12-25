@@ -20,7 +20,7 @@ Effort: S (one sitting), M (a few), L (a larger milestone).
 - [x] Fix game stats: Draftout, MCSR Ranked, Clash Royale, Clash of Clans. **Done when:** all four show "Live" on the site. *(Done 2026-12-25; owner confirmed.)*
 - [x] Add Deepforge and Wildlands to `server/data/projects.json`, with a test that every client repo URL is there. **Done when:** the GitHub fallback lists them.
 - [x] Add screenshots to the Knightfall, Deepforge and Wildlands pages and replace the placeholder art.
-- [ ] Fix the failing Playwright tests listed in `STATUS.md`.
+- [x] Fix the failing Playwright tests listed in `STATUS.md`. *(2026-12-25: all 82 passed in a clean clone; no code fix was needed.)*
 - [ ] Decide on `deploy.yml`, and on tracking `.kiro/` and `.vscode/`.
 - [ ] Reduce build chunks over 500 kB.
 
