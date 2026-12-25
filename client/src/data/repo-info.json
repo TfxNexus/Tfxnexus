@@ -1,12 +1,12 @@
 {
   "https://github.com/TfxNexus/knightfall-chess": {
-    "updated": "2026-12-24"
+    "updated": "2026-12-25"
   },
   "https://github.com/TfxNexus/Deepforge": {
     "updated": "2026-12-24"
   },
   "https://github.com/TfxNexus/Wildlands": {
-    "updated": "2026-12-24",
-    "release": "v1.1.0"
+    "updated": "2026-12-25",
+    "release": "v1.4.0"
   }
 }
