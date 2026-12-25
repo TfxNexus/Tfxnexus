@@ -2,6 +2,10 @@
 
 History before these docs were added is in `git log`.
 
+## 2026-12-25
+
+- Clash Royale and Clash of Clans endpoints report why they fail (missing key or API error code) and ignore stray spaces in keys.
+
 ## 2026-12-23
 
 - Added Deepforge and Wildlands project pages and two devlog posts; refreshed the Knightfall description.

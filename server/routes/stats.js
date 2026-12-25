@@ -17,6 +17,24 @@ async function cached(key, ttlMs, fetcher) {
   return data
 }
 
+// Clash APIs share their auth and error format. Errors carry a short code (never the
+// key or the IP) so a failed card can be diagnosed from the browser.
+async function clashPlayer(label, keyName, base, tag) {
+  const key = process.env[keyName]?.trim()
+  if (!key) throw new Error(`${keyName} is not set`)
+  const r = await fetch(`${base}/players/${encodeURIComponent(tag)}`, {
+    headers: { Authorization: `Bearer ${key}`, Accept: 'application/json' },
+  })
+  if (!r.ok) {
+    const body = await r.text()
+    console.error(`${label} error:`, r.status, body)
+    let code
+    try { code = JSON.parse(body).reason } catch { /* not JSON, e.g. a proxy error page */ }
+    throw new Error([label, r.status, code].filter(Boolean).join(' '))
+  }
+  return r.json()
+}
+
 // Draftout — the JSON endpoint behind its profile pages (undocumented, so it may change).
 router.get('/stats/draftout', async (req, res) => {
   const username = process.env.DRAFTOUT_USERNAME || 'TfxNexus'
@@ -148,19 +166,7 @@ router.get('/stats/chess', async (req, res) => {
 router.get('/stats/clashroyale', async (req, res) => {
   try {
     const data = await cached('clashroyale:8GC8LR2C', DEFAULT_TTL_MS, async () => {
-      const tag = encodeURIComponent('#8GC8LR2C')
-      const r = await fetch(`${process.env.CLASH_ROYALE_API_BASE || 'https://api.clashroyale.com/v1'}/players/${tag}`, {
-        headers: {
-          Authorization: `Bearer ${process.env.CLASH_ROYALE_API_KEY}`,
-          Accept: 'application/json',
-        },
-      })
-      if (!r.ok) {
-        const err = await r.text()
-        console.error('Clash Royale error:', r.status, err)
-        throw new Error(`Clash Royale ${r.status}`)
-      }
-      const d = await r.json()
+      const d = await clashPlayer('Clash Royale', 'CLASH_ROYALE_API_KEY', process.env.CLASH_ROYALE_API_BASE || 'https://api.clashroyale.com/v1', '#8GC8LR2C')
       return {
         name: d.name,
         trophies: d.trophies,
@@ -172,7 +178,7 @@ router.get('/stats/clashroyale', async (req, res) => {
     res.json(data)
   } catch (e) {
     console.error('clashroyale stats error:', e.message)
-    res.status(500).json({ error: 'Failed to fetch Clash Royale stats' })
+    res.status(500).json({ error: 'Failed to fetch Clash Royale stats', reason: e.message })
   }
 })
 
@@ -181,19 +187,7 @@ router.get('/stats/clashroyale', async (req, res) => {
 router.get('/stats/clashofclans', async (req, res) => {
   try {
     const data = await cached('clashofclans:89LC00PL8', DEFAULT_TTL_MS, async () => {
-      const tag = encodeURIComponent('#89LC00PL8')
-      const r = await fetch(`${process.env.CLASH_OF_CLANS_API_BASE || 'https://api.clashofclans.com/v1'}/players/${tag}`, {
-        headers: {
-          Authorization: `Bearer ${process.env.CLASH_OF_CLANS_API_KEY}`,
-          Accept: 'application/json',
-        },
-      })
-      if (!r.ok) {
-        const err = await r.text()
-        console.error('Clash of Clans error:', r.status, err)
-        throw new Error(`Clash of Clans ${r.status}`)
-      }
-      const d = await r.json()
+      const d = await clashPlayer('Clash of Clans', 'CLASH_OF_CLANS_API_KEY', process.env.CLASH_OF_CLANS_API_BASE || 'https://api.clashofclans.com/v1', '#89LC00PL8')
       return {
         name: d.name,
         townHallLevel: d.townHallLevel,
@@ -205,7 +199,7 @@ router.get('/stats/clashofclans', async (req, res) => {
     res.json(data)
   } catch (e) {
     console.error('clashofclans stats error:', e.message)
-    res.status(500).json({ error: 'Failed to fetch Clash of Clans stats' })
+    res.status(500).json({ error: 'Failed to fetch Clash of Clans stats', reason: e.message })
   }
 })
 
