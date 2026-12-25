@@ -372,7 +372,7 @@
       "Web Workers"
     ],
     "repoUrl": "https://github.com/TfxNexus/knightfall-chess",
-    "imageUrl": "/art/chess.svg",
+    "imageUrl": "/screenshots/knightfall/game.webp",
     "bgImage": null,
     "themeColor": "#81B64C",
     "stats": null,
@@ -391,7 +391,7 @@
       "Firebase"
     ],
     "repoUrl": "https://github.com/TfxNexus/Deepforge",
-    "imageUrl": "/art/deepforge.svg",
+    "imageUrl": "/screenshots/deepforge/mine.webp",
     "bgImage": null,
     "themeColor": "#E8A33D",
     "stats": null,
@@ -409,7 +409,7 @@
     ],
     "repoUrl": "https://github.com/TfxNexus/Wildlands",
     "liveUrl": "https://github.com/TfxNexus/Wildlands/releases",
-    "imageUrl": "/art/wildlands.svg",
+    "imageUrl": "/screenshots/wildlands/island.webp",
     "bgImage": null,
     "themeColor": "#3FA66B",
     "stats": null,

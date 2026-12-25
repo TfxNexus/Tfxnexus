@@ -17,9 +17,9 @@ Effort: S (one sitting), M (a few), L (a larger milestone).
 
 ## R1: Fix the foundations
 - [x] One API base URL; remove unused `src/api/*` and unmounted server routes. **Done when:** tests pass and live stats load. *(Done 2026-12-23; owner confirmed stats load.)*
-- [ ] Fix game stats: Draftout, MCSR Ranked, Clash Royale, Clash of Clans. **Done when:** all four show "Live" on the site.
+- [x] Fix game stats: Draftout, MCSR Ranked, Clash Royale, Clash of Clans. **Done when:** all four show "Live" on the site. *(Done 2026-12-25; owner confirmed.)*
 - [x] Add Deepforge and Wildlands to `server/data/projects.json`, with a test that every client repo URL is there. **Done when:** the GitHub fallback lists them.
-- [ ] Add screenshots to the Knightfall, Deepforge and Wildlands pages and replace the placeholder art.
+- [x] Add screenshots to the Knightfall, Deepforge and Wildlands pages and replace the placeholder art.
 - [ ] Fix the failing Playwright tests listed in `STATUS.md`.
 - [ ] Decide on `deploy.yml`, and on tracking `.kiro/` and `.vscode/`.
 - [ ] Reduce build chunks over 500 kB.

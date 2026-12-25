@@ -52,7 +52,7 @@ export function ProjectDetailPage() {
         {study.image && (
           <img
             src={study.image}
-            alt={`${study.title} illustration`}
+            alt={study.screenshots?.find(s => s.src === study.image)?.alt ?? `${study.title} illustration`}
             decoding="async"
             className="w-full h-48 sm:h-64 object-cover border"
             style={{ borderColor: 'var(--border-hairline-strong)' }}
