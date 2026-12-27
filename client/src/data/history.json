@@ -94,5 +94,29 @@
     "mcsr": {
       "elo": 1245
     }
+  },
+  {
+    "date": "2026-12-28",
+    "osu": {
+      "rank": 3918,
+      "countryRank": 42,
+      "pp": 11352,
+      "accuracy": 99.12
+    },
+    "chess": {
+      "bullet": 2026,
+      "blitz": 1835,
+      "rapid": 1982
+    },
+    "youtube": {
+      "subscribers": 1410,
+      "views": 12799
+    },
+    "draftout": {
+      "elo": 1407
+    },
+    "mcsr": {
+      "elo": 1245
+    }
   }
 ]
