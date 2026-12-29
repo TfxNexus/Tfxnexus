@@ -2,6 +2,10 @@
 
 History before these docs were added is in `git log`.
 
+## 2026-12-30
+
+- Removed the links to the playable Knightfall and Deepforge sites from the case study, resume and README; they point to the case study or source instead.
+
 ## 2026-12-29
 
 - Knightfall is on the resume (page and PDF); the web resume shows the scholarship.

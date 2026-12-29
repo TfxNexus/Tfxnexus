@@ -20,7 +20,7 @@
         "Web Workers"
       ],
       "summary": "Chess app with a rules engine and AI written from scratch. Move generation is checked against published perft counts for six test positions.",
-      "link": "knightfall-chess-eight.vercel.app"
+      "link": "github.com/TfxNexus/knightfall-chess"
     },
     {
       "title": "Portfolio website",
@@ -42,7 +42,7 @@
         "Firebase"
       ],
       "summary": "Idle mining game in the browser with offline play, cloud saves and a pacing simulator.",
-      "link": "tfxnexus.github.io/Deepforge"
+      "link": "github.com/TfxNexus/Deepforge"
     },
     {
       "title": "Wildlands",

@@ -40,7 +40,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 
 
 ## D-009: Knightfall is linked, not embedded
-- **Decision:** `/chess` redirects to the Knightfall project page, which links to the standalone app. The old copy in `client/src/chess/` is deleted.
+- **Decision:** `/chess` redirects to the Knightfall project page, which links to the source. Links to the playable games were removed on 2026-12-30 at the owner's request. The old copy in `client/src/chess/` is deleted.
 - **Consequences:** Only `client/src/engine/` (used by the perft lab) is kept here, with the six-position perft tests.
 
 ## D-010: Page metadata written at build time
