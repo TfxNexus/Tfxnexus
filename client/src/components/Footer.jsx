@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import profile from '../data/profile.json'
 import { useLanguage } from '../i18n/context'
+import { PhotoCredits } from './PhotoCredits'
 
 export function Footer() {
   const { t } = useLanguage()
@@ -24,6 +25,7 @@ export function Footer() {
           </a>
         </nav>
       </div>
+      <PhotoCredits />
     </footer>
   )
 }

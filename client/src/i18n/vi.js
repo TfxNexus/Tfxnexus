@@ -27,6 +27,7 @@ export default {
   'profile.tagline': 'Lập trình viên Web & Game tương lai',
   'profile.bio': 'Mình là Johnny, sinh viên RMIT chuyên làm ứng dụng web và game, chủ yếu với React, Node và SQL. Mình đang tìm một vị trí thực tập.',
 
+  'credits.title': 'Nguồn ảnh', 'credits.note': 'Các ảnh này minh họa cho game, địa điểm và chủ đề. Ảnh đã được cắt và đổi kích thước, và tác giả không bảo trợ cho trang này. Ảnh chụp màn hình dự án là của mình, còn ảnh osu! lấy từ video YouTube của mình.',
   'home.goTo': 'Đến phần {label}', 'home.gallery': 'Những thế giới của mình',
   'home.sec.intro': 'Giới thiệu', 'home.sec.facts': 'Thông tin nhanh', 'home.sec.origin': 'Câu chuyện của mình', 'home.sec.developer': 'Mình là ai',
   'home.sec.rmit': 'Học bổng', 'home.sec.gaming': 'Ngoài code', 'home.sec.next': 'Tiếp theo',

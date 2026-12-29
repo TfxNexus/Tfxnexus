@@ -16,7 +16,6 @@ server/
   index.js          CORS, rate limit, routers, errors
   routes/           stats, github, contact, events
   data/             JSON used by the server
-scripts/generate-art.mjs   cover art SVGs
 ```
 
 ## API

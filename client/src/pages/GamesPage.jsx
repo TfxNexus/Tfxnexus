@@ -75,8 +75,7 @@ function Card({ game, t }) {
   return (
     <article className={`gp-card ${game.id === 'osu' ? 'gp-wide' : ''}`} style={{ '--c': game.themeColor }}>
       <div className="gp-art">
-        <img src={`/photos/${game.id}.jpg`} alt="" loading="lazy"
-          onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = game.imageUrl }} />
+        <img src={game.imageUrl} alt="" loading="lazy" decoding="async" />
         {game.characterImage && <img className="gp-char" src={game.characterImage} alt={game.characterName} loading="lazy"
           onError={e => { e.currentTarget.style.display = 'none' }} />}
         <span className="gp-tag">{game.subcategory}</span>

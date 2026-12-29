@@ -37,7 +37,7 @@ export const caseStudies = [
       'The Pet Clinic Release 2.0 candidate needed an independent verdict on whether it was ready to ship.',
     solution:
       'Our team of 5 planned the testing, automated key scenarios with Selenium WebDriver in Java and Maven and with Katalon BDD feature files, load tested with JMeter at 1, 10, 25 and 50 users, tracked tests and defects in Jira with QAlity, and presented a release recommendation to the client.',
-    image: '/art/pet-clinic.svg',
+    image: '/photos/pet-clinic.webp',
     title: 'Pet Clinic release testing',
     context: 'Team of 5, software testing course',
     summary:
@@ -59,7 +59,7 @@ export const caseStudies = [
       'A Django and Vue e-commerce app needed an automated way to build, test and deploy it, delivered in a 4-week group DevOps hackathon.',
     solution:
       'A Jenkins pipeline builds and ships the app, Docker containers package the Django and Vue services, Ansible configures the servers, CloudFormation makes the infrastructure repeatable, and containers are orchestrated with Swarm or Kubernetes.',
-    image: '/art/ci-pipeline.svg',
+    image: '/photos/rmit-store-pipeline.webp',
     title: 'RMIT Store CI/CD pipeline',
     context: 'Group project, 4-week DevOps hackathon',
     summary:
@@ -81,7 +81,7 @@ export const caseStudies = [
       'A team software engineering project had to be delivered in milestones, with its documentation and AI usage disclosure kept in the repository.',
     solution:
       'Documentation is committed alongside the code at each milestone, the team keeps an AI usage statement plus a log per team member, and decisions are driven by GitHub issues and meeting minutes.',
-    image: '/art/rentxe.svg',
+    image: '/photos/rentxe.webp',
     title: 'RentXe',
     context: 'Team of 5, software engineering course',
     summary:
@@ -100,7 +100,7 @@ export const caseStudies = [
       'A backend system needed a database design, and the database had to connect to a frontend application.',
     solution:
       'I designed the database tables and views and worked on connecting the database to a frontend application. Built with a friend in 2024.',
-    image: '/art/sql-database.svg',
+    image: '/photos/sql-database.webp',
     title: 'SQL backend project',
     context: 'Built with a friend, 2024',
     summary:

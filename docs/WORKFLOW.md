@@ -12,7 +12,7 @@ cd client && npm run lighthouse
 ```
 
 ## Common changes
-- **New project:** add to `client/src/data/projects.json` (and the server copy if it has a repo), a case study in `caseStudies.js` if wanted, cover art (`/art/<id>.svg`, or an entry in `client/src/data/gallery.js`), strings in both languages.
+- **New project:** add to `client/src/data/projects.json` (and the server copy if it has a repo), a case study in `caseStudies.js` if wanted, a 960x540 cover at `client/public/photos/<id>.webp` (add its source to `client/src/data/photoCredits.json` unless it is your own), strings in both languages.
 - **New post:** add `client/content/posts/<slug>.md` with `title`, `date`, `description` (160 characters max), `tags`.
 - **Resume:** edit both `resume.json` copies, run `npm run generate:resume` in `client/`.
 - **Social images:** `npm run generate:og`.

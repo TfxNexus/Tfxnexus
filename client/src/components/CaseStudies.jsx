@@ -25,7 +25,7 @@ export function CaseStudies({ active }) {
           >
             {study.image && (
               <div className="relative h-40 sm:h-48 overflow-hidden">
-                <img src={study.image} alt={`${study.title} illustration`} loading="lazy" decoding="async" className="w-full h-full object-cover" />
+                <img src={study.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--bg-raised), transparent 60%)' }} />
               </div>
             )}

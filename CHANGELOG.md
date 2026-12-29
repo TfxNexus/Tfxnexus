@@ -12,6 +12,7 @@ History before these docs were added is in `git log`.
 - Fixed the cut-off map label, an untranslated home page label and the layout jump while pages load.
 - Hashed build files are cached for a year; fonts load earlier.
 - Removed the old chess copy, the GitHub Pages workflow and character images that never loaded.
+- Replaced the generated cover art with real photos and screenshots, credited in the footer; removed the art and its generator script.
 
 ## 2026-12-25
 

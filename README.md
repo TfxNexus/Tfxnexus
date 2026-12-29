@@ -34,14 +34,14 @@ status:      Looking for an internship
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://knightfall-chess-eight.vercel.app"><img src="client/public/art/chess.svg" alt="Knightfall Chess" width="100%"></a>
+<a href="https://knightfall-chess-eight.vercel.app"><img src="client/public/photos/knightfall.webp" alt="Knightfall Chess" width="100%"></a>
 <h3>♞ Knightfall Chess</h3>
 A chess app with a rules engine, AI and piece art <b>written from scratch</b>. Alpha-beta search in a Web Worker, five difficulty levels, clocks, analysis board, and move generation verified with perft tests.
 <br><br>
 <a href="https://knightfall-chess-eight.vercel.app"><b>▶ Play</b></a> • <a href="https://github.com/TfxNexus/knightfall-chess">Source</a> • <a href="https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft">Devlog</a>
 </td>
 <td width="50%" valign="top">
-<a href="https://tfxnexus.vercel.app"><img src="client/public/art/portfolio-v2.svg" alt="Portfolio v2" width="100%"></a>
+<a href="https://tfxnexus.vercel.app"><img src="client/public/photos/portfolio-v2.webp" alt="Portfolio v2" width="100%"></a>
 <h3>🌌 Portfolio v2 (this repo)</h3>
 Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, dark mode, and English + Vietnamese. Tested with Vitest, Playwright and Lighthouse.
 <br><br>

@@ -29,6 +29,7 @@ export default {
   'profile.tagline': profile.tagline,
   'profile.bio': profile.bio,
 
+  'credits.title': 'Photo credits', 'credits.note': 'These photos illustrate the games, places and topics. They are cropped and resized, and their authors do not endorse this site. Project screenshots are my own, and the osu! images come from my YouTube videos.',
   'home.goTo': 'Go to {label}', 'home.gallery': 'Worlds I live in',
   'home.sec.intro': 'Intro', 'home.sec.facts': 'Quick facts', 'home.sec.origin': 'My story', 'home.sec.developer': 'Who I am',
   'home.sec.rmit': 'Scholarship', 'home.sec.gaming': 'Beyond the code', 'home.sec.next': "What's next",

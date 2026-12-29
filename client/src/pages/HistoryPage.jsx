@@ -10,47 +10,47 @@ import { useLanguage } from '../i18n/context'
 
 const events = [
   {
-    image: '/art/bangkok.svg',
+    image: '/photos/bangkok.webp',
     Icon: Baby,
   },
   {
-    image: '/art/school.svg',
+    image: '/photos/school.webp',
     Icon: School,
   },
   {
-    image: '/art/controller.svg',
+    image: '/photos/controller.webp',
     Icon: Gamepad2,
   },
   {
-    image: '/art/osu.svg',
+    image: '/photos/osu.webp',
     Icon: Music,
   },
   {
-    image: '/art/saigon.svg',
+    image: '/photos/saigon.webp',
     Icon: MapPin,
   },
   {
-    image: '/art/static-portfolio.svg',
+    image: '/photos/static-portfolio.webp',
     Icon: Code2,
   },
   {
-    image: '/art/fortnite.svg',
+    image: '/photos/fortnite.webp',
     Icon: Trophy,
   },
   {
-    image: '/art/youtube.svg',
+    image: '/photos/youtube.webp',
     Icon: Video,
   },
   {
-    image: '/art/sql-database.svg',
+    image: '/photos/sql-database.webp',
     Icon: Database,
   },
   {
-    image: '/art/cap.svg',
+    image: '/photos/rmit.webp',
     Icon: GraduationCap,
   },
   {
-    image: '/art/portfolio-v2.svg',
+    image: '/photos/portfolio-v2.webp',
     Icon: Rocket,
   },
 ]
@@ -88,8 +88,7 @@ function TimelineEvent({ event, index }) {
         <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{t(`history.e${index}.text`)}</p>
         {event.image && (
           <img
-            src={event.image.replace('/art/', '/photos/').replace('.svg', '.jpg')}
-            onError={e => { e.currentTarget.onerror = null; e.currentTarget.src = event.image }}
+            src={event.image}
             alt=""
             loading="lazy"
             decoding="async"

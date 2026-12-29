@@ -6,7 +6,7 @@ _Last reviewed: 2026-12-29._
 - Client (2026-12-29): lint clean, 20 test files and 111 tests passed, build succeeds.
 - Server (2026-12-29): 5 test files and 27 tests passed.
 - Playwright (2026-12-29): all 90 tests passed (desktop and mobile).
-- Lighthouse was **not** run. The new caching, rewrite and link previews are checked locally, not yet on Vercel.
+- Lighthouse was **not** run. The new caching, rewrite and link previews are checked locally and on Vercel.
 
 ## Known issues
 1. Build warns about chunks over 500 kB.
@@ -31,3 +31,4 @@ Left in R1: decide on `.kiro/` and `.vscode/`, then reduce the large chunks.
 | 2026-12-25 | Playwright suite passes; it can now be run by hand on GitHub. |
 | 2026-12-25 | Owner confirmed game stats work. Added real screenshots to the Knightfall, Deepforge and Wildlands pages. |
 | 2026-12-29 | Site review: fixed resume, projects list, saved stats, link previews, gallery, caching and docs; removed the old chess copy and `deploy.yml`. |
+| 2026-12-29 | Replaced generated cover art with real, credited photos. |

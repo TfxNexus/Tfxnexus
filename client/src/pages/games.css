@@ -22,7 +22,8 @@
 .gp-card:hover,.gp-card:focus-within{transform:translateY(-4px);border-color:var(--c);box-shadow:0 14px 36px -18px var(--c)}
 @media(min-width:720px){.gp-wide{grid-column:span 2}}
 .gp-art{position:relative;height:9rem;border-bottom:3px solid var(--c)}
-.gp-art img{width:100%;height:100%;object-fit:cover}
+.gp-art img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.gp-wide .gp-art img{object-position:center 85%}
 .gp-art .gp-char{position:absolute;right:.75rem;bottom:.5rem;width:auto;height:5rem;object-fit:contain}
 .gp-tag{position:absolute;left:.75rem;top:.75rem;padding:.15rem .65rem;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem}
 .gp-body{flex:1;display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.25rem}
