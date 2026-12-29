@@ -14,8 +14,7 @@ function Section({ label, children }) {
   return (
     <section>
       <div className="flex items-center gap-4 mb-5">
-        <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>{label}</h2>
-        <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
+        <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{label}</h2>
       </div>
       {children}
     </section>
@@ -34,13 +33,13 @@ export function ProjectDetailPage() {
 
   return (
     <AnimatedPage>
-      <article className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-12">
-        <header>
+      <article className="max-w-6xl mx-auto sm:px-6 py-12 space-y-14 [&>section]:max-w-3xl">
+        <header className="max-w-4xl">
           <Link to="/projects" className="inline-flex items-center gap-1.5 font-mono-label text-xs mb-8" style={{ color: 'var(--text-muted)' }}>
             <ArrowLeft size={13} strokeWidth={1.75} /> {t('detail.back')}
           </Link>
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{study.context}</p>
-          <h1 className="text-4xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>{study.title}</h1>
+          <h1 className="page-title mb-4" style={{ color: 'var(--text-primary)' }}>{study.title}</h1>
           <p className="text-lg leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{study.summary}</p>
           {info && (
             <p className="font-mono-label text-xs mt-4" style={{ color: 'var(--text-muted)' }}>
@@ -54,7 +53,7 @@ export function ProjectDetailPage() {
             src={study.image}
             alt={study.screenshots?.find(s => s.src === study.image)?.alt ?? ''}
             decoding="async"
-            className="w-full h-48 sm:h-64 object-cover border"
+            className="w-full aspect-[16/9] lg:aspect-[21/9] object-cover rounded-3xl border"
             style={{ borderColor: 'var(--border-hairline-strong)' }}
           />
         )}

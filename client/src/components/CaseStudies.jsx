@@ -16,7 +16,7 @@ export function CaseStudies({ active }) {
           <TiltCard
             key={study.id}
             max={4}
-            className="border overflow-hidden transition-all duration-200"
+            className="border rounded-3xl overflow-hidden transition-all duration-200"
             style={{
               background: 'var(--bg-raised)',
               borderColor: match ? 'var(--accent-dev)' : 'var(--border-hairline)',
@@ -24,15 +24,15 @@ export function CaseStudies({ active }) {
             }}
           >
             {study.image && (
-              <div className="relative h-40 sm:h-48 overflow-hidden">
+              <div className="relative h-44 sm:h-60 overflow-hidden">
                 <img src={study.image} alt="" loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, var(--bg-raised), transparent 60%)' }} />
               </div>
             )}
-            <div className="p-5 pt-3">
+            <div className="p-6 pt-4">
             <div className="flex items-start justify-between flex-wrap gap-2 mb-2">
-              <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{study.title}</h3>
-              <span className="font-mono-label text-xs px-2.5 py-1 border" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
+              <h3 className="text-2xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{study.title}</h3>
+              <span className="font-mono-label text-xs px-3 py-1 border rounded-full" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
                 {study.context}
               </span>
             </div>
@@ -42,7 +42,7 @@ export function CaseStudies({ active }) {
                 {study.flow.map((step, i) => (
                   <Fragment key={step}>
                     {i > 0 && <span aria-hidden="true" style={{ color: 'var(--text-muted)' }}>→</span>}
-                    <span className="px-2.5 py-1 text-xs border" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--bg)' }}>{step}</span>
+                    <span className="px-3 py-1 text-xs border rounded-full" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--bg)' }}>{step}</span>
                   </Fragment>
                 ))}
               </div>
@@ -66,7 +66,7 @@ export function CaseStudies({ active }) {
               {study.tech.map(t => (
                 <span
                   key={t}
-                  className="px-2 py-0.5 font-mono-label text-xs border rounded-sm"
+                  className="px-2 py-0.5 font-mono-label text-xs border rounded-full"
                   style={{
                     color: t === active ? 'var(--on-accent)' : 'var(--accent-dev)',
                     background: t === active ? 'var(--accent-dev)' : 'transparent',

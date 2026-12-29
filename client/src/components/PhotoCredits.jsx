@@ -7,7 +7,7 @@ const link = 'underline underline-offset-2'
 export function PhotoCredits() {
   const { t } = useLanguage()
   return (
-    <details className="max-w-5xl mx-auto px-4 sm:px-6 pb-10 text-xs" style={{ color: 'var(--text-muted)' }}>
+    <details className="max-w-7xl mx-auto px-4 sm:px-6 pb-10 text-xs" style={{ color: 'var(--text-muted)' }}>
       <summary className="font-mono-label cursor-pointer w-fit">{t('credits.title')}</summary>
       <p className="mt-3 max-w-2xl leading-relaxed">{t('credits.note')}</p>
       <ul className="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-1.5">

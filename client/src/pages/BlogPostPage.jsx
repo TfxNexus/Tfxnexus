@@ -38,7 +38,7 @@ export function BlogPostPage() {
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>
             <time dateTime={post.date}>{formatPostDate(post.date, lang)}</time> · {t('blog.read', { n: post.readingMinutes })}
           </p>
-          <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>{vi?.title ?? post.title}</h1>
+          <h1 className="page-title" style={{ color: 'var(--text-primary)' }}>{vi?.title ?? post.title}</h1>
         </header>
         <div className="post-body" dangerouslySetInnerHTML={{ __html: (vi && loaded.vi) || loaded.html }} />
       </article>

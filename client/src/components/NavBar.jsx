@@ -17,8 +17,8 @@ const links = [
 
 function navLinkClass({ isActive }) {
   return isActive
-    ? 'font-medium'
-    : 'transition-colors duration-150'
+    ? 'px-3 py-2 rounded-full'
+    : 'px-3 py-2 rounded-full transition-colors duration-150 hover:bg-[var(--accent-dev-dim)]'
 }
 
 export function NavBar() {
@@ -30,21 +30,21 @@ export function NavBar() {
     <nav
       aria-label={t('nav.main')}
       className="sticky top-0 z-50 backdrop-blur-md border-b"
-      style={{ background: 'var(--glass)', borderColor: 'var(--border-hairline)' }}
+      style={{ background: 'color-mix(in srgb, var(--bg) 90%, transparent)', borderColor: 'var(--border-hairline)' }}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div className="max-w-[84rem] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
 
         {/* Logo */}
         <NavLink
           to="/"
-          className="font-mono-label text-xs"
+          className="text-xl font-extrabold tracking-tight"
           style={{ color: 'var(--text-primary)' }}
         >
           Johnny Tran
         </NavLink>
 
         {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-7 font-mono-label text-xs">
+        <div className="hidden lg:flex items-center gap-1.5 font-mono-label text-xs">
           {links.map(({ to, key }) => (
             <NavLink
               key={to}
@@ -52,7 +52,8 @@ export function NavBar() {
               className={navLinkClass}
               end={to === '/'}
               style={({ isActive }) => ({
-                color: isActive ? 'var(--accent-dev)' : 'var(--text-muted)',
+                background: isActive ? 'var(--text-primary)' : undefined,
+                color: isActive ? 'var(--bg)' : 'var(--text-secondary)',
               })}
             >
               {t(key)}
@@ -62,7 +63,7 @@ export function NavBar() {
             type="button"
             onClick={() => window.dispatchEvent(new Event('open-palette'))}
             aria-label={`${shortcut}: ${t('nav.palette')}`}
-            className="px-2 py-1 border text-xs"
+            className="ml-3 px-3 py-1.5 border rounded-full text-xs"
             style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-muted)' }}
           >
             {shortcut}
@@ -72,7 +73,7 @@ export function NavBar() {
         </div>
 
         {/* Mobile controls */}
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <LanguageToggle />
           <DarkModeToggle />
           <button
@@ -89,7 +90,7 @@ export function NavBar() {
       {/* Mobile dropdown */}
       {menuOpen && (
         <div
-          className="md:hidden border-t pb-2 font-mono-label text-xs"
+          className="lg:hidden border-t pb-2 font-mono-label text-xs"
           style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg)' }}
         >
           {links.map(({ to, key }) => (

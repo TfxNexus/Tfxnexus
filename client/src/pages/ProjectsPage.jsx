@@ -45,15 +45,15 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
 
   return (
     <AnimatedPage>
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 space-y-20">
+      <div className="max-w-[84rem] mx-auto sm:px-6 py-16 space-y-20">
         <div>
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t(`${ns}.label`)}</p>
-          <h1 className="text-4xl font-bold mb-2" style={{ color: 'var(--text-primary)' }}>{t(`${ns}.title`)}</h1>
+          <h1 className="page-title mb-4" style={{ color: 'var(--text-primary)' }}>{t(`${ns}.title`)}</h1>
           <p style={{ color: 'var(--text-secondary)' }}>{t(`${ns}.intro`)}</p>
           {techs.length > 0 && (
             <div className="flex flex-wrap gap-2 mt-6" role="group" aria-label={t('detail.tech')}>
               {['', ...techs].map(name => (
-                <button key={name} type="button" aria-pressed={tech === name} onClick={() => setTech(name)} className="px-3 py-1 text-xs border rounded-full"
+                <button key={name} type="button" aria-pressed={tech === name} onClick={() => setTech(name)} className="px-4 py-2 text-sm font-semibold border rounded-full"
                   style={{ borderColor: 'var(--border-hairline-strong)', background: tech === name ? 'var(--accent-dev)' : 'transparent', color: tech === name ? 'var(--on-accent)' : 'var(--text-secondary)' }}>
                   {name || t('graph.all')}
                 </button>
@@ -83,7 +83,7 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
                   strokeWidth={1.75}
                   style={{ color: isGameRegister ? 'var(--accent-game)' : 'var(--accent-dev)' }}
                 />
-                <h2 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{t(`projects.cat.${category}`)}</h2>
+                <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{t(`projects.cat.${category}`)}</h2>
                 <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
                 <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{t('projects.items', { n: filtered.length })}</span>
               </div>
@@ -126,13 +126,13 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
               )}
 
               {/* Cards grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-start">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
                 <AnimatePresence mode="popLayout">
                   {visible.map((project, index) =>
                     isGameRegister ? (
                       <GameCard key={project.id} project={project} index={index} />
                     ) : (
-                      <ProjectCard key={project.id} project={project} index={index} category={category} />
+                      <ProjectCard key={project.id} project={project} index={index} category={category} wide={!tech && (index === 0 || index === 3)} />
                     )
                   )}
                 </AnimatePresence>

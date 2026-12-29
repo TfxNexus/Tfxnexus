@@ -17,7 +17,7 @@ export function HoloCore() {
       return [x, z * Math.sin(tilt), z * Math.cos(tilt)]
     })
     const rings = [ring(1.3, 0.35), ring(1.5, -0.8), ring(1.7, 1.25)]
-    let frame, mx = 0, my = 0
+    let frame, visible = false, mx = 0, my = 0
     const move = e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5 }
     const draw = time => {
       const size = canvas.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2)
@@ -46,11 +46,16 @@ export function HoloCore() {
       ctx.globalAlpha = 0.35
       ctx.fillStyle = '#22d3ee'
       ctx.fillRect(size * 0.15, size * (0.25 + ((t * 0.18) % 0.5)), size * 0.7, 1.5)
-      if (!still) frame = requestAnimationFrame(draw)
+      if (!still && visible) frame = requestAnimationFrame(draw)
     }
+    const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      cancelAnimationFrame(frame)
+      if (visible) frame = requestAnimationFrame(draw)
+    })
+    seen.observe(canvas)
     addEventListener('pointermove', move)
-    frame = requestAnimationFrame(draw)
-    return () => { cancelAnimationFrame(frame); removeEventListener('pointermove', move) }
+    return () => { seen.disconnect(); cancelAnimationFrame(frame); removeEventListener('pointermove', move) }
   }, [])
   return <canvas ref={ref} aria-hidden="true" className="w-full max-w-md aspect-square mx-auto" style={{ filter: 'drop-shadow(0 0 14px rgba(34,211,238,.55))' }} />
 }

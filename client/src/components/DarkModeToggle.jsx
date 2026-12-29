@@ -12,7 +12,7 @@ export function DarkModeToggle() {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="flex items-center gap-1.5 px-3 py-1.5 font-mono-label text-xs border transition-all duration-150"
+      className="flex items-center gap-1.5 px-3 py-1.5 font-mono-label text-xs border rounded-full transition-all duration-150"
       style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)', background: 'var(--bg-raised)' }}
     >
       {isDark ? <Sun size={13} strokeWidth={1.75} /> : <Moon size={13} strokeWidth={1.75} />}

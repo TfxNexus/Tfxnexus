@@ -1,232 +1,185 @@
-import { useMemo, useRef } from 'react'
+import { useEffect, useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react'
 import profile from '../data/profile.json'
-import { motion, useInView } from 'framer-motion'
-import { Cake, MapPin, GraduationCap, Music, Video, Globe2 } from 'lucide-react'
+import projects from '../data/projects.json'
+import { savedRows } from '../lib/statRows'
 import { ScrollProgress } from '../components/ScrollProgress'
-import { TiltCard } from '../components/TiltCard'
 import { HoloCore } from '../components/HoloCore'
 import { GalleryMarquee } from '../components/GalleryMarquee'
 import { HeroBackdrop } from '../components/HeroBackdrop'
 import { useLanguage } from '../i18n/context'
+import { trackEvent } from '../lib/track'
+import './home.css'
 
-const SECTION_IDS = ['intro', 'facts', 'origin', 'developer', 'rmit', 'gaming', 'next']
+const SECTION_IDS = ['intro', 'work', 'origin', 'gaming', 'next']
+const byId = id => projects.find(p => p.id === id)
 
-function SlideSection({ children, fromRight = false, delay = 0 }) {
+const FEATURED = [
+  { id: 'knightfall', to: '/projects/knightfall-chess', shot: '/photos/knightfall.webp' },
+  { id: 'deepforge', to: '/projects/deepforge', shot: '/photos/deepforge.webp' },
+  { id: 'wildlands', to: '/projects/wildlands', shot: '/photos/wildlands.webp' },
+]
+
+// Saved values, so the home page never waits for the API. Live ones are on /games.
+const saved = (id, label) => {
+  const { stats } = byId(id)
+  return stats.live ? savedRows(stats).find(([name]) => name === label)?.[1] : stats.value
+}
+const RANKS = [
+  ['Fortnite', saved('fortnite')],
+  ['MCSR Ranked', saved('minecraft', 'Rank')],
+  ['Chess bullet', saved('chess', 'Bullet')],
+]
+
+// The three games as floating windows that lean towards the pointer.
+function Stage() {
   const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-15% 0px -15% 0px' })
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: fine)').matches || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    let raf = 0
+    const move = e => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        ref.current?.style.setProperty('--px', (e.clientX / innerWidth - 0.5).toFixed(3))
+        ref.current?.style.setProperty('--py', (e.clientY / innerHeight - 0.5).toFixed(3))
+      })
+    }
+    addEventListener('pointermove', move, { passive: true })
+    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move) }
+  }, [])
   return (
-    <motion.div ref={ref}
-      initial={{ opacity: 0, x: fromRight ? 40 : -40 }}
-      animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: fromRight ? 40 : -40 }}
-      transition={{ duration: 0.5, delay: inView ? delay : 0, ease: 'easeOut' }}
-    >
-      {children}
-    </motion.div>
+    <div ref={ref} className="stage">
+      <svg className="stage-ring" viewBox="0 0 200 200" aria-hidden="true">
+        <circle className="ring-hit" cx="100" cy="100" r="52" />
+        <circle className="ring-approach" cx="100" cy="100" r="96" />
+      </svg>
+      <div className="stage-tilt">
+        {FEATURED.map(({ id, to, shot }) => (
+          <Link key={id} to={to} className={`win win-${id}`} onClick={() => trackEvent('project_click', { id, target: 'card' })}>
+            <img src={shot} alt="" width="960" height="540" fetchPriority="high" />
+            <span>{byId(id).title}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
   )
 }
 
-const quickFacts = [
-  { Icon: Cake, id: 'born' },
-  { Icon: Globe2, id: 'birthplace' },
-  { Icon: MapPin, id: 'basedIn' },
-  { Icon: GraduationCap, id: 'university' },
-  { Icon: Music, id: 'osu' },
-  { Icon: Video, id: 'youtube' },
-]
+function Showcase({ id, to, shot, t }) {
+  const project = byId(id)
+  return (
+    <article className={`show show-${id}`}>
+      <div className="show-text">
+        <h3>{project.title}</h3>
+        <p>{t(`home.work.${id}`)}</p>
+        <ul aria-label={t('detail.tech')}>{project.techStack.map(name => <li key={name}>{name}</li>)}</ul>
+        <div className="show-links">
+          <Link to={to} className="btn btn-light" onClick={() => trackEvent('project_click', { id, target: 'case_study' })}>
+            {t('card.caseStudy')}<span className="sr-only">: {project.title}</span> <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+          {(project.liveUrl || project.repoUrl) && (
+            <a href={project.liveUrl || project.repoUrl} className="btn btn-line" target="_blank" rel="noopener noreferrer"
+              onClick={() => trackEvent('project_click', { id, target: project.liveUrl ? 'visit' : 'source' })}>
+              {t(project.liveUrl ? 'card.visit' : 'card.source')}<span className="sr-only">: {project.title}</span> <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
+      <div className="show-shot"><img src={shot} alt="" width="960" height="540" loading="lazy" decoding="async" /></div>
+    </article>
+  )
+}
 
 export function HomePage() {
   const { t } = useLanguage()
   const sections = useMemo(() => SECTION_IDS.map(id => ({ id, label: t(`home.sec.${id}`) })), [t])
 
-
   return (
-    <div className="relative">
+    <div className="home">
       <HeroBackdrop />
       <ScrollProgress sections={sections} />
 
-      {/* Hero */}
-      <section id="intro" className="relative min-h-[88svh] flex items-center mb-16">
-        <div className="relative px-4 sm:px-8 py-24 max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-8 items-center">
-          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
-            <h1
-              className="text-6xl sm:text-8xl font-bold leading-[0.9] tracking-tight mb-8"
-              style={{ color: 'var(--text-primary)' }}
-            >
-              {profile.name.split(' ').map(word => (
-                <span key={word} className="block">{word}{' '}</span>
-              ))}
-            </h1>
-            <p className="text-xl sm:text-3xl mb-5" style={{ color: 'var(--text-primary)' }}>
-              {t('profile.tagline')}
-            </p>
-            <p
-              className="text-base sm:text-lg leading-relaxed max-w-xl mb-10"
-              style={{ color: 'var(--text-secondary)' }}
-            >
-              {t('profile.bio')}
-            </p>
-            <div className="flex flex-wrap gap-3 font-mono-label text-xs">
-              <Link
-                to="/projects"
-                className="px-6 py-3.5 rounded-sm font-medium transition-shadow hover:shadow-[0_0_32px_var(--accent-dev-dim)]"
-                style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
-              >
-                {t('home.viewProjects')}
-              </Link>
-              <Link
-                to="/resume"
-                className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors hover:border-[var(--accent-dev)]"
-                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--glass)' }}
-              >
-                {t('home.viewResume')}
-              </Link>
-              <a
-                href={`mailto:${profile.contact.email}`}
-                className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors hover:border-[var(--accent-dev)]"
-                style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)', background: 'var(--glass)' }}
-              >
-                {t('home.getInTouch')}
-              </a>
-              <Link
-                to="/history"
-                className="px-6 py-3.5 rounded-sm border backdrop-blur-sm transition-colors"
-                style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)', background: 'var(--glass)' }}
-              >
-                {t('home.history')}
-              </Link>
+      <section id="intro" className="hero wrap">
+        <div className="hero-text">
+          <h1>{profile.name.split(' ').map(word => <span key={word}>{word}{' '}</span>)}</h1>
+          <p className="hero-tag">{t('profile.tagline')}</p>
+          <p className="hero-bio">{t('profile.bio')}</p>
+          <div className="hero-links">
+            <Link to="/projects" className="btn btn-main">{t('home.viewProjects')} <ArrowRight size={18} aria-hidden="true" /></Link>
+            <Link to="/resume" className="btn btn-line">{t('home.viewResume')}</Link>
+            <Link to="/contact" className="btn btn-line">{t('home.getInTouch')}</Link>
+          </div>
+        </div>
+        <Stage />
+      </section>
+
+      <section id="work" className="wrap">
+        <div className="sec-head">
+          <h2>{t('home.work.title')}</h2>
+          <Link to="/projects">{t('home.next.see')}</Link>
+        </div>
+        <div className="shows">{FEATURED.map(f => <Showcase key={f.id} {...f} t={t} />)}</div>
+      </section>
+
+      <section id="origin" className="wrap">
+        <h2 className="big">{t('home.origin.title')}</h2>
+        <div className="bento">
+          <div className="tile tile-saigon">
+            <img src="/photos/saigon.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <div>
+              <h3>{t('journey.saigon')}</h3>
+              <p>{t('home.origin.p1')}</p>
+              <Link to="/history">{t('home.history')} <ArrowRight size={18} aria-hidden="true" /></Link>
             </div>
-          </motion.div>
-          <HoloCore />
+          </div>
+          <div className="tile tile-bangkok">
+            <img src="/photos/bangkok.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <div><h3>{t('home.fact.birthplaceValue')}</h3><p>{t('home.fact.born')} {t('home.fact.bornValue')}</p></div>
+          </div>
+          <div className="tile tile-code">
+            <h3>{t('home.dev.title')}</h3>
+            <p>{t('home.dev.p')}</p>
+          </div>
+          <div className="tile tile-rmit">
+            <img src="/photos/rmit.webp" alt="" width="960" height="540" loading="lazy" decoding="async" />
+            <div>
+              <strong aria-hidden="true">50%</strong>
+              <div><h3>{t('home.rmit.title')}</h3><p>{t('home.rmit.p')}</p></div>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Quick facts */}
-      <section id="facts" className="px-4 sm:px-0 mb-20 max-w-5xl mx-auto">
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3" style={{ perspective: 1200 }}>
-          {quickFacts.map(({ Icon, id }, i) => (
-            <motion.div key={id}
-              initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 + i * 0.05, duration: 0.4 }}
-            >
-              <TiltCard
-                className="px-4 py-5 border backdrop-blur-md"
-                style={{ background: 'var(--glass)', borderColor: 'var(--border-hairline-strong)' }}
-              >
-                <div className="flex items-center gap-2 mb-1.5" style={{ transform: 'translateZ(24px)' }}>
-                  <Icon size={14} style={{ color: 'var(--accent-dev)' }} strokeWidth={1.75} />
-                  <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{t(`home.fact.${id}`)}</span>
-                </div>
-                <p className="text-sm font-medium" style={{ color: 'var(--text-primary)', transform: 'translateZ(24px)' }}>{t(`home.fact.${id}Value`)}</p>
-              </TiltCard>
-            </motion.div>
-          ))}
+      <section id="gaming" className="arena">
+        <svg className="arena-rings" viewBox="0 0 600 600" aria-hidden="true">
+          {[90, 170, 250, 295].map(r => <circle key={r} cx="300" cy="300" r={r} />)}
+        </svg>
+        <div className="wrap">
+          <h2>{t('home.gaming.title')}</h2>
+          <p className="arena-rank"><strong>{saved('osu', 'Global rank')}</strong><span>{t('games.head.osu')}</span></p>
+          <dl>{[...RANKS, [t('games.head.youtube'), saved('youtube', 'Subscribers')]].map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <p className="arena-text">
+            {t('home.gaming.before')}<Link to="/games">{t('home.gaming.link')}</Link>{t('home.gaming.after')}
+          </p>
         </div>
       </section>
 
       <GalleryMarquee />
 
-      {/* Story sections */}
-      <div className="space-y-24 px-4 sm:px-0 pb-24 max-w-5xl mx-auto">
-
-        <div id="origin" className="max-w-2xl">
-          <SlideSection fromRight={false}>
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('home.sec.origin')}</p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              {t('home.origin.title')}
-            </h2>
-            <p className="leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>
-              {t('home.origin.p1')}
-            </p>
-            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {t('home.origin.p2')}
-            </p>
-            <div className="flex flex-wrap gap-2 mt-4 font-mono-label text-xs">
-              {['home.origin.tag1', 'home.origin.tag2', 'home.origin.tag3'].map(k => (
-                <span key={k} className="px-3 py-1 border rounded-sm" style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)' }}>{t(k)}</span>
-              ))}
-            </div>
-          </SlideSection>
-        </div>
-
-        <div id="developer" className="max-w-2xl">
-          <SlideSection fromRight={true}>
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('home.sec.developer')}</p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              {t('home.dev.title')}
-            </h2>
-            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {t('home.dev.p')}
-            </p>
-          </SlideSection>
-        </div>
-
-        <div id="rmit" className="max-w-2xl">
-          <SlideSection fromRight={false}>
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('home.rmit.label')}</p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              {t('home.rmit.title')}
-            </h2>
-            <p className="leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              {t('home.rmit.p')}
-            </p>
-          </SlideSection>
-        </div>
-
-        <div id="gaming">
-          <SlideSection fromRight={false}>
-          <div
-            className="relative panel-clip halftone-bg p-8 sm:p-10 border"
-            style={{ background: 'var(--accent-game-bg)', borderColor: 'var(--accent-game-border)' }}
-          >
-            <div className="absolute top-0 left-0 w-16 h-1" style={{ background: 'var(--accent-game)' }} />
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-game)' }}>{t('home.sec.gaming')}</p>
-            <h2
-              className="text-3xl sm:text-4xl font-bold italic mb-4"
-              style={{ color: 'var(--game-title)', textShadow: '2px 2px 0 var(--accent-game)' }}
-            >
-              {t('home.gaming.title')}
-            </h2>
-            <p className="leading-relaxed mb-6 max-w-2xl" style={{ color: 'var(--game-text)' }}>
-              {t('home.gaming.before')}
-              <Link to="/games" className="underline underline-offset-4" style={{ color: 'var(--accent-game)' }}>{t('home.gaming.link')}</Link>
-              {t('home.gaming.after')}
-            </p>
-            <div className="flex flex-wrap gap-2 font-mono-label text-xs">
-              {['osu!', 'Valorant', 'Fortnite'].map(tag => (
-                <span key={tag} className="panel-clip-sm px-3 py-1" style={{ background: 'var(--accent-game)', color: 'var(--on-accent)' }}>
-                  {tag}
-                </span>
-              ))}
+      <section id="next" className="finale">
+        <div className="wrap">
+          <div>
+            <h2>{t('home.next.title')}</h2>
+            <p>{t('home.next.p')}</p>
+            <div className="hero-links">
+              <a href={`mailto:${profile.contact.email}`} className="btn btn-light"><Mail size={18} aria-hidden="true" /> {t('home.getInTouch')}</a>
+              <Link to="/resume" className="btn btn-line">{t('home.viewResume')}</Link>
             </div>
           </div>
-          </SlideSection>
+          <HoloCore />
         </div>
-
-        <div id="next" className="max-w-2xl">
-          <SlideSection fromRight={true}>
-            <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('home.sec.next')}</p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: 'var(--text-primary)' }}>
-              {t('home.next.title')}
-            </h2>
-            <p className="leading-relaxed mb-6" style={{ color: 'var(--text-secondary)' }}>
-              {t('home.next.p')}
-            </p>
-            <div className="flex flex-wrap items-center gap-5 font-mono-label text-xs">
-              <a
-                href={`mailto:${profile.contact.email}`}
-                className="px-5 py-3 font-medium"
-                style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
-              >
-                {t('home.getInTouch')}
-              </a>
-              <Link to="/projects" style={{ color: 'var(--accent-dev)' }}>{t('home.next.see')}</Link>
-            </div>
-          </SlideSection>
-        </div>
-
-      </div>
+      </section>
     </div>
   )
 }

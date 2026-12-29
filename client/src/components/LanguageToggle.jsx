@@ -10,7 +10,7 @@ export function LanguageToggle() {
       aria-label={`${t('lang.short')}: ${t('lang.switch')}`}
       title={t('lang.switch')}
       lang={next}
-      className="px-3 py-1.5 font-mono-label text-xs border transition-all duration-150"
+      className="px-3 py-1.5 font-mono-label text-xs border rounded-full transition-all duration-150"
       style={{ borderColor: 'var(--border-hairline-strong)', color: 'var(--text-secondary)', background: 'var(--bg-raised)' }}
     >
       {t('lang.short')}

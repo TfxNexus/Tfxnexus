@@ -7,7 +7,7 @@ import { ERROR_LIMITS, LIMITS, validateContact } from '../lib/contactValidation'
 import { trackEvent } from '../lib/track'
 import { useLanguage } from '../i18n/context'
 
-const inputClass = 'w-full border px-3 py-2.5 text-sm'
+const inputClass = 'w-full border rounded-2xl px-4 py-3 text-base'
 const inputStyle = { background: 'var(--bg-raised)', borderColor: 'var(--border-hairline-strong)', color: 'var(--text-primary)' }
 
 function Field({ id, label, error, hint, children }) {
@@ -69,7 +69,7 @@ export function ContactPage() {
     <AnimatedPage>
       <div className="max-w-xl mx-auto px-4 sm:px-6 py-16">
         <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('contact.label')}</p>
-        <h1 className="text-4xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>{t('contact.title')}</h1>
+        <h1 className="page-title mb-3" style={{ color: 'var(--text-primary)' }}>{t('contact.title')}</h1>
         <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>
           {t('contact.introBefore')}
           <a href={`mailto:${profile.contact.email}`} className="underline underline-offset-4" style={{ color: 'var(--accent-dev)' }}>{profile.contact.email}</a>{t('contact.introAfter')}
@@ -99,8 +99,7 @@ export function ContactPage() {
             <button
               type="submit"
               disabled={status.state === 'sending'}
-              className="inline-flex items-center gap-2 px-6 py-3 font-mono-label text-xs disabled:opacity-60"
-              style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
+              className="btn btn-main disabled:opacity-60"
             >
               <Mail size={14} strokeWidth={1.75} aria-hidden="true" /> {status.state === 'sending' ? t('contact.sending') : t('contact.send')}
             </button>

@@ -10,7 +10,7 @@ function WeeklyPushes({ weeks, total }) {
   const { t } = useLanguage()
   const max = Math.max(...weeks, 1)
   return (
-    <figure className="border p-4" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
+    <figure className="border rounded-3xl p-6" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
       <div
         role="img"
         aria-label={t('github.chart', { list: weeks.join(', '), n: total })}
@@ -46,7 +46,7 @@ export function GithubActivity() {
     <section aria-labelledby="github-heading">
       <div className="flex items-center gap-3 mb-5">
         <GitBranch size={18} strokeWidth={1.75} style={{ color: 'var(--accent-dev)' }} />
-        <h2 id="github-heading" className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('github.title')}</h2>
+        <h2 id="github-heading" className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{t('github.title')}</h2>
         <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
         <span className="font-mono-label text-xs" style={{ color: 'var(--text-muted)' }}>{status}</span>
       </div>
@@ -59,7 +59,7 @@ export function GithubActivity() {
         )}
         <ul className={`grid gap-4 sm:grid-cols-2 ${view.activity.total > 0 ? 'lg:col-span-2' : 'lg:col-span-3 lg:grid-cols-3'}`}>
           {view.repos.map(repo => (
-            <li key={repo.url} className="border p-4 flex flex-col gap-2" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
+            <li key={repo.url} className="border rounded-3xl p-6 flex flex-col gap-2" style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}>
               <a
                 href={repo.url}
                 target="_blank"

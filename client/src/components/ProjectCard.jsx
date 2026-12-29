@@ -13,7 +13,7 @@ const categoryIcon = {
   Projects: Code2,
 }
 
-export function ProjectCard({ project, index = 0, category }) {
+export function ProjectCard({ project, index = 0, category, wide = false }) {
   const { t } = useLanguage()
   const { title, description, techStack, repoUrl, liveUrl, imageUrl, private: isPrivate } = project
   const Icon = categoryIcon[category] || Code2
@@ -24,29 +24,23 @@ export function ProjectCard({ project, index = 0, category }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: index * 0.06, ease: 'easeOut' }}
-      className="h-full"
+      className={`h-full ${wide ? 'lg:col-span-2' : ''}`}
       style={{ perspective: 1000 }}
     >
       <TiltCard
         max={6}
-        className="border flex flex-col h-full group transition-colors duration-200 hover:border-[var(--accent-dev-dim)]"
+        className="border rounded-3xl overflow-hidden flex flex-col h-full group transition-[border-color,box-shadow] duration-200 hover:border-[var(--accent-dev)] hover:shadow-[0_24px_50px_-24px_var(--accent-dev)]"
         style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}
       >
-      {/* Top accent line, appears on hover */}
-      <div
-        className="h-0.5 w-full scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300"
-        style={{ background: 'var(--accent-dev)' }}
-      />
-
       {/* Image area */}
       {imageUrl ? (
-        <div className="relative w-full h-44 overflow-hidden flex-shrink-0" style={{ background: 'var(--bg)' }}>
+        <div className="relative w-full h-56 lg:h-72 overflow-hidden flex-shrink-0" style={{ background: 'var(--bg)' }}>
           <img
             src={imageUrl}
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className="w-full h-full object-cover object-left group-hover:scale-105 transition-transform duration-500"
           />
         </div>
       ) : (
@@ -59,11 +53,11 @@ export function ProjectCard({ project, index = 0, category }) {
       )}
 
       {/* Content */}
-      <div className="relative flex-1 flex flex-col gap-2.5 p-5">
-        <h3 className="text-base font-semibold leading-snug" style={{ color: 'var(--text-primary)' }}>
+      <div className="relative flex-1 flex flex-col gap-3 p-6">
+        <h3 className="text-2xl font-extrabold leading-tight tracking-tight" style={{ color: 'var(--text-primary)' }}>
           {title}
         </h3>
-        <p className="text-sm leading-relaxed flex-1" style={{ color: 'var(--text-secondary)' }}>{description}</p>
+        <p className="leading-relaxed flex-1 max-w-xl" style={{ color: 'var(--text-secondary)' }}>{description}</p>
 
         {techStack.length > 0 && (
           <div className="flex flex-wrap gap-1.5 pt-1">
@@ -74,7 +68,7 @@ export function ProjectCard({ project, index = 0, category }) {
         )}
 
         {(repoUrl || liveUrl || isPrivate || study) && (
-          <div className="flex gap-4 pt-3 mt-auto border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+          <div className="flex flex-wrap gap-x-5 gap-y-2 pt-4 mt-auto border-t" style={{ borderColor: 'var(--border-hairline)' }}>
             {study && (
               <Link
                 to={`/projects/${study.id}`}

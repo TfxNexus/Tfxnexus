@@ -13,6 +13,7 @@ History before these docs were added is in `git log`.
 - Hashed build files are cached for a year; fonts load earlier.
 - Removed the old chess copy, the GitHub Pages workflow and character images that never loaded.
 - Replaced the generated cover art with real photos and screenshots, credited in the footer; removed the art and its generator script.
+- New look: home page with the three games in the hero, stacking showcases, photo tiles and large ranks; bigger headings, rounded cards and a wider project layout on every page.
 
 ## 2026-12-25
 

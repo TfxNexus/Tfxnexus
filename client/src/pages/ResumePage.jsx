@@ -24,7 +24,7 @@ export function ResumePage() {
         <div className="flex items-start justify-between flex-wrap gap-4">
           <div>
             <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('resume.label')}</p>
-            <h1 className="text-4xl font-bold" style={{ color: 'var(--text-primary)' }}>{t('resume.title')}</h1>
+            <h1 className="page-title" style={{ color: 'var(--text-primary)' }}>{t('resume.title')}</h1>
           </div>
           <a
             href="/resume.pdf"
@@ -32,8 +32,7 @@ export function ResumePage() {
             onClick={() => trackEvent('resume_download')}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-5 py-2.5 font-mono-label text-xs transition-colors duration-150"
-            style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
+            className="btn btn-main"
           >
             <Download size={14} strokeWidth={2} /> {t('resume.download')}
           </a>
@@ -43,18 +42,18 @@ export function ResumePage() {
         {resume.experience.length > 0 && (
           <section>
             <div className="flex items-center gap-4 mb-6">
-              <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>{t('resume.experience')}</h2>
+              <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{t('resume.experience')}</h2>
               <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
             </div>
-            <div className="space-y-px" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
+            <div className="space-y-px rounded-3xl overflow-hidden" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
               {resume.experience.map((entry, i) => (
-                <div key={i} className="p-5" style={{ background: 'var(--bg-raised)' }}>
+                <div key={i} className="p-6" style={{ background: 'var(--bg-raised)' }}>
                   <div className="flex items-start justify-between flex-wrap gap-2 mb-2">
                     <div>
-                      <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{entry.title}</h3>
+                      <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{entry.title}</h3>
                       <p className="text-sm" style={{ color: 'var(--accent-dev)' }}>{entry.company}</p>
                     </div>
-                    <span className="font-mono-label text-xs px-2.5 py-1 border" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
+                    <span className="font-mono-label text-xs px-3 py-1 border rounded-full" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
                       {entry.period}
                     </span>
                   </div>
@@ -69,19 +68,19 @@ export function ResumePage() {
         {resume.education.length > 0 && (
           <section>
             <div className="flex items-center gap-4 mb-6">
-              <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>{t('resume.education')}</h2>
+              <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{t('resume.education')}</h2>
               <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
             </div>
-            <div className="space-y-px" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
+            <div className="space-y-px rounded-3xl overflow-hidden" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
               {resume.education.map((entry, i) => (
-                <div key={i} className="p-5" style={{ background: 'var(--bg-raised)' }}>
+                <div key={i} className="p-6" style={{ background: 'var(--bg-raised)' }}>
                   <div className="flex items-start justify-between flex-wrap gap-2">
                     <div>
-                      <h3 className="text-base font-semibold" style={{ color: 'var(--text-primary)' }}>{entry.degree}</h3>
+                      <h3 className="text-lg font-bold" style={{ color: 'var(--text-primary)' }}>{entry.degree}</h3>
                       <p className="text-sm" style={{ color: 'var(--accent-dev)' }}>{entry.institution}</p>
                       {entry.note && <p className="text-sm mt-1" style={{ color: 'var(--text-secondary)' }}>{entry.note}</p>}
                     </div>
-                    <span className="font-mono-label text-xs px-2.5 py-1 border" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
+                    <span className="font-mono-label text-xs px-3 py-1 border rounded-full" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline-strong)' }}>
                       {entry.period}
                     </span>
                   </div>
@@ -94,7 +93,7 @@ export function ResumePage() {
         {/* Case studies */}
         <section>
           <div className="flex items-center gap-4 mb-6">
-            <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>{t('resume.caseStudies')}</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{t('resume.caseStudies')}</h2>
             <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
           </div>
           <CaseStudies active={active} />
@@ -103,7 +102,7 @@ export function ResumePage() {
         {/* Skills */}
         <section>
           <div className="flex items-center gap-4 mb-6">
-            <h2 className="font-mono-label text-xs whitespace-nowrap" style={{ color: 'var(--accent-dev)' }}>{t('resume.skills')}</h2>
+            <h2 className="text-3xl font-extrabold tracking-tight" style={{ color: 'var(--text-primary)' }}>{t('resume.skills')}</h2>
             <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
           </div>
           <SkillSphere skills={allSkills} active={active} onActive={setActive} />

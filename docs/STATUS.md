@@ -32,3 +32,4 @@ Left in R1: decide on `.kiro/` and `.vscode/`, then reduce the large chunks.
 | 2026-12-25 | Owner confirmed game stats work. Added real screenshots to the Knightfall, Deepforge and Wildlands pages. |
 | 2026-12-29 | Site review: fixed resume, projects list, saved stats, link previews, gallery, caching and docs; removed the old chess copy and `deploy.yml`. |
 | 2026-12-29 | Replaced generated cover art with real, credited photos. |
+| 2026-12-29 | Visual redesign of the home page and shared styles (`client/src/pages/home.css`, `.page-title` and `.btn` in `index.css`). |

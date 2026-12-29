@@ -69,7 +69,7 @@ function TimelineEvent({ event, index }) {
           initial={{ scale: 0 }}
           animate={inView ? { scale: 1 } : { scale: 0 }}
           transition={{ duration: 0.3 }}
-          className="w-9 h-9 flex items-center justify-center border z-10"
+          className="w-9 h-9 flex items-center justify-center rounded-full border z-10"
           style={{ borderColor: 'var(--accent-dev)', background: 'var(--bg)' }}
         >
           <Icon size={15} strokeWidth={1.75} style={{ color: 'var(--accent-dev)' }} />
@@ -81,18 +81,18 @@ function TimelineEvent({ event, index }) {
         initial={{ opacity: 0, x: 24 }}
         animate={inView ? { opacity: 1, x: 0 } : { opacity: 0, x: 24 }}
         transition={{ duration: 0.4, ease: 'easeOut' }}
-        className="flex-1 pb-10"
+        className="flex-1 min-w-0 pb-16"
       >
-        <p className="font-mono-label text-xs mb-1" style={{ color: 'var(--accent-dev)' }}>{t(`history.e${index}.date`)}</p>
-        <h2 className="text-base font-bold mb-1.5" style={{ color: 'var(--text-primary)' }}>{t(`history.e${index}.title`)}</h2>
-        <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{t(`history.e${index}.text`)}</p>
+        <p className="text-4xl font-extrabold tracking-tight leading-none mb-2" style={{ color: 'var(--accent-dev)' }}>{t(`history.e${index}.date`)}</p>
+        <h2 className="text-xl font-bold mb-1.5" style={{ color: 'var(--text-primary)' }}>{t(`history.e${index}.title`)}</h2>
+        <p className="leading-relaxed mb-4" style={{ color: 'var(--text-secondary)' }}>{t(`history.e${index}.text`)}</p>
         {event.image && (
           <img
             src={event.image}
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-full h-40 sm:h-48 object-cover border"
+            className="w-full aspect-[16/9] object-cover rounded-3xl border"
             style={{ borderColor: 'var(--border-hairline-strong)' }}
           />
         )}
@@ -108,7 +108,7 @@ export function HistoryPage() {
       <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
         <div className="mb-14">
           <p className="font-mono-label text-xs mb-2" style={{ color: 'var(--accent-dev)' }}>{t('history.label')}</p>
-          <h1 className="text-4xl font-bold mb-3" style={{ color: 'var(--text-primary)' }}>{t('history.title')}</h1>
+          <h1 className="page-title mb-3" style={{ color: 'var(--text-primary)' }}>{t('history.title')}</h1>
           <p style={{ color: 'var(--text-secondary)' }}>{t('history.intro')}</p>
           <JourneyMap />
         </div>

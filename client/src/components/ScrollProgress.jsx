@@ -30,7 +30,8 @@ export function ScrollProgress({ sections }) {
 
   return (
     <div
-      className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-0"
+      className="hidden lg:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col items-center gap-0 px-2.5 py-4 rounded-full border"
+      style={{ background: 'var(--bg-raised)', borderColor: 'var(--border-hairline)' }}
     >
       {/* Track + fill */}
       <div className="relative w-px h-64" style={{ background: 'var(--border-hairline-strong)' }}>
@@ -41,7 +42,7 @@ export function ScrollProgress({ sections }) {
       </div>
 
       {/* Section markers, overlaid on the track */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 h-64 flex flex-col justify-between py-0">
+      <div className="absolute top-4 left-1/2 -translate-x-1/2 h-64 flex flex-col justify-between py-0">
         {sections.map(({ id, label }) => (
           <button
             key={id}
@@ -58,7 +59,7 @@ export function ScrollProgress({ sections }) {
               }}
             />
             <span
-              className="absolute right-full mr-3 whitespace-nowrap font-mono-label text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
+              className="absolute right-full mr-5 px-3 py-1 rounded-full bg-[var(--bg-raised)] whitespace-nowrap font-mono-label text-xs opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-none"
               style={{ color: 'var(--text-secondary)' }}
             >
               {label}

@@ -26,10 +26,11 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ defa
 export default function App() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
-  const hideSidebars = isHome
+  // Home and the project pages use the full width.
+  const hideSidebars = isHome || pathname.startsWith('/projects')
 
   return (
-    <div className="min-h-screen flex flex-col isolate" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
+    <div className="min-h-screen flex flex-col isolate overflow-x-clip" style={{ background: 'var(--bg)', color: 'var(--text-primary)' }}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 font-mono-label text-xs"
@@ -42,7 +43,7 @@ export default function App() {
       <CommandPalette />
       <Achievements />
       <NavBar />
-      <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full">
+      <div className={isHome ? 'flex-1 w-full' : 'max-w-screen-2xl mx-auto px-4 sm:px-6 xl:px-8 flex-1 w-full'}>
         <div className="flex gap-6 xl:gap-8 py-0">
           {!hideSidebars && <LeftSidebar />}
           <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 focus:outline-none">
@@ -69,7 +70,7 @@ export default function App() {
           {!hideSidebars && <RightSidebar />}
         </div>
       </div>
-      <Footer />
+      <Footer flush={isHome} />
       <Analytics />
     </div>
   )
