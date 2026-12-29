@@ -1,7 +1,9 @@
 import { useState, useEffect } from 'react'
 import { motion, useScroll, useSpring } from 'framer-motion'
+import { useLanguage } from '../i18n/context'
 
 export function ScrollProgress({ sections }) {
+  const { t } = useLanguage()
   const [active, setActive] = useState(sections[0]?.id)
   const { scrollYProgress } = useScroll()
   const fillHeight = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.3 })
@@ -45,7 +47,7 @@ export function ScrollProgress({ sections }) {
             key={id}
             onClick={() => scrollTo(id)}
             className="group relative flex items-center justify-center w-4 h-4 -ml-[1px]"
-            aria-label={`Go to ${label}`}
+            aria-label={t('home.goTo', { label })}
           >
             <span
               className="block rounded-full transition-all duration-200"

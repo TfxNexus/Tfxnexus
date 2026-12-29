@@ -15,8 +15,19 @@ describe('vercel.json security headers', () => {
     expect(headers['Content-Security-Policy']).toContain("default-src 'self'")
   })
 
-  it('keeps the SPA rewrite', () => {
-    expect(config.rewrites).toContainEqual({ source: '/(.*)', destination: '/index.html' })
+  it('keeps the SPA rewrite for pages but not for missing build files', () => {
+    const [{ source, destination }] = config.rewrites
+    expect(destination).toBe('/index.html')
+    const matches = path => new RegExp(`^${source}$`).test(path)
+    expect(['/', '/about', '/projects/deepforge', '/nope'].every(matches)).toBe(true)
+    expect(matches('/assets/index-old.js')).toBe(false)
+  })
+
+  it('caches only hashed build files for a year', () => {
+    const rule = config.headers.find(h => h.headers.some(x => x.key === 'Cache-Control'))
+    const matches = path => new RegExp(`^${rule.source}$`).test(path)
+    expect(matches('/assets/index-abc123.js')).toBe(true)
+    expect(['/', '/about', '/assets/osu-logo.jpg', '/resume.pdf'].some(matches)).toBe(false)
   })
 
   it('allows workers and blocks plugins and framing of this site', () => {

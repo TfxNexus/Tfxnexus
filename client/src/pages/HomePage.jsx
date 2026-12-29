@@ -10,7 +10,7 @@ import { GalleryMarquee } from '../components/GalleryMarquee'
 import { HeroBackdrop } from '../components/HeroBackdrop'
 import { useLanguage } from '../i18n/context'
 
-const SECTION_IDS = ['hero', 'facts', 'origin', 'developer', 'rmit', 'gaming', 'next']
+const SECTION_IDS = ['intro', 'facts', 'origin', 'developer', 'rmit', 'gaming', 'next']
 
 function SlideSection({ children, fromRight = false, delay = 0 }) {
   const ref = useRef(null)
@@ -46,7 +46,7 @@ export function HomePage() {
       <ScrollProgress sections={sections} />
 
       {/* Hero */}
-      <section id="hero" className="relative min-h-[88svh] flex items-center mb-16">
+      <section id="intro" className="relative min-h-[88svh] flex items-center mb-16">
         <div className="relative px-4 sm:px-8 py-24 max-w-6xl mx-auto w-full grid lg:grid-cols-2 gap-8 items-center">
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
@@ -55,7 +55,7 @@ export function HomePage() {
               style={{ color: 'var(--text-primary)' }}
             >
               {profile.name.split(' ').map(word => (
-                <span key={word} className="block">{word}</span>
+                <span key={word} className="block">{word}{' '}</span>
               ))}
             </h1>
             <p className="text-xl sm:text-3xl mb-5" style={{ color: 'var(--text-primary)' }}>
@@ -190,7 +190,7 @@ export function HomePage() {
             </h2>
             <p className="leading-relaxed mb-6 max-w-2xl" style={{ color: 'var(--game-text)' }}>
               {t('home.gaming.before')}
-              <Link to="/games" style={{ color: 'var(--accent-game)' }}>{t('home.gaming.link')}</Link>
+              <Link to="/games" className="underline underline-offset-4" style={{ color: 'var(--accent-game)' }}>{t('home.gaming.link')}</Link>
               {t('home.gaming.after')}
             </p>
             <div className="flex flex-wrap gap-2 font-mono-label text-xs">

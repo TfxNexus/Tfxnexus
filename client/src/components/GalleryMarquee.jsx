@@ -1,16 +1,7 @@
 import { Link } from 'react-router-dom'
-import projects from '../data/projects.json'
+import { buildTiles, gameTiles } from '../data/gallery'
+import { useLanguage } from '../i18n/context'
 import { trackEvent } from '../lib/track'
-
-const games = projects.filter(p => p.category === 'Games' || p.category === 'Hobbies')
-const builds = projects.filter(p => p.category === 'Projects')
-const extras = [
-  { id: 'pet-clinic', title: 'Pet Clinic testing' },
-  { id: 'ci-pipeline', title: 'CI/CD pipeline' },
-  { id: 'rentxe', title: 'RentXe' },
-  { id: 'saigon', title: 'Ho Chi Minh City' },
-  { id: 'bangkok', title: 'Bangkok' },
-]
 
 function Row({ items, reverse = false, accent }) {
   const loop = [...items, ...items]
@@ -20,7 +11,7 @@ function Row({ items, reverse = false, accent }) {
         {loop.map((p, i) => (
           <Link
             key={`${p.id}-${i}`}
-            to="/projects"
+            to={p.to}
             onClick={() => trackEvent('project_click', { id: p.id, target: 'marquee' })}
             tabIndex={i >= items.length ? -1 : 0}
             aria-hidden={i >= items.length ? 'true' : undefined}
@@ -28,7 +19,7 @@ function Row({ items, reverse = false, accent }) {
             style={{ borderColor: 'var(--border-hairline-strong)' }}
           >
             <img
-              src={`/art/${p.id}.svg`}
+              src={p.src}
               alt=""
               loading="lazy"
               decoding="async"
@@ -48,14 +39,15 @@ function Row({ items, reverse = false, accent }) {
 }
 
 export function GalleryMarquee() {
+  const { t } = useLanguage()
   return (
-    <section aria-label="Gallery" className="mb-24 -mx-4 sm:-mx-6 xl:-mx-8">
+    <section aria-label={t('home.gallery')} className="mb-24 -mx-4 sm:-mx-6 xl:-mx-8">
       <p className="font-mono-label text-xs mb-4 px-4 sm:px-6 xl:px-8 max-w-5xl mx-auto" style={{ color: 'var(--accent-game)' }}>
-        Worlds I live in
+        {t('home.gallery')}
       </p>
       <div className="space-y-4">
-        <Row items={games} accent="var(--accent-game)" />
-        <Row items={[...builds, ...extras]} reverse accent="var(--accent-dev)" />
+        <Row items={gameTiles} accent="var(--accent-game)" />
+        <Row items={buildTiles} reverse accent="var(--accent-dev)" />
       </div>
     </section>
   )

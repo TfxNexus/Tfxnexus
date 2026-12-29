@@ -35,7 +35,10 @@ Draftout stats come from the undocumented JSON endpoint behind its profile pages
 
 Client: `VITE_API_URL`.
 ## Stats history
-`.github/workflows/stats-history.yml` runs `client/scripts/snapshot-history.mjs` daily and commits `client/src/data/history.json`. Graphs are not built yet; they will draw from that file.
+`.github/workflows/stats-history.yml` runs `client/scripts/snapshot-history.mjs` daily and commits `client/src/data/history.json`. The graphs on `/games` draw from that file, and stat cards show its newest entry while the API is asleep.
+
+## Link previews and caching
+After `vite build`, `client/scripts/prerender-meta.mjs` writes one HTML file per known route with its own title, description, canonical link and social image. Unknown pages still use the SPA rewrite. Hashed files in `/assets/` are cached for a year; missing ones return 404.
 
 ## Chess
 The site no longer embeds Knightfall; `/chess` redirects to its project page. The perft lab there uses a copy of the engine in `client/src/engine/`.

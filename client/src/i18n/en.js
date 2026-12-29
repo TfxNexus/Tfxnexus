@@ -29,6 +29,7 @@ export default {
   'profile.tagline': profile.tagline,
   'profile.bio': profile.bio,
 
+  'home.goTo': 'Go to {label}', 'home.gallery': 'Worlds I live in',
   'home.sec.intro': 'Intro', 'home.sec.facts': 'Quick facts', 'home.sec.origin': 'My story', 'home.sec.developer': 'Who I am',
   'home.sec.rmit': 'Scholarship', 'home.sec.gaming': 'Beyond the code', 'home.sec.next': "What's next",
   'home.viewProjects': 'View projects', 'home.viewResume': 'View resume', 'home.getInTouch': 'Get in touch', 'home.history': 'My history',
@@ -60,8 +61,8 @@ export default {
   'about.group.frontend': 'Frontend', 'about.group.backend': 'Backend and data', 'about.group.tools': 'Tools',
   'about.group.testing': 'Testing and DevOps (coursework)',
 
-  'projects.label': 'Projects and games', 'projects.title': 'What I build and play',
-  'projects.intro': "Games I play, hobbies, and things I've built.",
+  'projects.label': 'Projects', 'projects.title': 'What I build',
+  'projects.intro': "Games, web apps and team projects I've built.",
   'projects.cat.Projects': 'Projects', 'projects.cat.Games': 'Games', 'projects.cat.Hobbies': 'Hobbies',
   'projects.sub.All': 'All', 'projects.sub.Rhythm': 'Rhythm', 'projects.sub.Shooter': 'Shooter', 'projects.sub.Minecraft': 'Minecraft',
   'projects.sub.RPG': 'RPG', 'projects.sub.Strategy': 'Strategy',

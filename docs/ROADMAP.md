@@ -21,7 +21,8 @@ Effort: S (one sitting), M (a few), L (a larger milestone).
 - [x] Add Deepforge and Wildlands to `server/data/projects.json`, with a test that every client repo URL is there. **Done when:** the GitHub fallback lists them.
 - [x] Add screenshots to the Knightfall, Deepforge and Wildlands pages and replace the placeholder art.
 - [x] Fix the failing Playwright tests listed in `STATUS.md`. *(2026-12-25: all 82 passed in a clean clone; no code fix was needed.)*
-- [ ] Decide on `deploy.yml`, and on tracking `.kiro/` and `.vscode/`.
+- [x] Decide on `deploy.yml`. *(Removed, see D-011.)*
+- [ ] Decide on tracking `.kiro/` and `.vscode/`.
 - [ ] Reduce build chunks over 500 kB.
 
 ## R2: Stats history
@@ -53,14 +54,14 @@ Every graph: built with SVG (no new library without a decision), has a text or t
 ## R4: Project pages
 - [ ] Short demo clip or GIF per game.
 - [ ] "What I learned" and "What I would change" on each case study, written by the owner.
-- [ ] Filter projects by technology.
+- [x] Filter projects by technology.
 - [ ] Version and latest release on each page, from GitHub.
-- [ ] Add the two games to the resume and profile README.
+- [x] Add the two games to the resume and profile README.
 
 ## R5: Cool extras
 - [x] **Island previewer** (L): type a seed and see a Wildlands-style island on a canvas. A JavaScript copy of the generator will not match the game exactly unless the noise is ported; label it as a demo.
 - [x] **Perft visualiser** (M): pick a depth and watch the node count grow. Run it in a Web Worker.
-- [ ] **Play Deepforge in a frame** (S), like `/chess`. Needs a CSP `frame-src` entry.
+- [ ] **Play Deepforge in a frame** (S). Needs a CSP `frame-src` entry.
 - [ ] **Hit-circle leaderboard** (M): personal best saved in the browser first.
 - [x] **Journey map** (M): Bangkok to Ho Chi Minh City on the history page.
 - [x] **Achievements** (S): small unlocks for exploring the site, stored locally.

@@ -12,7 +12,7 @@ cd client && npm run lighthouse
 ```
 
 ## Common changes
-- **New project:** add to `client/src/data/projects.json` (and the server copy if it has a repo), a case study in `caseStudies.js` if wanted, cover art, strings in both languages.
+- **New project:** add to `client/src/data/projects.json` (and the server copy if it has a repo), a case study in `caseStudies.js` if wanted, cover art (`/art/<id>.svg`, or an entry in `client/src/data/gallery.js`), strings in both languages.
 - **New post:** add `client/content/posts/<slug>.md` with `title`, `date`, `description` (160 characters max), `tags`.
 - **Resume:** edit both `resume.json` copies, run `npm run generate:resume` in `client/`.
 - **Social images:** `npm run generate:og`.
@@ -22,7 +22,6 @@ cd client && npm run lighthouse
 ## CI and deploy
 - `ci.yml`: client lint, test, build and server tests on `main` and pull requests.
 - `e2e-lighthouse.yml`: Playwright and Lighthouse on pull requests, or run by hand from the Actions tab.
-- `deploy.yml`: also publishes `client/dist` to GitHub Pages on `main`. The live site is on Vercel, so confirm whether this is still needed.
 - Vercel and Render settings live in their dashboards, not in this repo.
 
 ## Commit messages

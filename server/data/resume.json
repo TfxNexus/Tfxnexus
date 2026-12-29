@@ -11,6 +11,18 @@
   ],
   "projects": [
     {
+      "title": "Knightfall Chess",
+      "caseStudyId": "knightfall-chess",
+      "tech": [
+        "React",
+        "JavaScript",
+        "Vite",
+        "Web Workers"
+      ],
+      "summary": "Chess app with a rules engine and AI written from scratch. Move generation is checked against published perft counts for six test positions.",
+      "link": "knightfall-chess-eight.vercel.app"
+    },
+    {
       "title": "Portfolio website",
       "tech": [
         "React",

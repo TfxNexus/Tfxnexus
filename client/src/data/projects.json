@@ -17,15 +17,15 @@
       "fallback": [
         {
           "label": "Global rank",
-          "value": "#3,022"
+          "value": "#3,922"
         },
         {
           "label": "Country rank",
-          "value": "#31"
+          "value": "#42"
         },
         {
           "label": "PP",
-          "value": "11,808pp"
+          "value": "11,352pp"
         },
         {
           "label": "Accuracy",
@@ -142,7 +142,7 @@
       "label": "AR Level",
       "value": "60"
     },
-    "characterImage": "https://rerollcdn.com/GENSHIN/Characters/Columbina.png",
+    "characterImage": null,
     "characterName": "Columbina"
   },
   {
@@ -162,7 +162,7 @@
       "label": "Equilibrium",
       "value": "Level 70"
     },
-    "characterImage": "https://rerollcdn.com/STARRAIL/Characters/Firefly.png",
+    "characterImage": null,
     "characterName": "Firefly (Evernight)"
   },
   {
@@ -182,7 +182,7 @@
       "label": "Inter-Knot Level",
       "value": "60"
     },
-    "characterImage": "https://rerollcdn.com/ZZZ/Characters/Miyabi.png",
+    "characterImage": null,
     "characterName": "Miyabi"
   },
   {
@@ -202,7 +202,7 @@
       "label": "Level",
       "value": "60"
     },
-    "characterImage": "https://rerollcdn.com/ARKNIGHTS/Operators/Perlica.png",
+    "characterImage": null,
     "characterName": "Perlica"
   },
   {
@@ -261,15 +261,15 @@
       "fallback": [
         {
           "label": "Rapid",
-          "value": "1800"
+          "value": "1982"
         },
         {
           "label": "Blitz",
-          "value": "1700"
+          "value": "1843"
         },
         {
           "label": "Bullet",
-          "value": "2100"
+          "value": "1968"
         }
       ]
     },
@@ -297,66 +297,6 @@
         }
       ]
     },
-    "characterImage": null
-  },
-  {
-    "id": "portfolio-v2",
-    "title": "Portfolio v2 (This Site)",
-    "description": "Full-stack portfolio with a React front end, an Express API for live game stats and a Three.js hero.",
-    "category": "Projects",
-    "subcategory": "Full Stack",
-    "techStack": [
-      "React",
-      "Vite",
-      "Tailwind CSS",
-      "Framer Motion",
-      "Three.js",
-      "Express"
-    ],
-    "repoUrl": null,
-    "liveUrl": "https://tfxnexus.vercel.app",
-    "imageUrl": "/art/portfolio-v2.svg",
-    "bgImage": null,
-    "themeColor": "#8B5CF6",
-    "stats": null,
-    "characterImage": null,
-    "private": true
-  },
-  {
-    "id": "personal-discord-bot",
-    "title": "Personal Discord Bot",
-    "description": "A Discord bot built with Node.js and Discord.js to manage server tasks.",
-    "category": "Projects",
-    "subcategory": "Full Stack",
-    "techStack": [
-      "Node.js",
-      "Discord.js"
-    ],
-    "repoUrl": null,
-    "liveUrl": null,
-    "imageUrl": "/art/personal-discord-bot.svg",
-    "bgImage": null,
-    "themeColor": "#8B5CF6",
-    "stats": null,
-    "characterImage": null,
-    "private": true
-  },
-  {
-    "id": "sql-database",
-    "title": "SQL backend project",
-    "description": "Backend database built with a friend: tables, views and a connection to a frontend.",
-    "category": "Projects",
-    "subcategory": "Backend",
-    "techStack": [
-      "SQL",
-      "Java"
-    ],
-    "repoUrl": null,
-    "liveUrl": null,
-    "imageUrl": "/art/sql-database.svg",
-    "bgImage": null,
-    "themeColor": "#06B6D4",
-    "stats": null,
     "characterImage": null
   },
   {
@@ -414,6 +354,123 @@
     "themeColor": "#3FA66B",
     "stats": null,
     "characterImage": null
+  },
+  {
+    "id": "pet-clinic",
+    "title": "Pet Clinic release testing",
+    "description": "Team of 5 acting as an independent test consultancy: automated tests, load tests and a release recommendation.",
+    "category": "Projects",
+    "subcategory": "Testing",
+    "techStack": [
+      "Java",
+      "Selenium",
+      "Katalon",
+      "JMeter",
+      "Jira"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": "/art/pet-clinic.svg",
+    "bgImage": null,
+    "themeColor": "#10B981",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "rmit-store-pipeline",
+    "title": "RMIT Store CI/CD pipeline",
+    "description": "4-week group hackathon: an automated build, test and deploy pipeline for a Django and Vue store.",
+    "category": "Projects",
+    "subcategory": "DevOps",
+    "techStack": [
+      "Jenkins",
+      "Docker",
+      "Ansible",
+      "CloudFormation"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": "/art/ci-pipeline.svg",
+    "bgImage": null,
+    "themeColor": "#3B82F6",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "portfolio-v2",
+    "title": "Portfolio v2 (This Site)",
+    "description": "Full-stack portfolio with a React front end, an Express API for live game stats and a Three.js hero.",
+    "category": "Projects",
+    "subcategory": "Full Stack",
+    "techStack": [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Three.js",
+      "Express"
+    ],
+    "repoUrl": "https://github.com/TfxNexus/Tfxnexus",
+    "liveUrl": "https://tfxnexus.vercel.app",
+    "imageUrl": "/art/portfolio-v2.svg",
+    "bgImage": null,
+    "themeColor": "#8B5CF6",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "rentxe",
+    "title": "RentXe",
+    "description": "Team software engineering project delivered in milestones, with documentation kept in the repository.",
+    "category": "Projects",
+    "subcategory": "Full Stack",
+    "techStack": [
+      "GitHub"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": "/art/rentxe.svg",
+    "bgImage": null,
+    "themeColor": "#F59E0B",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "sql-database",
+    "title": "SQL backend project",
+    "description": "Backend database built with a friend: tables, views and a connection to a frontend.",
+    "category": "Projects",
+    "subcategory": "Backend",
+    "techStack": [
+      "SQL",
+      "Java"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": "/art/sql-database.svg",
+    "bgImage": null,
+    "themeColor": "#06B6D4",
+    "stats": null,
+    "characterImage": null
+  },
+  {
+    "id": "personal-discord-bot",
+    "title": "Personal Discord Bot",
+    "description": "A Discord bot built with Node.js and Discord.js to manage server tasks.",
+    "category": "Projects",
+    "subcategory": "Full Stack",
+    "techStack": [
+      "Node.js",
+      "Discord.js"
+    ],
+    "repoUrl": null,
+    "liveUrl": null,
+    "imageUrl": "/art/personal-discord-bot.svg",
+    "bgImage": null,
+    "themeColor": "#8B5CF6",
+    "stats": null,
+    "characterImage": null,
+    "private": true
   },
   {
     "id": "static-portfolio",

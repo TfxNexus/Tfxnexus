@@ -19,7 +19,7 @@ const SUBCATEGORIES = {
   Hobbies: ['All'],
   Projects: ['All'],
 }
-const PAGE_SIZE = 6
+const PAGE_SIZE = 12
 
 function groupByCategory(projects) {
   return CATEGORY_ORDER.reduce((acc, cat) => {
@@ -38,7 +38,9 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
 
   const [tech, setTech] = useState('')
   const inPage = projects.filter(p => categories.includes(p.category))
-  const techs = [...new Set(inPage.flatMap(p => p.techStack ?? []))].sort()
+  // Only technologies shared by two or more projects, so the filter stays short.
+  const allTech = inPage.flatMap(p => p.techStack ?? [])
+  const techs = [...new Set(allTech.filter((name, i) => allTech.indexOf(name) !== i))].sort()
   const grouped = groupByCategory(inPage.filter(p => !tech || p.techStack?.includes(tech)))
 
   return (

@@ -26,7 +26,7 @@ export function BlogPostPage() {
 
   const vi = lang === 'vi' ? post?.vi : null
   if (!post) return <NotFoundPage />
-  if (loaded.slug !== post.slug) return <LoadingSpinner />
+  if (loaded.slug !== post.slug) return <div className="min-h-screen"><LoadingSpinner /></div>
 
   return (
     <AnimatedPage>

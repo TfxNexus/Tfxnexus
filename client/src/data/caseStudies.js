@@ -14,7 +14,7 @@ export const caseStudies = [
       { src: '/screenshots/knightfall/game.webp', alt: 'Knightfall board after three moves each, with the move list and opening name', caption: 'A game in progress against the Club level' },
     ],
     title: 'Knightfall: a chess app built from scratch',
-    context: 'Solo project, playable on this site',
+    context: 'Solo project, playable in the browser',
     summary:
       'A chess.com style web app with its own rules engine, computer opponent and piece artwork. The only runtime dependencies are React and React DOM.',
     highlights: [
@@ -32,6 +32,7 @@ export const caseStudies = [
   },
   {
     id: 'pet-clinic',
+    projectId: 'pet-clinic',
     problem:
       'The Pet Clinic Release 2.0 candidate needed an independent verdict on whether it was ready to ship.',
     solution:
@@ -53,6 +54,7 @@ export const caseStudies = [
   },
   {
     id: 'rmit-store-pipeline',
+    projectId: 'rmit-store-pipeline',
     problem:
       'A Django and Vue e-commerce app needed an automated way to build, test and deploy it, delivered in a 4-week group DevOps hackathon.',
     solution:
@@ -74,6 +76,7 @@ export const caseStudies = [
   },
   {
     id: 'rentxe',
+    projectId: 'rentxe',
     problem:
       'A team software engineering project had to be delivered in milestones, with its documentation and AI usage disclosure kept in the repository.',
     solution:

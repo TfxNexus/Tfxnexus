@@ -1,3 +1,5 @@
+import history from '../data/history.json'
+
 const num = n => (n == null ? null : Number(n).toLocaleString())
 const fmtK = n => (n >= 1000 ? `${(n / 1000).toFixed(1)}K` : n)
 
@@ -25,3 +27,11 @@ export const ROWS = {
 // Drops empty values so a half-working API never renders "undefined" or "NaN".
 export const cleanRows = rows =>
   rows.filter(([, v]) => v != null && v !== '' && !Number.isNaN(v))
+
+// Shown while the API sleeps: the newest daily snapshot, on top of any hand-written fallback.
+export function savedRows(stats, days = history) {
+  const latest = days.filter(day => day[stats.type]).at(-1)?.[stats.type]
+  const rows = new Map((stats.fallback ?? []).map(r => [r.label, r.value]))
+  for (const [label, value] of latest ? cleanRows(ROWS[stats.type]?.(latest) ?? []) : []) rows.set(label, value)
+  return [...rows]
+}

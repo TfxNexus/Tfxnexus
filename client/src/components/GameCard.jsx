@@ -3,7 +3,7 @@ import { Gamepad2 } from 'lucide-react'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { TiltCard } from './TiltCard'
-import { ROWS, cleanRows } from '../lib/statRows'
+import { ROWS, cleanRows, savedRows } from '../lib/statRows'
 import { useLanguage } from '../i18n/context'
 
 function Badge({ state }) {
@@ -29,7 +29,7 @@ function LiveBlock({ stats, url }) {
   const { t } = useLanguage()
   const { data, loading, error } = useFetch(`${API_BASE}/api/stats/${stats.type}`)
   const fresh = !error && data ? cleanRows(ROWS[stats.type]?.(data) ?? []) : []
-  const saved = (stats.fallback ?? []).map(r => [r.label, r.value])
+  const saved = savedRows(stats)
   const rows = fresh.length ? fresh : saved
   const state = fresh.length ? 'Live' : loading ? 'Updating' : 'Saved'
 

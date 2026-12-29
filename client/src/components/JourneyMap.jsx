@@ -31,7 +31,7 @@ export function JourneyMap() {
           <g key={id} onClick={() => setCity(id)} style={{ cursor: 'pointer' }}>
             <circle cx={x} cy={y} r={city === id ? 20 : 14} fill="#f472b6" opacity="0.2" />
             <circle cx={x} cy={y} r="7" fill={city === id ? '#f472b6' : '#22d3ee'} />
-            <text x={x} y={y + 38} textAnchor="middle" fontSize="15" fontWeight="700" style={{ fill: 'var(--text-primary)' }}>{t(`journey.${id}`)}</text>
+            <text x={Math.min(x, 530)} y={y + 38} textAnchor="middle" fontSize="15" fontWeight="700" style={{ fill: 'var(--text-primary)' }}>{t(`journey.${id}`)}</text>
           </g>
         ))}
       </svg>

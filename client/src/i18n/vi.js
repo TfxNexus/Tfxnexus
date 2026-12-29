@@ -27,6 +27,7 @@ export default {
   'profile.tagline': 'Lập trình viên Web & Game tương lai',
   'profile.bio': 'Mình là Johnny, sinh viên RMIT chuyên làm ứng dụng web và game, chủ yếu với React, Node và SQL. Mình đang tìm một vị trí thực tập.',
 
+  'home.goTo': 'Đến phần {label}', 'home.gallery': 'Những thế giới của mình',
   'home.sec.intro': 'Giới thiệu', 'home.sec.facts': 'Thông tin nhanh', 'home.sec.origin': 'Câu chuyện của mình', 'home.sec.developer': 'Mình là ai',
   'home.sec.rmit': 'Học bổng', 'home.sec.gaming': 'Ngoài code', 'home.sec.next': 'Tiếp theo',
   'home.viewProjects': 'Xem dự án', 'home.viewResume': 'Xem CV', 'home.getInTouch': 'Liên hệ', 'home.history': 'Hành trình của mình',
@@ -58,8 +59,8 @@ export default {
   'about.group.frontend': 'Frontend', 'about.group.backend': 'Backend và dữ liệu', 'about.group.tools': 'Công cụ',
   'about.group.testing': 'Kiểm thử và DevOps (bài tập môn học)',
 
-  'projects.label': 'Dự án và game', 'projects.title': 'Những gì mình làm và chơi',
-  'projects.intro': 'Game mình chơi, sở thích và những thứ mình đã xây dựng.',
+  'projects.label': 'Dự án', 'projects.title': 'Những gì mình làm',
+  'projects.intro': 'Game, ứng dụng web và các dự án nhóm mình đã làm.',
   'projects.cat.Projects': 'Dự án', 'projects.cat.Games': 'Game', 'projects.cat.Hobbies': 'Sở thích',
   'projects.sub.All': 'Tất cả', 'projects.sub.Rhythm': 'Nhịp điệu', 'projects.sub.Shooter': 'Bắn súng', 'projects.sub.Minecraft': 'Minecraft',
   'projects.sub.RPG': 'RPG', 'projects.sub.Strategy': 'Chiến thuật',

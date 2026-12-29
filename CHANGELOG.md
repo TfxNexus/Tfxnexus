@@ -2,6 +2,17 @@
 
 History before these docs were added is in `git log`.
 
+## 2026-12-29
+
+- Knightfall is on the resume (page and PDF); the web resume shows the scholarship.
+- Projects page lists the three team projects, leads with the strongest work and has a shorter technology filter.
+- Saved stats come from the newest daily snapshot instead of old hand-written numbers; README numbers refreshed.
+- Link previews show each page's own title and image.
+- Home gallery: Knightfall image fixed, and every tile opens the matching page.
+- Fixed the cut-off map label, an untranslated home page label and the layout jump while pages load.
+- Hashed build files are cached for a year; fonts load earlier.
+- Removed the old chess copy, the GitHub Pages workflow and character images that never loaded.
+
 ## 2026-12-25
 
 - The Playwright and Lighthouse workflow can be started by hand.

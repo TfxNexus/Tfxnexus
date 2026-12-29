@@ -3,7 +3,7 @@
 <a href="https://tfxnexus.vercel.app"><img src=".github/assets/banner.svg" alt="Johnny Tran (TfxNexus), web and games developer" width="100%"></a>
 
 [![Portfolio](https://img.shields.io/badge/ENTER_THE_PORTFOLIO-8B5CF6?style=for-the-badge&logo=vercel&logoColor=white)](https://tfxnexus.vercel.app)
-[![Chess](https://img.shields.io/badge/PLAY_MY_CHESS_APP-81B64C?style=for-the-badge&logo=lichess&logoColor=white)](https://tfxnexus.vercel.app/chess)
+[![Chess](https://img.shields.io/badge/PLAY_MY_CHESS_APP-81B64C?style=for-the-badge&logo=lichess&logoColor=white)](https://knightfall-chess-eight.vercel.app)
 [![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@TfxNexusOsu)
 [![osu!](https://img.shields.io/badge/osu!-FF66AA?style=for-the-badge&logo=osu&logoColor=white)](https://osu.ppy.sh/users/Tfx%20Nexus)
 [![Chess.com](https://img.shields.io/badge/Chess.com-769656?style=for-the-badge&logo=chessdotcom&logoColor=white)](https://chess.com/member/Tfx_Nexus)
@@ -34,11 +34,11 @@ status:      Looking for an internship
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://tfxnexus.vercel.app/chess"><img src="client/public/art/chess.svg" alt="Knightfall Chess" width="100%"></a>
+<a href="https://knightfall-chess-eight.vercel.app"><img src="client/public/art/chess.svg" alt="Knightfall Chess" width="100%"></a>
 <h3>♞ Knightfall Chess</h3>
 A chess app with a rules engine, AI and piece art <b>written from scratch</b>. Alpha-beta search in a Web Worker, five difficulty levels, clocks, analysis board, and move generation verified with perft tests.
 <br><br>
-<a href="https://tfxnexus.vercel.app/chess"><b>▶ Play</b></a> • <a href="https://github.com/TfxNexus/knightfall-chess">Source</a> • <a href="https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft">Devlog</a>
+<a href="https://knightfall-chess-eight.vercel.app"><b>▶ Play</b></a> • <a href="https://github.com/TfxNexus/knightfall-chess">Source</a> • <a href="https://tfxnexus.vercel.app/blog/how-i-validated-my-chess-engine-with-perft">Devlog</a>
 </td>
 <td width="50%" valign="top">
 <a href="https://tfxnexus.vercel.app"><img src="client/public/art/portfolio-v2.svg" alt="Portfolio v2" width="100%"></a>
@@ -98,17 +98,17 @@ Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd
 
 ### 🎵 osu! (main game since 2018)
 
-![Global](https://img.shields.io/badge/GLOBAL-%233%2C022-FF66AA?style=for-the-badge)
-![Country](https://img.shields.io/badge/VIETNAM-%2331-FF66AA?style=for-the-badge)
-![PP](https://img.shields.io/badge/PP-11%2C808-FF66AA?style=for-the-badge)
+![Global](https://img.shields.io/badge/GLOBAL-%233%2C922-FF66AA?style=for-the-badge)
+![Country](https://img.shields.io/badge/VIETNAM-%2342-FF66AA?style=for-the-badge)
+![PP](https://img.shields.io/badge/PP-11%2C352-FF66AA?style=for-the-badge)
 ![Accuracy](https://img.shields.io/badge/ACC-99.12%25-FF66AA?style=for-the-badge)
 ![Peak](https://img.shields.io/badge/PEAK-%232%2C600-FF66AA?style=for-the-badge)
 
 ### ♟️ Chess.com
 
-![Bullet](https://img.shields.io/badge/BULLET-2100-769656?style=for-the-badge)
-![Rapid](https://img.shields.io/badge/RAPID-1800-769656?style=for-the-badge)
-![Blitz](https://img.shields.io/badge/BLITZ-1700-769656?style=for-the-badge)
+![Bullet](https://img.shields.io/badge/BULLET-1968-769656?style=for-the-badge)
+![Rapid](https://img.shields.io/badge/RAPID-1982-769656?style=for-the-badge)
+![Blitz](https://img.shields.io/badge/BLITZ-1843-769656?style=for-the-badge)
 
 | 🔫 [Fortnite](https://fortnitetracker.com/profile/all/Tfx%20Nexus%20YT) | ⛏️ MCSR Ranked | 📺 YouTube |
 | :---: | :---: | :---: |

@@ -5,6 +5,7 @@ const PAGES = [
   ['/about', /./],
   ['/projects', /./],
   ['/projects/knightfall-chess', /Knightfall/],
+  ['/games', /TfxNexus/],
   ['/resume', /./],
   ['/history', /./],
   ['/blog', /./],
@@ -42,6 +43,13 @@ test('each route sets its own title, canonical link and social image', async ({ 
   await expect(page).toHaveTitle(/Projects/)
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://tfxnexus.vercel.app/projects')
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', /\/og\/projects\.png$/)
+})
+
+test('link previews get page metadata without JavaScript', async ({ request }) => {
+  const html = await (await request.get('/projects/deepforge')).text()
+  expect(html).toContain('<title>Deepforge: an idle mining game | Johnny Tran</title>')
+  expect(html).toContain('https://tfxnexus.vercel.app/og/project-deepforge.png')
+  expect((await request.get('/assets/missing.js')).status()).toBe(404)
 })
 
 test('sitemap, feed and resume PDF are served with the right types', async ({ request }) => {

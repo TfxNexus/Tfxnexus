@@ -16,7 +16,8 @@ if (!existsSync(join(dist, 'index.html'))) {
 }
 
 const config = JSON.parse(readFileSync(join(client, 'vercel.json'), 'utf8'))
-const headers = Object.fromEntries(config.headers.flatMap(h => h.headers).map(h => [h.key, h.value]))
+const matches = (source, path) => new RegExp(`^${source}$`).test(path)
+const headersFor = path => Object.fromEntries(config.headers.filter(h => matches(h.source, path)).flatMap(h => h.headers).map(h => [h.key, h.value]))
 
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -30,11 +31,14 @@ function resolveFile(pathname) {
   const target = normalize(join(dist, decodeURIComponent(pathname)))
   if (target !== dist && !target.startsWith(dist + sep)) return null
   if (existsSync(target) && statSync(target).isFile()) return target
-  return null
+  // Pages written by scripts/prerender-meta.mjs.
+  const page = join(target, 'index.html')
+  return existsSync(page) ? page : null
 }
 
 createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost')
+  const headers = headersFor(pathname)
   // Vercel serves /_vercel/* (Web Analytics) itself. Locally it does not exist, so answer 404
   // rather than letting the SPA rewrite return HTML for a script request.
   if (pathname.startsWith('/_vercel/')) {
@@ -42,7 +46,11 @@ createServer((req, res) => {
     return res.end()
   }
   // Files on disk win, everything else rewrites to index.html, like vercel.json does.
-  const file = resolveFile(pathname) || join(dist, 'index.html')
+  const file = resolveFile(pathname) || (config.rewrites.some(r => matches(r.source, pathname)) ? join(dist, 'index.html') : null)
+  if (!file) {
+    res.writeHead(404, headers)
+    return res.end()
+  }
   res.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' })
   if (req.method === 'HEAD') return res.end()
   createReadStream(file).pipe(res)

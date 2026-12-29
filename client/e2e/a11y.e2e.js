@@ -3,10 +3,9 @@ import { createRequire } from 'node:module'
 import { test, expect } from './helpers.js'
 
 // Real-browser axe run, including color contrast, which jsdom cannot check.
-// /chess is left out here: it is finished code that this suite must not force changes to.
 const axeSource = readFileSync(createRequire(import.meta.url).resolve('axe-core/axe.min.js'), 'utf8')
 
-const PATHS = ['/', '/about', '/projects', '/projects/knightfall-chess', '/resume', '/history', '/blog', '/contact']
+const PATHS = ['/', '/about', '/projects', '/projects/knightfall-chess', '/games', '/resume', '/history', '/blog', '/contact']
 
 for (const scheme of ['light', 'dark']) {
   for (const path of PATHS) {

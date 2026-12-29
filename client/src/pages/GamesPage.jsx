@@ -2,7 +2,7 @@ import { useState } from 'react'
 import projects from '../data/projects.json'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
-import { ROWS, cleanRows } from '../lib/statRows'
+import { ROWS, cleanRows, savedRows } from '../lib/statRows'
 import { useLanguage } from '../i18n/context'
 import { StatGraphs } from '../components/StatGraphs'
 import './games.css'
@@ -17,7 +17,7 @@ function useStats({ stats }) {
   if (!stats.live) return { rows: [[stats.label, stats.value]] }
   const fresh = !error && data ? cleanRows(ROWS[stats.type]?.(data) ?? []) : []
   if (fresh.length) return { rows: fresh, state: 'live' }
-  return { rows: (stats.fallback ?? []).map(r => [r.label, r.value]), state: loading ? 'loading' : 'saved' }
+  return { rows: savedRows(stats), state: loading ? 'loading' : 'saved' }
 }
 
 // Picks named stats from one game, with a dash while a value is missing.

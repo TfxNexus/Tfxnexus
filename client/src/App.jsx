@@ -47,7 +47,7 @@ export default function App() {
           {!hideSidebars && <LeftSidebar />}
           <main id="main-content" tabIndex={-1} className="flex-1 min-w-0 focus:outline-none">
             <ErrorBoundary key={pathname}>
-              <Suspense fallback={<LoadingSpinner />}>
+              <Suspense fallback={<div className="min-h-screen"><LoadingSpinner /></div>}>
                 <Routes>
                   <Route path="/" element={<HomePage />} />
                   <Route path="/about" element={<AboutPage />} />

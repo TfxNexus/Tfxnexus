@@ -29,6 +29,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 - **Consequences:** Counts reset on restart.
 
 ## D-007: Chess is the live Knightfall app in a frame
+*Superseded by D-009.*
 - **Decision:** `/chess` is an iframe of the deployed Knightfall app. The old copy in `client/src/chess/` is removed.
 - **Consequences:** Updates arrive with each Knightfall deploy. The CSP lists its origin in `frame-src`. Games and settings saved by the old copy are not visible in the framed app.
 
@@ -36,3 +37,16 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 - **Decision:** A scheduled GitHub Action snapshots stats into JSON; graphs are hand-built SVG.
 - **Source:** The job reads the deployed `/api/stats/*`, so it needs no keys.
 - **Consequences:** No database or new library. History starts when the job starts, and adds a commit per run.
+
+
+## D-009: Knightfall is linked, not embedded
+- **Decision:** `/chess` redirects to the Knightfall project page, which links to the standalone app. The old copy in `client/src/chess/` is deleted.
+- **Consequences:** Only `client/src/engine/` (used by the perft lab) is kept here, with the six-position perft tests.
+
+## D-010: Page metadata written at build time
+- **Decision:** A small build script writes per-route HTML instead of adding server rendering.
+- **Consequences:** Link previews work without JavaScript. Page content is still rendered in the browser.
+
+## D-011: Vercel is the only host for the client
+- **Decision:** `deploy.yml` (GitHub Pages) is removed. Its copy could not load its scripts.
+- **Consequences:** The old `gh-pages` copy stays online until Pages is turned off in the repository settings.

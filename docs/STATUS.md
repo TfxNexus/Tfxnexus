@@ -1,20 +1,22 @@
 # Status
 
-_Last reviewed: 2026-12-25._
+_Last reviewed: 2026-12-29._
 
 ## Verified
-- Client (2026-12-25): lint clean, 21 test files and 124 tests passed, build succeeds.
-- Server (2026-12-25): 5 test files and 27 tests passed.
-- Playwright (2026-12-25): all 82 tests passed (desktop and mobile), using a sandbox Chromium build rather than Playwright's bundled one.
-- Lighthouse, the live services and the new project links were **not** checked.
+- Client (2026-12-29): lint clean, 20 test files and 111 tests passed, build succeeds.
+- Server (2026-12-29): 5 test files and 27 tests passed.
+- Playwright (2026-12-29): all 90 tests passed (desktop and mobile).
+- Lighthouse was **not** run. The new caching, rewrite and link previews are checked locally, not yet on Vercel.
 
 ## Known issues
 1. Build warns about chunks over 500 kB.
 2. The two `projects.json` copies differ.
 3. `.kiro/` and `.vscode/` are ignored but present in the repo.
+4. Project descriptions and case studies are English only.
+5. The old GitHub Pages copy stays online until Pages is turned off in the repository settings.
 
 ## Next up (proposed, owner to confirm)
-Left in R1: decide on `deploy.yml`, `.kiro/` and `.vscode/`, then reduce the large chunks.
+Left in R1: decide on `.kiro/` and `.vscode/`, then reduce the large chunks.
 
 ## Session log
 
@@ -28,3 +30,4 @@ Left in R1: decide on `deploy.yml`, `.kiro/` and `.vscode/`, then reduce the lar
 | 2026-12-25 | Clash endpoints now report why they fail. Live result not yet checked. |
 | 2026-12-25 | Playwright suite passes; it can now be run by hand on GitHub. |
 | 2026-12-25 | Owner confirmed game stats work. Added real screenshots to the Knightfall, Deepforge and Wildlands pages. |
+| 2026-12-29 | Site review: fixed resume, projects list, saved stats, link previews, gallery, caching and docs; removed the old chess copy and `deploy.yml`. |
