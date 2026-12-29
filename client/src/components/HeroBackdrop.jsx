@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from 'react'
 import { isCapableDevice, whenIdle } from '../lib/capability'
 
-// The 3D chunk is about 930 kB, so it is only requested on capable devices, only
+// The 3D chunk is about 930 kB (245 kB compressed), so it is only requested on capable devices, only
 // when the person has not asked for reduced motion, and only once the browser is idle.
 const Scene3D = lazy(() => import('./Scene3D'))
 

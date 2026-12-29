@@ -13,6 +13,7 @@
     "test": "vitest --run",
     "generate:seo": "node scripts/generate-sitemap.mjs",
     "generate:og": "node scripts/generate-og.mjs",
+    "generate:og-home": "node scripts/generate-og-home.mjs",
     "generate:resume": "node scripts/generate-resume.mjs",
     "generate:blog": "node scripts/generate-blog.mjs",
     "test:e2e": "playwright test",

@@ -14,6 +14,10 @@ History before these docs were added is in `git log`.
 - Removed the old chess copy, the GitHub Pages workflow and character images that never loaded.
 - Replaced the generated cover art with real photos and screenshots, credited in the footer; removed the art and its generator script.
 - New look: home page with the three games in the hero, stacking showcases, photo tiles and large ranks; bigger headings, rounded cards and a wider project layout on every page.
+- New 3D home background: a fly-in through rings, then chess pieces, crystals and voxel islands over a rippling chessboard.
+- The home link preview (`og.jpg`) is a photo of the real page.
+- Phones: the achievement pop-up no longer covers the stats, small text is larger, and the menu button tells screen readers if it is open and closes with Escape.
+- Security updates for client and server packages; removed the unused `cheerio` package from the server.
 
 ## 2026-12-25
 

@@ -87,7 +87,7 @@ function Chart({ title, labels: allLabels, series: allSeries, invert, ranges, id
           return (
             <button key={s.name} type="button" aria-pressed={!hidden.includes(s.name)} onClick={() => toggle(s.name)} style={{ '--c': COLORS[n] }}>
               {s.name}: <b>{shown.at(-1)?.toLocaleString() ?? '—'}</b>
-              {change !== null && <small> ({change > 0 ? '+' : ''}{Number(change.toFixed(2)).toLocaleString()})</small>}
+              {change !== null && <small className="gr-note"> ({change > 0 ? '+' : ''}{Number(change.toFixed(2)).toLocaleString()})</small>}
             </button>
           )
         })}

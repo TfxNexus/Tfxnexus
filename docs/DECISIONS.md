@@ -54,3 +54,12 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-012: Openly licensed photos with credits
 - **Decision:** Covers in `client/public/photos/` are my own screenshots and video frames, or Creative Commons photos listed in `client/src/data/photoCredits.json` and shown in the footer.
 - **Consequences:** Official game artwork is not copied. A test fails if a photo has no credit.
+
+## D-013: The home page keeps its 3D scene
+- **Decision:** `client/src/components/Scene3D.jsx` is a full scene (chessboard, game pieces, stars), at the owner's request, using the libraries already installed.
+- **Consequences:** About 245 kB compressed, loaded after the page is ready. Skipped on weak devices, with data saving or reduced motion. Keep bright ripples away from text, because the automatic contrast tests cannot see the canvas.
+- `npm run generate:og-home` photographs the page for `client/public/og.jpg`. Run it after changing the hero.
+
+## D-014: Server test tool and qs override
+- **Decision:** The server uses Vitest 4 like the client, and `overrides` in `server/package.json` lifts `qs` past the vulnerable version Express asks for.
+- **Consequences:** The override can go once Express requires a fixed `qs`.

@@ -10,14 +10,14 @@ import posts from './posts.json' with { type: 'json' }
 
 export const SITE = 'https://tfxnexus.vercel.app'
 export const SITE_NAME = 'Johnny Tran'
-export const DEFAULT_OG_IMAGE = '/og.png'
+export const DEFAULT_OG_IMAGE = '/og.jpg'
 
 export const ROUTES = {
   '/': {
     title: 'Johnny Tran | Web & Games Developer',
     heading: 'Johnny Tran',
     description: 'Johnny Tran is a web and games developer and RMIT University student. React, Node and SQL projects, plus competitive osu!.',
-    ogImage: '/og.png',
+    ogImage: '/og.jpg',
   },
   '/about': {
     title: 'About | Johnny Tran',

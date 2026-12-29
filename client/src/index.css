@@ -232,3 +232,9 @@ html.dark {
 .post-body table { display: block; overflow-x: auto; border-collapse: collapse; }
 .post-body th, .post-body td { border: 1px solid var(--border-hairline); padding: 0.4rem 0.75rem; text-align: left; }
 .post-body hr { border: 0; border-top: 1px solid var(--border-hairline); }
+
+/* On phones the achievement pop-up sits under the menu bar, clear of the stats and buttons. */
+@media (max-width: 639px) {
+  .achievement-toast { position: fixed; top: 4.5rem; right: 1rem; padding: 0.35rem 0.75rem; font-size: 0.8125rem; animation: toast-in 0.25s ease-out; }
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(-0.5rem); } }

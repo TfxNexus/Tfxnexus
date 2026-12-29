@@ -41,7 +41,7 @@ export function Achievements() {
   const box = { borderColor: 'var(--border-hairline-strong)', background: 'var(--bg-raised)', color: 'var(--text-primary)' }
   return (
     <div className="fixed bottom-4 left-4 z-40 flex flex-col items-start gap-2">
-      <p role="status" className={toast ? 'border rounded-xl px-4 py-2 text-sm shadow-lg' : 'sr-only'} style={box}>
+      <p role="status" className={toast ? 'achievement-toast border rounded-xl px-4 py-2 text-sm shadow-lg' : 'sr-only'} style={box}>
         {toast && <>🏆 {t(`achievement.${toast}`)}</>}
       </p>
       {open && (
@@ -51,8 +51,8 @@ export function Achievements() {
           ))}
         </ul>
       )}
-      <button type="button" aria-expanded={open} aria-label={`${owned.length}/${ACHIEVEMENTS.length} ${t('achievement.title')}`} onClick={() => setOpen(o => !o)} className="flex items-center gap-2 border rounded-full px-3 py-2 text-xs shadow-lg" style={box}>
-        <Trophy size={14} /> {owned.length}/{ACHIEVEMENTS.length}
+      <button type="button" aria-expanded={open} aria-label={`${owned.length}/${ACHIEVEMENTS.length} ${t('achievement.title')}`} onClick={() => setOpen(o => !o)} className="flex items-center gap-2 border rounded-full p-3 sm:px-3 sm:py-2 text-xs shadow-lg" style={box}>
+        <Trophy size={16} aria-hidden="true" /> <span className="hidden sm:inline">{owned.length}/{ACHIEVEMENTS.length}</span>
       </button>
     </div>
   )

@@ -5,6 +5,15 @@ import { DEFAULT_OG_IMAGE, NOT_FOUND, SITE, allRoutes, resolveRoute } from './si
 
 const publicPath = rel => fileURLToPath(new URL(`../../public${rel}`, import.meta.url))
 
+// Width and height from the file header. Throws if it is neither a PNG nor a JPEG.
+function imageSize(buf) {
+  if (buf.subarray(1, 4).toString('ascii') === 'PNG') return [buf.readUInt32BE(16), buf.readUInt32BE(20)]
+  if (buf.readUInt16BE(0) !== 0xffd8) throw new Error('not a PNG or JPEG')
+  let i = 2
+  while (![0xffc0, 0xffc2].includes(buf.readUInt16BE(i))) i += 2 + buf.readUInt16BE(i + 2)
+  return [buf.readUInt16BE(i + 7), buf.readUInt16BE(i + 5)]
+}
+
 describe('siteMeta', () => {
   it('gives every route a title, heading, description and social image', () => {
     for (const [path, route] of Object.entries(allRoutes())) {
@@ -12,18 +21,15 @@ describe('siteMeta', () => {
       expect(route.title.length, `${path} title`).toBeLessThanOrEqual(70)
       expect(route.heading, `${path} heading`).toBeTruthy()
       expect(route.description.length, `${path} description`).toBeLessThanOrEqual(170)
-      expect(route.ogImage, `${path} ogImage`).toMatch(/^\/.+\.png$/)
+      expect(route.ogImage, `${path} ogImage`).toMatch(/^\/.+\.(png|jpg)$/)
     }
   })
 
-  it('has a 1200x630 PNG on disk for every route image', () => {
+  it('has a 1200x630 image on disk for every route image', () => {
     for (const [path, route] of Object.entries(allRoutes())) {
       const file = publicPath(route.ogImage)
       expect(existsSync(file), `${path}: missing ${route.ogImage}, run npm run generate:og`).toBe(true)
-      const png = readFileSync(file)
-      expect(png.subarray(1, 4).toString('ascii')).toBe('PNG')
-      expect(png.readUInt32BE(16), `${route.ogImage} width`).toBe(1200)
-      expect(png.readUInt32BE(20), `${route.ogImage} height`).toBe(630)
+      expect(imageSize(readFileSync(file)), route.ogImage).toEqual([1200, 630])
     }
   })
 

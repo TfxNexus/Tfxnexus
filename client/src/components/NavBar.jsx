@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import { DarkModeToggle } from './DarkModeToggle'
@@ -24,6 +24,13 @@ function navLinkClass({ isActive }) {
 export function NavBar() {
   const { t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
+  // Escape closes the phone menu
+  useEffect(() => {
+    if (!menuOpen) return undefined
+    const onKey = e => { if (e.key === 'Escape') setMenuOpen(false) }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [menuOpen])
   const shortcut = /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘K' : 'Ctrl K'
 
   return (
@@ -78,8 +85,11 @@ export function NavBar() {
           <DarkModeToggle />
           <button
             onClick={() => setMenuOpen(prev => !prev)}
+            type="button"
             aria-label={t('nav.menu')}
-            className="p-2 transition-colors"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            className="p-3 -mr-2 transition-colors"
             style={{ color: 'var(--text-muted)' }}
           >
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -90,6 +100,7 @@ export function NavBar() {
       {/* Mobile dropdown */}
       {menuOpen && (
         <div
+          id="mobile-menu"
           className="lg:hidden border-t pb-2 font-mono-label text-xs"
           style={{ borderColor: 'var(--border-hairline)', background: 'var(--bg)' }}
         >

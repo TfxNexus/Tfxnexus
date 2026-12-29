@@ -1,7 +1,7 @@
 // Renders one 1200x630 social image per route into public/og/.
 // Run with `npm run generate:og` after adding or renaming a route, then commit
 // the PNGs. It is not part of the build, so deploys never need this tool.
-// The home page keeps the hand-made public/og.png.
+// The home page has its own photo: see generate-og-home.mjs.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'

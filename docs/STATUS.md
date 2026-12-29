@@ -33,3 +33,4 @@ Left in R1: decide on `.kiro/` and `.vscode/`, then reduce the large chunks.
 | 2026-12-29 | Site review: fixed resume, projects list, saved stats, link previews, gallery, caching and docs; removed the old chess copy and `deploy.yml`. |
 | 2026-12-29 | Replaced generated cover art with real, credited photos. |
 | 2026-12-29 | Visual redesign of the home page and shared styles (`client/src/pages/home.css`, `.page-title` and `.btn` in `index.css`). |
+| 2026-12-29 | New 3D home scene, home link preview, phone fixes and package security updates. |

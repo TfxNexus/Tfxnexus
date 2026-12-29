@@ -25,15 +25,15 @@
 .gp-art img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
 .gp-wide .gp-art img{object-position:center 85%}
 .gp-art .gp-char{position:absolute;right:.75rem;bottom:.5rem;width:auto;height:5rem;object-fit:contain}
-.gp-tag{position:absolute;left:.75rem;top:.75rem;padding:.15rem .65rem;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:.7rem}
+.gp-tag{position:absolute;left:.75rem;top:.75rem;padding:.15rem .65rem;border-radius:99px;background:rgba(0,0,0,.65);color:#fff;font-size:.78rem}
 .gp-body{flex:1;display:flex;flex-direction:column;gap:.6rem;padding:1.1rem 1.25rem}
 .gp-body h2{font-size:1.2rem;font-weight:700}
 .gp-body h2 a::after{content:"";position:absolute;inset:0}
 .gp-body h2 i{font-style:normal;color:var(--c);margin-left:.4rem}
 .gp-body p{font-size:.85rem;color:var(--text-secondary)}
 .gp-body dl{display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;margin-top:auto;padding-top:.85rem;border-top:1px solid var(--border-hairline)}
-.gp-body dt{font-size:.7rem;color:var(--text-muted)}
+.gp-body dt{font-size:.78rem;color:var(--text-muted)}
 .gp-body dd{font-size:1.15rem;font-weight:700;font-variant-numeric:tabular-nums}
-.gp-state{font-size:.7rem;color:var(--text-muted)}
+.gp-state{font-size:.78rem;color:var(--text-muted)}
 .gp-state.live::before{content:"● ";color:#22c55e}
 @media(prefers-reduced-motion:reduce){.gp-card{transition:none}.gp-card:hover{transform:none}}
