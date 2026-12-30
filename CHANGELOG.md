@@ -4,6 +4,7 @@ History before these docs were added is in `git log`.
 
 ## 2026-12-30
 
+- Deleted the broken GitHub Pages copy and its `gh-pages` branch, which caused failed Vercel previews.
 - The API moved from Render to its own Vercel project (`tfxnexus-api`).
 - Removed the links to the playable Knightfall and Deepforge sites from the case study, resume and README; they point to the case study or source instead.
 

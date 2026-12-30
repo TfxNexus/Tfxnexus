@@ -13,7 +13,6 @@ _Last reviewed: 2026-12-29._
 2. The two `projects.json` copies differ.
 3. `.kiro/` and `.vscode/` are ignored but present in the repo.
 4. Project descriptions and case studies are English only.
-5. The old GitHub Pages copy stays online until Pages is turned off in the repository settings.
 
 ## Next up (proposed, owner to confirm)
 Left in R1: decide on `.kiro/` and `.vscode/`, then reduce the large chunks.

@@ -49,7 +49,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 
 ## D-011: Vercel is the only host for the client
 - **Decision:** `deploy.yml` (GitHub Pages) is removed. Its copy could not load its scripts.
-- **Consequences:** The old `gh-pages` copy stays online until Pages is turned off in the repository settings.
+- **Consequences:** The old copy and its `gh-pages` branch were deleted on 2026-12-30. Vercel had tried to build that branch and failed each time, because it has no `client/` folder.
 
 ## D-012: Openly licensed photos with credits
 - **Decision:** Covers in `client/public/photos/` are my own screenshots and video frames, or Creative Commons photos listed in `client/src/data/photoCredits.json` and shown in the footer.
