@@ -26,7 +26,8 @@ This file alone is enough for most tasks. Do not read the whole repo. Open only 
 8. Don't add links to the playable games (Knightfall, Deepforge). The owner removed them on purpose.
 9. Commits are by the owner alone: no `Co-Authored-By` or AI credit lines.
 10. Never commit secrets or `.env` files. Never enable `.kiro/hooks/auto-git-push.kiro.hook`.
-11. If code and docs disagree, the code is right. Tell the owner and fix the doc.
+11. Every reply that changes code must end with the `Docs:` line (section 7).
+12. If code and docs disagree, the code is right. Tell the owner and fix the doc.
 
 ## 2. How it works
 
@@ -111,11 +112,20 @@ GitHub runs lint, tests and build on every push. Playwright and Lighthouse run o
 3. Run lint, tests and build, plus `test:e2e` for UI changes. If you can't, give the owner the commands and what to look at.
 4. Update `docs/STATUS.md` if a problem was fixed or found, tick or remove the `docs/ROADMAP.md` item, and add one line to `CHANGELOG.md`. Update this file only if something in it is no longer true.
 5. Commit message: `type(scope): summary`, for example `fix(games): show saved stats when the API is down`.
+6. **Required:** end every reply that changes code with a `Docs:` line, so the owner can see the docs were kept up to date. List each doc you really changed and what changed in it. If none needed a change, say why. Never list a doc you did not change.
+
+```
+Docs: updated docs/STATUS.md (removed issue 3), CHANGELOG.md (added a line)
+Docs: no change needed (fixed a typo in a comment)
+```
+
+A new feature, page, file, command, API route, dependency, setting or fixed bug always needs a doc update, so "no change needed" is wrong for those. If you can't edit files, give the exact doc text to paste and write `Docs: owner to paste ...`.
 
 ## 8. Prompt for a new chat (owner: copy this)
 
 ```
 Read https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/AGENTS.md and follow it.
 Don't read other files until you need them. If you can't open the link, tell me and I'll paste it.
+End every reply that changes code with the "Docs:" line.
 Task: <what I want>
 ```

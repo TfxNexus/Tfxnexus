@@ -42,7 +42,7 @@ A chess app with a rules engine, AI and piece art <b>written from scratch</b>. A
 <td width="50%" valign="top">
 <a href="https://tfxnexus.vercel.app"><img src="client/public/photos/portfolio-v2.webp" alt="Portfolio v2" width="100%"></a>
 <h3>🌌 Portfolio v2 (this repo)</h3>
-Live game stats, a 3D hero, an osu!-style mini-game, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, dark mode, and English + Vietnamese. Tested with Vitest, Playwright and Lighthouse.
+Live game stats, a 3D hero, <kbd>Ctrl</kbd>+<kbd>K</kbd> command palette, dark mode, and English + Vietnamese. Tested with Vitest, Playwright and Lighthouse.
 <br><br>
 <a href="https://tfxnexus.vercel.app"><b>▶ Visit</b></a> • <a href="docs/DEVELOPMENT.md">How it works</a>
 </td>
