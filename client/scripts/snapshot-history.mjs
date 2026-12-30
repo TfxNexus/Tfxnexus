@@ -95,7 +95,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   }
   const info = await repoInfo().catch(e => console.warn(`skipped repo info: ${e.message}`))
   if (info && Object.keys(info).length) writeFileSync(new URL('../src/data/repo-info.json', import.meta.url), `${JSON.stringify(info, null, 2)}\n`)
-  const snapshot = await collect(process.env.API_BASE || 'https://tfxnexus-1.onrender.com')
+  const snapshot = await collect(process.env.API_BASE || 'https://tfxnexus-api.vercel.app')
   if (!Object.keys(snapshot).length) {
     console.error('No source answered; nothing saved.')
     process.exit(1)

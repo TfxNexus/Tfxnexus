@@ -22,7 +22,7 @@ cd client && npm run lighthouse
 ## CI and deploy
 - `ci.yml`: client lint, test, build and server tests on `main` and pull requests.
 - `e2e-lighthouse.yml`: Playwright and Lighthouse on pull requests, or run by hand from the Actions tab.
-- Vercel and Render settings live in their dashboards, not in this repo.
+- Two Vercel projects deploy from this repo: `tfxnexus` (`client/`) and `tfxnexus-api` (`server/`). Their settings live in the Vercel dashboard, not in this repo.
 
 ## Commit messages
 

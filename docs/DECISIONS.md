@@ -5,7 +5,7 @@ Add an entry for every meaningful choice. Don't delete entries; mark them *Super
 D-001 onward were **reconstructed from the code and README** on 2026-12-22. The choices are real, but the stated reasons may be inferred. Owner: correct anything wrong.
 
 ## D-001: Separate client and API
-- **Decision:** Static client on Vercel, Express on Render.
+- **Decision:** Static client on Vercel, Express on Render. *Hosting superseded by D-015.*
 - **Consequences:** Client must tolerate a slow or sleeping API.
 
 ## D-002: JSON files as content
@@ -63,3 +63,7 @@ D-001 onward were **reconstructed from the code and README** on 2026-12-22. The 
 ## D-014: Server test tool and qs override
 - **Decision:** The server uses Vitest 4 like the client, and `overrides` in `server/package.json` lifts `qs` past the vulnerable version Express asks for.
 - **Consequences:** The override can go once Express requires a fixed `qs`.
+
+## D-015: API on Vercel
+- **Decision:** The Express server runs as its own Vercel project, `tfxnexus-api`, instead of on Render. Its free Render hours go to the Discord bot, which has to stay awake.
+- **Consequences:** No code change was needed: Vercel runs the app exported by `server/index.js`. Caches, rate limits and event counts live in memory per instance, so they reset more often and are not shared between instances.

@@ -54,7 +54,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 5. `projects.json` exists twice and the copies **differ**. The site reads the client copy; the server copy only feeds the GitHub activity fallback.
 6. `posts.json`, `postBodies.json` and `rss.xml` are generated from `client/content/posts/`. Don't edit them by hand. `dev` and `build` rewrite them.
 7. `/chess` redirects to `/projects/knightfall-chess`; the game itself lives in the `knightfall-chess` repo. Only the perft lab uses a copy of its engine (`client/src/engine/`).
-8. The API URL comes from `client/src/lib/apiBase.js` only (`tfxnexus-1.onrender.com` unless `VITE_API_URL` is set). Its origin must be in `connect-src` in `client/vercel.json`.
+8. The API URL comes from `client/src/lib/apiBase.js` only (`tfxnexus-api.vercel.app` unless `VITE_API_URL` is set, which it is in the Vercel project settings). Its origin must be in `connect-src` in `client/vercel.json`.
 9. The build writes `dist/<route>/index.html` with each page's metadata (`client/scripts/prerender-meta.mjs`), so link previews work without JavaScript. If you change the meta tags in `client/index.html`, keep every tag that script replaces.
 
 ## 6. How to work on a task

@@ -20,7 +20,7 @@ const allowedOrigins = [
 export function createApp() {
   const app = express()
   app.disable('x-powered-by')
-  // Render sits behind one proxy. Without this every visitor shares the proxy's IP
+  // Vercel sits behind one proxy. Without this every visitor shares the proxy's IP
   // and the rate limiters would count all traffic together.
   app.set('trust proxy', 1)
 
@@ -36,7 +36,7 @@ export function createApp() {
     legacyHeaders: false,
   }))
 
-  // Lets an uptime monitor keep the free Render instance awake.
+  // Uptime check.
   app.get('/health', (req, res) => res.json({ ok: true }))
 
   app.use('/api', (req, res, next) => {
