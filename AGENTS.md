@@ -1,96 +1,121 @@
-# AGENTS.md: Start here (humans and AI assistants)
+# AGENTS.md: project brief for AI assistants
 
-> If you are an AI chatbot or coding assistant: **read this file fully, then follow the read order below before suggesting or writing any code.** These docs let you pick up the project at any point.
+This file alone is enough for most tasks. Do not read the whole repo. Open only the files your task needs (section 3).
 
-## 1. What this project is
+**Project:** portfolio site of Johnny Tran (GitHub `TfxNexus`), an IT student and solo developer. Main audience: internship recruiters. English and Vietnamese. Explain steps to the owner clearly.
+**Live:** https://tfxnexus.vercel.app | **API:** https://tfxnexus-api.vercel.app | **Repo:** https://github.com/TfxNexus/Tfxnexus (branch `main`)
 
-Personal portfolio of Johnny Tran, and the GitHub profile README. React 19 + Vite + Tailwind 4 client, Express API for live stats, contact form and events. English and Vietnamese. Live: https://tfxnexus.vercel.app
+**Read a file by link:** `https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/<path>`. If you can't open links, ask the owner to paste that one file.
 
-- Owner: TfxNexus (Johnny Tran), solo developer and IT student. Explain steps clearly.
-- Repo: https://github.com/TfxNexus/Tfxnexus
-- Raw link to this file: https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/AGENTS.md
-
-## 2. Read order
-
-| # | File | Why |
-|---|------|-----|
-| 1 | `AGENTS.md` | Rules, gotchas, how to work |
-| 2 | `docs/STATUS.md` | What works, known issues, what is next |
-| 3 | `docs/ROADMAP.md` | Milestones R1 to R6, graph ideas and acceptance criteria |
-| 4 | `docs/ARCHITECTURE.md` | How the code works |
-| 5 | `docs/PROJECT_SCOPE.md` | Vision, scope, non-goals |
-| 6 | `docs/DECISIONS.md` | Why things are the way they are |
-| 7 | `docs/WORKFLOW.md` | Setup, testing, git, deploy |
-| 8 | `CHANGELOG.md` | History from the date these docs were added |
-| 9 | `docs/DEVELOPMENT.md` | Quick local setup (linked from the README) |
-
-If the code and these docs disagree, **the code is the truth**. Tell the owner and fix the docs.
-
-## 3. Environment
-
-- Node 22 (matches CI).
-- Client: Vercel. API: Render free tier (sleeps when idle).
-- Two apps with separate lockfiles: `client/` and `server/`.
-
-## 4. Hard rules
-
-- **Don't invent facts** about the owner: no made-up stats, skills, dates or achievements.
-- **Every UI string goes in both** `client/src/i18n/en.js` and `vi.js`.
-- **Keep accessibility and contrast tests passing.**
-- **`README.md` is the public GitHub profile.** Edit with care.
-- **Don't enable** `.kiro/hooks/auto-git-push.kiro.hook`. It commits everything and pushes on each save.
-- **One task at a time.** Finish, test, commit, then start the next.
-- **Make the smallest change** that meets the task. Don't rewrite working code for style.
-- **Don't add dependencies** without asking the owner and recording it in `docs/DECISIONS.md`.
-- **Never claim something works** unless you ran it. Otherwise say it is untested.
-- **Commits are by the owner alone.** No `Co-Authored-By` or other AI credit lines.
-- **Never commit secrets** (tokens, API keys, `.env` files).
-
-## 5. Gotchas
-
-1. Editing the inline script in `client/index.html` requires a new sha256 in `client/vercel.json` (a test checks it).
-2. Any new external origin (API, image, font) must be added to the CSP in `client/vercel.json`, and new API origins to `allowedOrigins` in `server/index.js`.
-3. `resume.json` or `profile.json` changes need `npm run generate:resume`; commit `public/resume.pdf` and `scripts/resume.lock`.
-4. `client/src/data/resume.json` and `server/data/resume.json` must be identical (tested).
-5. `projects.json` exists twice and the copies **differ**. The site reads the client copy; the server copy only feeds the GitHub activity fallback.
-6. `posts.json`, `postBodies.json` and `rss.xml` are generated from `client/content/posts/`. Don't edit them by hand. `dev` and `build` rewrite them.
-7. `/chess` redirects to `/projects/knightfall-chess`; the game itself lives in the `knightfall-chess` repo. Only the perft lab uses a copy of its engine (`client/src/engine/`).
-8. The API URL comes from `client/src/lib/apiBase.js` only (`tfxnexus-api.vercel.app` unless `VITE_API_URL` is set, which it is in the Vercel project settings). Its origin must be in `connect-src` in `client/vercel.json`.
-9. The build writes `dist/<route>/index.html` with each page's metadata (`client/scripts/prerender-meta.mjs`), so link previews work without JavaScript. If you change the meta tags in `client/index.html`, keep every tag that script replaces.
-
-## 6. How to work on a task
-
-1. Read `docs/STATUS.md`, then take the task the owner names or the top item in `docs/ROADMAP.md`.
-2. Say the plan in a few sentences and list the files that will change.
-3. Give complete contents for new files and clear before/after edits for existing ones, with exact paths.
-4. Run the checks in `docs/WORKFLOW.md`, or give the owner the commands and a short manual test list.
-5. Suggest a conventional commit message.
-6. **Handoff (required):** update `docs/STATUS.md` and `CHANGELOG.md`, plus `ARCHITECTURE.md`, `ROADMAP.md` or `DECISIONS.md` if affected.
-
-## 7. Definition of done
-
-- [ ] `npm run lint` and `npm test` pass, and `npm run build` succeeds
-- [ ] English and Vietnamese both updated
-- [ ] Checked in light and dark mode, on a phone width
-- [ ] Site still works if the API is asleep or down
-- [ ] `docs/STATUS.md` and `CHANGELOG.md` updated
-- [ ] Committed with a conventional commit message and pushed
-
-## 8. Quick facts
-
-| Thing | Value |
+| Read only if | File |
 |---|---|
-| Routes | `/`, `/about`, `/projects`, `/projects/:id`, `/games`, `/blog`, `/blog/:slug`, `/contact`, `/resume`, `/history` (`/chess` and `/deepforge` redirect to project pages) |
-| Content | `client/src/data/`, `client/content/posts/` |
-| API rate limit | 60 per minute per IP (contact: 5 per hour) |
-| Languages | `en`, `vi` |
+| You need open problems or the next task | [docs/STATUS.md](https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/docs/STATUS.md), then [docs/ROADMAP.md](https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/docs/ROADMAP.md) |
+| You want to change a past choice | [docs/DECISIONS.md](https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/docs/DECISIONS.md) |
 
-## 9. Starter prompt for a new AI chat
+**Never read (large, generated or outdated):** `.kiro/`, `package-lock.json`, `client/src/data/postBodies.json`, `client/src/engine/`, `client/public/`. `README.md` is the public GitHub profile, not project docs. `CHANGELOG.md` is history only.
+
+## 1. Rules
+
+1. Never invent facts about the owner: stats, skills, dates, achievements.
+2. Every UI string goes in both `client/src/i18n/en.js` and `vi.js` under the same key. Use it with `t('key')`.
+3. Make the smallest change that works. One task at a time. No rewrites for style.
+4. No new dependency without asking the owner. Record it in `docs/DECISIONS.md`.
+5. Never say something works unless you ran it. Otherwise say "untested".
+6. The site must still work when the API is down (saved data is shown instead).
+7. Keep accessibility and contrast tests passing. Support light and dark mode, phone width and reduced motion.
+8. Don't add links to the playable games (Knightfall, Deepforge). The owner removed them on purpose.
+9. Commits are by the owner alone: no `Co-Authored-By` or AI credit lines.
+10. Never commit secrets or `.env` files. Never enable `.kiro/hooks/auto-git-push.kiro.hook`.
+11. If code and docs disagree, the code is right. Tell the owner and fix the doc.
+
+## 2. How it works
+
+- `client/`: React 19, Vite, Tailwind 4, React Router 7, Framer Motion, three.js. JavaScript, no TypeScript. Vercel project `tfxnexus`.
+- `server/`: Express 4 API. Vercel project `tfxnexus-api`. No database: caches, rate limits and event counts are in memory and reset often.
+- `client/` and `server/` have separate lockfiles. Pushing to `main` deploys both. Node 22.
+- Content is JSON and Markdown bundled into the client. Only live game stats, GitHub activity, the contact form and event counts use the API.
+- `.github/workflows/stats-history.yml` saves a stats snapshot to `client/src/data/history.json` every day and commits it. Pull before you push. Graphs and saved stats read that file.
+- After the build, `client/scripts/prerender-meta.mjs` writes one HTML file per route so link previews work. Page content still renders in the browser.
+
+**Routes:** `/`, `/about`, `/projects`, `/projects/:id`, `/games`, `/blog`, `/blog/:slug`, `/contact`, `/resume`, `/history`. `/chess` and `/deepforge` redirect to project pages.
+
+**API:** `GET /health`, `GET /api/stats/{osu,chess,youtube,draftout,mcsr,clashroyale,clashofclans}`, `GET /api/github`, `POST /api/contact` (Resend email), `POST /api/events`, `GET /api/events/summary` (needs token). Limit: 60 per minute per IP; contact: 5 per hour. Env variable names are in `server/.env.example` and the comments at the top of `server/routes/contact.js`, `events.js` and `github.js`.
+
+## 3. Which file to open
+
+Paths are inside `client/src/` unless they start with `server/`, `client/` or `docs/`.
+
+| Task | Files |
+|---|---|
+| Routes, page frame | `App.jsx` |
+| Home page | `pages/HomePage.jsx`, `pages/home.css` |
+| 3D background | `components/Scene3D.jsx` (scene), `components/HeroBackdrop.jsx` (when it loads), `lib/capability.js` |
+| Another page | `pages/<Name>Page.jsx` |
+| Colours, fonts, buttons | `index.css` (CSS variables, light and `.dark`) |
+| Menu, search box, footer | `components/NavBar.jsx`, `CommandPalette.jsx`, `Footer.jsx` |
+| Projects and games list | `data/projects.json`, `components/ProjectCard.jsx`, `GameCard.jsx` |
+| Case studies | `data/caseStudies.js` (`projectId` links it to a project) |
+| Profile, resume | `data/profile.json`, `data/resume.json` |
+| Live stats | `server/routes/stats.js`, `lib/statRows.js`, `hooks/useFetch.js` |
+| Graphs | `components/StatGraphs.jsx`, `components/graphs.css` |
+| GitHub activity | `server/routes/github.js`, `components/GithubActivity.jsx` |
+| Page titles, link previews | `data/siteMeta.js` |
+| Contact form | `pages/ContactPage.jsx`, `lib/contactValidation.js`, `server/routes/contact.js` |
+| Demos on project pages | `components/IslandLab.jsx`, `components/PerftLab.jsx` |
+| Security headers | `client/vercel.json`, `server/index.js` (CORS) |
+| Tests | `*.test.js(x)` beside the code, `client/e2e/` (Playwright, API is faked) |
+
+`en.js`, `vi.js`, `projects.json` and `caseStudies.js` are long. Search for the key or id instead of reading them whole.
+
+## 4. Recipes
+
+- **Text change:** edit the key in `en.js` and `vi.js`.
+- **New project:** add it to `data/projects.json`. If it has a repo, also add it to `server/data/projects.json` (tested). Add a 960x540 cover at `client/public/photos/<id>.webp`, with its source in `data/photoCredits.json` unless it is the owner's own image. A case study is optional.
+- **New post:** add `client/content/posts/<slug>.md` with `title`, `date`, `description` (160 characters max) and `tags`. Vietnamese version: same file name in `posts/vi/`.
+- **New page:** add the route in `App.jsx`, an entry in `ROUTES` in `data/siteMeta.js` and strings in both languages, then run `npm run generate:og`.
+- **Resume or profile:** make the same edit in `client/src/data/` and `server/data/`, run `npm run generate:resume`, and commit `public/resume.pdf` and `scripts/resume.lock`.
+- **Home hero changed:** run `npm run generate:og-home` to refresh `public/og.jpg`.
+- **New graph:** hand-made SVG with a table view, source and last update, and an empty state. Never fill gaps with made-up values.
+
+Run `generate:*` scripts inside `client/`.
+
+## 5. Traps
+
+1. If you edit the inline script in `client/index.html`, update its sha256 in `client/vercel.json` (tested). Keep the meta tags there, because the build script replaces them.
+2. A new outside address (API, image, font) is blocked until it is added to the CSP in `client/vercel.json`. A new site that calls the API must be added to `allowedOrigins` in `server/index.js`.
+3. `data/posts.json`, `data/postBodies.json` and `public/rss.xml` are generated. Edit the Markdown posts instead.
+4. The two `resume.json` files must be identical. The two `projects.json` files may differ: the site reads the client one, the server one only feeds the GitHub fallback.
+5. The local site calls the hosted API unless `client/.env.development.local` has `VITE_API_URL=http://localhost:3001`.
+6. The server does not load `server/.env` by itself. Run `node --env-file=.env index.js` inside `server/`.
+7. Automatic contrast tests can't see the 3D canvas. Keep bright effects away from text and check by eye.
+8. Draftout stats use an undocumented endpoint, so they can break without notice.
+9. `git add` can fail quietly on a wrong path. Check `git status` before each commit.
+
+## 6. Commands
+
+```bash
+npm install && npm ci --prefix client && npm ci --prefix server   # first time
+npm run dev      # site :5173, API :3001
+npm run lint
+npm test         # client and server
+npm run build
+cd client && npm run test:e2e    # first time: npx playwright install chromium
+```
+
+GitHub runs lint, tests and build on every push. Playwright and Lighthouse run on pull requests or by hand.
+
+## 7. Finish a task
+
+1. Before coding, say the plan in a few sentences and list the files that will change.
+2. If you can't edit files yourself, give full contents for new files and exact before/after text for edits, with paths.
+3. Run lint, tests and build, plus `test:e2e` for UI changes. If you can't, give the owner the commands and what to look at.
+4. Update `docs/STATUS.md` if a problem was fixed or found, tick or remove the `docs/ROADMAP.md` item, and add one line to `CHANGELOG.md`. Update this file only if something in it is no longer true.
+5. Commit message: `type(scope): summary`, for example `fix(games): show saved stats when the API is down`.
+
+## 8. Prompt for a new chat (owner: copy this)
 
 ```
-I'm working on my portfolio (Tfxnexus): https://github.com/TfxNexus/Tfxnexus
-Read AGENTS.md first (https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/AGENTS.md),
-then docs/STATUS.md and docs/ROADMAP.md, and follow the rules there.
-Then tell me the next task and walk me through it.
-If you can't open links, tell me which files to paste.
+Read https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/AGENTS.md and follow it.
+Don't read other files until you need them. If you can't open the link, tell me and I'll paste it.
+Task: <what I want>
 ```
