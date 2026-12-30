@@ -35,3 +35,4 @@ Left in R1: decide on `.kiro/` and `.vscode/`, then reduce the large chunks.
 | 2026-12-29 | New 3D home scene, home link preview, phone fixes and package security updates. |
 | 2026-12-30 | Removed links to the playable games at the owner's request. |
 | 2026-12-30 | Moved the API from Render to Vercel (D-015). |
+| 2026-12-30 | Commit credits cleaned up, so every commit hash on `main` changed. Clone again instead of pushing from an older copy. |

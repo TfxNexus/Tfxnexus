@@ -43,6 +43,7 @@ If the code and these docs disagree, **the code is the truth**. Tell the owner a
 - **Make the smallest change** that meets the task. Don't rewrite working code for style.
 - **Don't add dependencies** without asking the owner and recording it in `docs/DECISIONS.md`.
 - **Never claim something works** unless you ran it. Otherwise say it is untested.
+- **Commits are by the owner alone.** No `Co-Authored-By` or other AI credit lines.
 - **Never commit secrets** (tokens, API keys, `.env` files).
 
 ## 5. Gotchas
