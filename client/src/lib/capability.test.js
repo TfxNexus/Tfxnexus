@@ -1,12 +1,11 @@
 import { describe, expect, it } from 'vitest'
-import { canRunScene, hasWebGL, isCapableDevice, isLowPower, prefersReducedMotion } from './capability'
+import { hasWebGL, isCapableDevice, isLowPower, prefersReducedMotion } from './capability'
 
 const media = flags => query => ({ matches: Boolean(flags[query]) })
-const canvasDoc = ctx => ({ createElement: () => ({ getContext: type => (ctx && (type === 'webgl2' || type === 'webgl') ? ctx : null) }) })
 const goodEnv = (over = {}) => ({
   matchMedia: media({}),
   navigator: { hardwareConcurrency: 8 },
-  document: canvasDoc({ getExtension: () => null }),
+  WebGL2RenderingContext: class {},
   ...over,
 })
 
@@ -27,13 +26,12 @@ describe('capability checks', () => {
 
   it('needs WebGL', () => {
     expect(hasWebGL(goodEnv())).toBe(true)
-    expect(hasWebGL(goodEnv({ document: canvasDoc(null) }))).toBe(false)
+    expect(hasWebGL(goodEnv({ WebGL2RenderingContext: undefined }))).toBe(false)
     expect(hasWebGL({})).toBe(false)
   })
 
-  it('only runs the scene on capable devices without reduced motion', () => {
-    expect(canRunScene(goodEnv())).toBe(true)
+  it('only runs the scene on capable devices', () => {
+    expect(isCapableDevice(goodEnv())).toBe(true)
     expect(isCapableDevice(goodEnv({ navigator: { hardwareConcurrency: 1 } }))).toBe(false)
-    expect(canRunScene(goodEnv({ matchMedia: media({ '(prefers-reduced-motion: reduce)': true }) }))).toBe(false)
   })
 })

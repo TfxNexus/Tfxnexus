@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import history from '../data/history.json'
 import chess from '../data/chess-history.json'
+import { ChessResults } from './ChessResults'
 import './graphs.css'
 
 const METRICS = [
-  ['osu! pp', 'osu', 'pp'], ['osu! rank', 'osu', 'rank', true], ['YouTube subscribers', 'youtube', 'subscribers'],
+  ['osu! pp', 'osu', 'pp'], ['osu! rank', 'osu', 'rank', true], ['osu! country rank', 'osu', 'countryRank', true], ['osu! accuracy', 'osu', 'accuracy'], ['YouTube subscribers', 'youtube', 'subscribers'],
   ['YouTube views', 'youtube', 'views'], ['Draftout ELO', 'draftout', 'elo'], ['MCSR ELO', 'mcsr', 'elo'],
 ]
 const COLORS = ['#ec4899', '#0891b2', '#8b5cf6']
@@ -119,6 +120,7 @@ export function StatGraphs({ t }) {
           </p>
           <Chart id="daily" ranges={[['7', '7D'], ['30', '30D'], ['90', '90D']]} t={t} title={name} invert={invert} labels={days.map(d => d.date)} series={[{ name, values: days.map(d => d[source][key]) }]} />
         </div>
+        <ChessResults />
       </div>
     </section>
   )

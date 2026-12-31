@@ -1,7 +1,7 @@
 import { Suspense, lazy, useEffect, useState, useSyncExternalStore } from 'react'
 import { isCapableDevice, whenIdle } from '../lib/capability'
 
-// The 3D chunk is about 930 kB (245 kB compressed), so it is only requested on capable devices, only
+// The 3D chunk is about 720 kB (190 kB compressed), so it is only requested on capable devices, only
 // when the person has not asked for reduced motion, and only once the browser is idle.
 const Scene3D = lazy(() => import('./Scene3D'))
 
@@ -51,7 +51,7 @@ function StaticHero() {
 
 export function HeroBackdrop() {
   const reduced = useSyncExternalStore(subscribeMotion, motionSnapshot, () => false)
-  const [capable] = useState(() => isCapableDevice())
+  const [capable, setCapable] = useState(() => isCapableDevice())
   const [idle, setIdle] = useState(false)
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function HeroBackdrop() {
   if (!idle) return null
   return (
     <Suspense fallback={null}>
-      <Scene3D />
+      <Scene3D onFail={() => setCapable(false)} />
     </Suspense>
   )
 }

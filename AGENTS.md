@@ -12,7 +12,7 @@ This file alone is enough for most tasks. Do not read the whole repo. Open only 
 | You need open problems or the next task | [docs/STATUS.md](https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/docs/STATUS.md), then [docs/ROADMAP.md](https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/docs/ROADMAP.md) |
 | You want to change a past choice | [docs/DECISIONS.md](https://raw.githubusercontent.com/TfxNexus/Tfxnexus/HEAD/docs/DECISIONS.md) |
 
-**Never read (large, generated or outdated):** `.kiro/`, `package-lock.json`, `client/src/data/postBodies.json`, `client/src/engine/`, `client/public/`. `README.md` is the public GitHub profile, not project docs. `CHANGELOG.md` is history only.
+**Never read (large, generated or outdated):** `package-lock.json`, `client/src/data/postBodies.json`, `client/src/engine/`, `client/public/`. `README.md` is the public GitHub profile, not project docs. `CHANGELOG.md` is history only.
 
 ## 1. Rules
 
@@ -25,7 +25,7 @@ This file alone is enough for most tasks. Do not read the whole repo. Open only 
 7. Keep accessibility and contrast tests passing. Support light and dark mode, phone width and reduced motion.
 8. Don't add links to the playable games (Knightfall, Deepforge). The owner removed them on purpose.
 9. Commits are by the owner alone: no `Co-Authored-By` or AI credit lines.
-10. Never commit secrets or `.env` files. Never enable `.kiro/hooks/auto-git-push.kiro.hook`.
+10. Never commit secrets or `.env` files. `.kiro/` and `.vscode/` stay on the owner's computer only.
 11. Every reply that changes code must end with the `Docs:` line (section 7).
 12. If code and docs disagree, the code is right. Tell the owner and fix the doc.
 
@@ -35,8 +35,8 @@ This file alone is enough for most tasks. Do not read the whole repo. Open only 
 - `server/`: Express 4 API. Vercel project `tfxnexus-api`. No database: caches, rate limits and event counts are in memory and reset often.
 - `client/` and `server/` have separate lockfiles. Pushing to `main` deploys both. Node 22.
 - Content is JSON and Markdown bundled into the client. Only live game stats, GitHub activity, the contact form and event counts use the API.
-- `.github/workflows/stats-history.yml` saves a stats snapshot to `client/src/data/history.json` every day and commits it. Pull before you push. Graphs and saved stats read that file.
-- After the build, `client/scripts/prerender-meta.mjs` writes one HTML file per route so link previews work. Page content still renders in the browser.
+- `.github/workflows/stats-history.yml` runs `client/scripts/snapshot-history.mjs` every day and commits the data files it writes to `client/src/data/`: `history`, `chess-history`, `chess-results`, `repo-info`, `languages` and `knightfall-levels`. Never edit those by hand. Pull before you push.
+- After the build, `client/scripts/prerender-meta.mjs` writes one HTML file per route so link previews work. Page content still renders in the browser. Any other address gets `404.html` with status 404.
 
 **Routes:** `/`, `/about`, `/projects`, `/projects/:id`, `/games`, `/blog`, `/blog/:slug`, `/contact`, `/resume`, `/history`. `/chess` and `/deepforge` redirect to project pages.
 
@@ -58,7 +58,7 @@ Paths are inside `client/src/` unless they start with `server/`, `client/` or `d
 | Case studies | `data/caseStudies.js` (`projectId` links it to a project) |
 | Profile, resume | `data/profile.json`, `data/resume.json` |
 | Live stats | `server/routes/stats.js`, `lib/statRows.js`, `hooks/useFetch.js` |
-| Graphs | `components/StatGraphs.jsx`, `components/graphs.css` |
+| Graphs | On Games: `components/StatGraphs.jsx`, `ChessResults.jsx`. On Projects: `SkillMap.jsx`, `LanguageBar.jsx`. On Knightfall: `LevelGrid.jsx`. Maths: `lib/charts.js`. Style: `components/graphs.css` |
 | GitHub activity | `server/routes/github.js`, `components/GithubActivity.jsx` |
 | Page titles, link previews | `data/siteMeta.js` |
 | Contact form | `pages/ContactPage.jsx`, `lib/contactValidation.js`, `server/routes/contact.js` |
@@ -73,8 +73,9 @@ Paths are inside `client/src/` unless they start with `server/`, `client/` or `d
 - **Text change:** edit the key in `en.js` and `vi.js`.
 - **New project:** add it to `data/projects.json`. If it has a repo, also add it to `server/data/projects.json` (tested). Add a 960x540 cover at `client/public/photos/<id>.webp`, with its source in `data/photoCredits.json` unless it is the owner's own image. A case study is optional.
 - **New post:** add `client/content/posts/<slug>.md` with `title`, `date`, `description` (160 characters max) and `tags`. Vietnamese version: same file name in `posts/vi/`.
-- **New page:** add the route in `App.jsx`, an entry in `ROUTES` in `data/siteMeta.js` and strings in both languages, then run `npm run generate:og`.
-- **Resume or profile:** make the same edit in `client/src/data/` and `server/data/`, run `npm run generate:resume`, and commit `public/resume.pdf` and `scripts/resume.lock`.
+- **New page:** add the route in `App.jsx`, an entry in `ROUTES` in `data/siteMeta.js` and strings in both languages, then run `npm run generate:og`. A page missing from `ROUTES` answers 404 when opened directly.
+- **Resume or profile:** edit it in `client/src/data/` (`profile.json` also in `server/data/`), run `npm run generate:resume`, and commit `public/resume.pdf` and `scripts/resume.lock`.
+- **Demo video:** put a muted `.mp4` and a `.webp` poster in `client/public/demos/` and add `demo` to the case study (see Wildlands).
 - **Home hero changed:** run `npm run generate:og-home` to refresh `public/og.jpg`.
 - **New graph:** hand-made SVG with a table view, source and last update, and an empty state. Never fill gaps with made-up values.
 
@@ -85,10 +86,10 @@ Run `generate:*` scripts inside `client/`.
 1. If you edit the inline script in `client/index.html`, update its sha256 in `client/vercel.json` (tested). Keep the meta tags there, because the build script replaces them.
 2. A new outside address (API, image, font) is blocked until it is added to the CSP in `client/vercel.json`. A new site that calls the API must be added to `allowedOrigins` in `server/index.js`.
 3. `data/posts.json`, `data/postBodies.json` and `public/rss.xml` are generated. Edit the Markdown posts instead.
-4. The two `resume.json` files must be identical. The two `projects.json` files may differ: the site reads the client one, the server one only feeds the GitHub fallback.
+4. The two `projects.json` files may differ: the site reads the client one, the server one only feeds the GitHub fallback.
 5. The local site calls the hosted API unless `client/.env.development.local` has `VITE_API_URL=http://localhost:3001`.
 6. The server does not load `server/.env` by itself. Run `node --env-file=.env index.js` inside `server/`.
-7. Automatic contrast tests can't see the 3D canvas. Keep bright effects away from text and check by eye.
+7. `Scene3D.jsx` registers only the three.js parts it uses. A new kind of shape, light or material must be added to `extend({...})`. Automatic contrast tests can't see the canvas. Keep bright effects away from text and check by eye.
 8. Draftout stats use an undocumented endpoint, so they can break without notice.
 9. `git add` can fail quietly on a wrong path. Check `git status` before each commit.
 

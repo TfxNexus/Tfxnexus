@@ -20,3 +20,44 @@
 .gr th,.gr td{padding:.4rem .75rem;border-bottom:1px solid var(--border-hairline)}
 .gr thead th{position:sticky;top:0;background:var(--bg-raised)}
 .gr tbody th{text-align:left;font-weight:500}
+.gr h4{font-weight:700;font-size:.9rem;margin-bottom:.5rem}
+.gr-flat{margin-top:0;display:grid;gap:1rem}
+.gr-full{grid-column:1/-1}
+.gr-split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.5rem 2.5rem;margin-top:1rem}
+.gr-bar{display:flex;gap:3px;height:2.1rem;flex:1;border-radius:10px;overflow:hidden}
+.gr-bar span{flex-basis:0;min-width:3px;transition:flex-grow .5s cubic-bezier(.2,.8,.2,1)}
+.gr-tall{height:3rem;margin:1rem 0}
+.gr-win{background:var(--accent-dev)}
+.gr-draw{background:var(--border-hairline-strong)}
+.gr-loss{background:var(--accent-game)}
+.gr-side{display:flex;align-items:center;gap:.6rem;margin-bottom:.5rem}
+.gr-king{font-style:normal;font-size:1.35rem;line-height:1;width:2.1rem;height:2.1rem;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border-hairline-strong);background:#fff;color:#1d1826}
+.gr-king.white{background:#5b4a78;color:#fff}
+.gr-dot{display:inline-block;width:.65rem;height:.65rem;border-radius:3px;margin-right:.4rem}
+.gr .gr-plain{font-size:.82rem}
+.gr .gr-plain th,.gr .gr-plain td{padding:.45rem .35rem}
+.gr .gr-plain tr>:first-child{text-align:left}
+.gr .gr-plain td{color:var(--text-secondary)}
+.gr .gr-plain b{color:var(--text-primary)}
+.gr-how{display:grid;gap:.4rem;font-size:.82rem}
+.gr-how div{position:relative;display:flex;justify-content:space-between;padding:.45rem .7rem;border-radius:10px;overflow:hidden;background:linear-gradient(90deg,var(--accent-dev-dim) var(--w),transparent var(--w));border:1px solid var(--border-hairline)}
+.gr-how dd{font-weight:700}
+.gr-map{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(2.5rem,1.4fr) minmax(0,1fr);margin-top:1rem}
+.gr-map>div{display:flex;flex-direction:column;justify-content:space-around;height:100%}
+.gr-map>div>button{flex:1;display:flex;align-items:center;min-height:0;font-size:.82rem;line-height:1.15;font-weight:600;text-align:left;padding:0 .5rem;border-radius:8px;overflow-wrap:anywhere}
+.gr-map>div>button[data-side=left]{justify-content:flex-end;text-align:right}
+.gr-map>div>button.dim{color:var(--text-muted);font-weight:400}
+.gr-map>div>button[aria-pressed=true]{color:var(--accent-dev)}
+.gr .gr-map svg{height:100%;width:100%;overflow:hidden}
+.gr-map path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;transition:opacity .2s}
+.gr-heatbox{overflow-x:auto;padding:4px}
+.gr .gr-heat{border-collapse:separate;border-spacing:4px;min-width:26rem;text-align:center;font-size:.8rem}
+.gr .gr-heat th,.gr .gr-heat td{border:0;padding:0;background:none}
+.gr .gr-heat thead th{position:static;text-align:center;padding-bottom:.25rem;font-weight:600}
+.gr .gr-heat tbody th{padding-right:.5rem;font-weight:600}
+.gr-heat button{width:100%;height:3rem;border-radius:10px;font-weight:700;color:var(--text-primary);background:color-mix(in srgb,var(--accent-dev) var(--s),var(--bg-raised));border:1px solid var(--border-hairline);transition:transform .15s}
+.gr-heat button.hot{color:var(--on-accent)}
+.gr-heat button:hover,.gr-heat button[aria-pressed=true]{transform:scale(1.06);outline:2px solid var(--text-primary)}
+.gr-heat .none{color:var(--text-muted)}
+.gr-pick{font-weight:600}
+@media (prefers-reduced-motion:reduce){.gr-bar span,.gr-map path,.gr-heat button{transition:none}}

@@ -1,4 +1,4 @@
-// Serves dist/ the way Vercel will: the security headers and SPA rewrite from vercel.json.
+// Serves dist/ the way Vercel will: the security headers and redirects from vercel.json, and 404.html.
 // Playwright and Lighthouse CI both run against this, so the CSP is exercised for real.
 // Usage: npm run build && node e2e/serve.mjs   (PORT defaults to 4173)
 import { createServer } from 'node:http'
@@ -40,18 +40,19 @@ createServer((req, res) => {
   const { pathname } = new URL(req.url, 'http://localhost')
   const headers = headersFor(pathname)
   // Vercel serves /_vercel/* (Web Analytics) itself. Locally it does not exist, so answer 404
-  // rather than letting the SPA rewrite return HTML for a script request.
+  // without a page.
   if (pathname.startsWith('/_vercel/')) {
     res.writeHead(404, headers)
     return res.end()
   }
-  // Files on disk win, everything else rewrites to index.html, like vercel.json does.
-  const file = resolveFile(pathname) || (config.rewrites.some(r => matches(r.source, pathname)) ? join(dist, 'index.html') : null)
-  if (!file) {
-    res.writeHead(404, headers)
+  const redirect = config.redirects.find(r => r.source === pathname)
+  if (redirect) {
+    res.writeHead(307, { ...headers, Location: redirect.destination })
     return res.end()
   }
-  res.writeHead(200, { ...headers, 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' })
+  const found = resolveFile(pathname)
+  const file = found || join(dist, '404.html')
+  res.writeHead(found ? 200 : 404, { ...headers, 'Content-Type': TYPES[extname(file)] || 'application/octet-stream' })
   if (req.method === 'HEAD') return res.end()
   createReadStream(file).pipe(res)
 }).listen(port, () => console.log(`listening on http://localhost:${port}`))

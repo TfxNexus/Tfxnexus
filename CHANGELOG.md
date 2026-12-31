@@ -2,6 +2,16 @@
 
 History before these docs were added is in `git log`.
 
+## 2027-01-01
+
+- New graphs: chess results by colour (Games), skills across projects and code languages (Projects), and Knightfall's levels against each other. osu! accuracy and country rank joined the daily graph.
+- Gameplay video of the newest Wildlands build on its project page.
+- The 3D home scene downloads 22% less, and the page no longer freezes to test the graphics card before it shows.
+- Skill labels at the back of the resume sphere are easier to read.
+- Unknown pages answer with a real 404. `/chess` and `/deepforge` redirect on the server.
+- Removed unused code and files: the hit-circle game, old API helpers and routes, the server copy of `resume.json`, `client/server/`, `tailwind.config.js` and two images. `.kiro/` and `.vscode/` are no longer in the repo.
+- New roadmap.
+
 ## 2026-12-30
 
 - AI assistants must end every reply that changes code with a `Docs:` line. Removed the unused mini-game from the README.

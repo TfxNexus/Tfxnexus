@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Gamepad2, Target, Code2, Search } from 'lucide-react'
 import projects from '../data/projects.json'
 import { GithubActivity } from '../components/GithubActivity'
+import { LanguageBar } from '../components/LanguageBar'
+import { SkillMap } from '../components/SkillMap'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
@@ -154,7 +156,7 @@ export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
           )
         })}
 
-        {ns === 'projects' && <GithubActivity />}
+        {ns === 'projects' && <><SkillMap /><LanguageBar /><GithubActivity /></>}
       </div>
     </AnimatedPage>
   )

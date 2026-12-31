@@ -162,7 +162,7 @@ router.get('/stats/chess', async (req, res) => {
 })
 
 // Clash Royale — requires API key from https://developer.clashroyale.com
-// IMPORTANT: you must whitelist your Render server IP in the developer portal
+// IMPORTANT: you must whitelist the server IP in the developer portal
 router.get('/stats/clashroyale', async (req, res) => {
   try {
     const data = await cached('clashroyale:8GC8LR2C', DEFAULT_TTL_MS, async () => {
@@ -183,7 +183,7 @@ router.get('/stats/clashroyale', async (req, res) => {
 })
 
 // Clash of Clans — requires API key from https://developer.clashofclans.com
-// IMPORTANT: you must whitelist your Render server IP in the developer portal
+// IMPORTANT: you must whitelist the server IP in the developer portal
 router.get('/stats/clashofclans', async (req, res) => {
   try {
     const data = await cached('clashofclans:89LC00PL8', DEFAULT_TTL_MS, async () => {

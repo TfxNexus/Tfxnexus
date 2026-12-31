@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { allRoutes } from '../data/siteMeta'
 
 const read = rel => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8')
 const config = JSON.parse(read('../../vercel.json'))
@@ -15,12 +16,9 @@ describe('vercel.json security headers', () => {
     expect(headers['Content-Security-Policy']).toContain("default-src 'self'")
   })
 
-  it('keeps the SPA rewrite for pages but not for missing build files', () => {
-    const [{ source, destination }] = config.rewrites
-    expect(destination).toBe('/index.html')
-    const matches = path => new RegExp(`^${source}$`).test(path)
-    expect(['/', '/about', '/projects/deepforge', '/nope'].every(matches)).toBe(true)
-    expect(matches('/assets/index-old.js')).toBe(false)
+  it('has no catch-all rewrite, so unknown pages answer 404, and old addresses lead to real pages', () => {
+    expect(config.rewrites).toBeUndefined()
+    for (const { destination } of config.redirects) expect(allRoutes()[destination], destination).toBeTruthy()
   })
 
   it('caches only hashed build files for a year', () => {

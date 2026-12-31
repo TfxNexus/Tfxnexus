@@ -5,7 +5,7 @@
 const defaultEnv = () =>
   typeof window === 'undefined'
     ? {}
-    : { matchMedia: window.matchMedia?.bind(window), navigator: window.navigator, document: window.document }
+    : { matchMedia: window.matchMedia?.bind(window), navigator: window.navigator, WebGL2RenderingContext: window.WebGL2RenderingContext }
 
 export function prefersReducedMotion(env = defaultEnv()) {
   return Boolean(env.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
@@ -23,25 +23,15 @@ export function isLowPower(env = defaultEnv()) {
   return false
 }
 
+// Only asks if the browser knows WebGL 2. Making a real context here froze the page for up to
+// half a second, so Scene3D does that once, later, and reports back if it fails.
 export function hasWebGL(env = defaultEnv()) {
-  try {
-    const canvas = env.document?.createElement('canvas')
-    const gl = canvas?.getContext('webgl2') || canvas?.getContext('webgl')
-    if (!gl) return false
-    gl.getExtension?.('WEBGL_lose_context')?.loseContext()
-    return true
-  } catch {
-    return false
-  }
+  return Boolean(env.WebGL2RenderingContext)
 }
 
 // Hardware and network only. Motion preference is tracked live by the caller.
 export function isCapableDevice(env = defaultEnv()) {
   return !isLowPower(env) && hasWebGL(env)
-}
-
-export function canRunScene(env = defaultEnv()) {
-  return !prefersReducedMotion(env) && isCapableDevice(env)
 }
 
 // Runs `fn` when the browser is idle so the scene never competes with first paint.

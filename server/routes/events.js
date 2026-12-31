@@ -3,7 +3,7 @@ import rateLimit from 'express-rate-limit'
 
 // Tiny, privacy-friendly event log. No cookies, no IP addresses, no user agents stored.
 //
-//   POST /api/events  { event, id?, target? }   one JSON line per event on stdout (Render's log stream)
+//   POST /api/events  { event, id?, target? }   one JSON line per event on stdout (Vercel's logs)
 //   GET  /api/events/summary                    counts since the last restart, needs EVENTS_ADMIN_TOKEN
 //
 // Only allow listed events with slug-shaped ids are accepted, so the endpoint cannot be

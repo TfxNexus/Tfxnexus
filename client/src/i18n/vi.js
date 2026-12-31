@@ -112,5 +112,20 @@ export default {
   'contact.err.emailRequired': 'Hãy nhập địa chỉ email.', 'contact.err.emailInvalid': 'Hãy nhập địa chỉ email hợp lệ.',
   'contact.err.messageShort': 'Hãy viết ít nhất {n} ký tự.', 'contact.err.messageLong': 'Lời nhắn không được dài quá {n} ký tự.',
 
+  'detail.demo': 'Video chơi thử phiên bản {name}, không có âm thanh', 'detail.demoNote': 'Quay ở phiên bản {name}, bản mới nhất và chưa phát hành. Các địa điểm được đi tới bằng chế độ sáng tạo.',
+
+  'results.title': 'Kết quả cờ vua theo màu quân', 'results.all': 'Tất cả', 'results.white': 'Quân trắng', 'results.black': 'Quân đen',
+  'results.win': 'Thắng', 'results.draw': 'Hòa', 'results.loss': 'Thua', 'results.class': 'Thể loại', 'results.color': 'Màu quân',
+  'results.source': 'Chess.com, {n} ván cờ tiêu chuẩn có tính điểm từ {since} · Cập nhật lần cuối: {date}',
+  'results.how': 'Mình thắng bằng cách nào', 'results.checkmated': 'Chiếu hết', 'results.timeout': 'Hết giờ', 'results.resigned': 'Đối thủ đầu hàng', 'results.abandoned': 'Đối thủ bỏ ván',
+
+  'skillmap.title': 'Kỹ năng trong các dự án', 'skillmap.intro': 'Chọn một dự án hoặc kỹ năng để xem nó liên kết với gì.', 'skillmap.projects': 'Dự án', 'skillmap.skills': 'Kỹ năng', 'skillmap.links': '{name}, liên kết với: {list}',
+
+  'langs.title': 'Ngôn ngữ trong mã nguồn', 'langs.source': 'Tỷ lệ theo dung lượng mã trong các kho công khai của mình, từ GitHub · Cập nhật lần cuối: {date}', 'langs.repo': 'Kho mã', 'langs.lang': 'Ngôn ngữ', 'langs.share': 'Tỷ lệ', 'langs.size': 'Dung lượng',
+
+  'levels.title': 'Các cấp độ có thật sự khác nhau?', 'levels.intro': 'Năm cấp độ đã đấu với nhau. Mỗi ô là điểm của cấp độ bên trái khi gặp cấp độ phía trên: số ván thắng cộng một nửa số ván hòa.',
+  'levels.level': 'Cấp độ', 'levels.pick': 'Chọn một ô để xem các ván đấu.', 'levels.detail': '{a} gặp {b}: thắng {w}, hòa {d}, thua {l} trong {n} ván.',
+  'levels.note': 'Các ván đấu dùng thời gian suy nghĩ ngắn hơn. Strong và Master khá ngang nhau, và 20 ván là quá ít để biết chắc bên nào mạnh hơn.',
+
   'notfound.label': 'Lỗi', 'notfound.text': 'Trang này không tồn tại.', 'notfound.back': 'Về trang chủ',
 }

@@ -18,7 +18,8 @@
       ]
     }
   ],
-  "rewrites": [
-    { "source": "/((?!assets/).*)", "destination": "/index.html" }
+  "redirects": [
+    { "source": "/chess", "destination": "/projects/knightfall-chess", "permanent": false },
+    { "source": "/deepforge", "destination": "/projects/deepforge", "permanent": false }
   ]
 }

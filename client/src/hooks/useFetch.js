@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-// Render's free tier can take a minute to wake up. Give up after a few seconds
+// The API can be slow or down. Give up after a few seconds
 // so callers can show their saved fallback instead of hanging on "Updating".
 const DEFAULT_TIMEOUT_MS = 5000
 

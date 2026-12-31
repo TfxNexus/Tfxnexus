@@ -50,6 +50,8 @@ test('link previews get page metadata without JavaScript', async ({ request }) =
   expect(html).toContain('<title>Deepforge: an idle mining game | Johnny Tran</title>')
   expect(html).toContain('https://tfxnexus.vercel.app/og/project-deepforge.png')
   expect((await request.get('/assets/missing.js')).status()).toBe(404)
+  expect((await request.get('/no-such-page')).status()).toBe(404)
+  expect((await request.get('/chess')).url()).toContain('/projects/knightfall-chess')
 })
 
 test('sitemap, feed and resume PDF are served with the right types', async ({ request }) => {

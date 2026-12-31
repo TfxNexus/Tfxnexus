@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { IslandLab } from '../components/IslandLab'
+import { LevelGrid } from '../components/LevelGrid'
 import { PerftLab } from '../components/PerftLab'
 import { SkillTag } from '../components/SkillTag'
 import { getCaseStudy } from '../data/caseStudies'
@@ -58,9 +59,13 @@ export function ProjectDetailPage() {
           />
         )}
 
-        {/* Shows only when public/demos/<id>.mp4 exists. */}
-        <video key={id} src={`/demos/${id}.mp4`} controls muted playsInline preload="metadata" className="w-full" style={{ display: 'none' }}
-          onLoadedMetadata={e => { e.currentTarget.style.display = 'block' }} />
+        {study.demo && (
+          <figure className="max-w-4xl">
+            <video src={study.demo.src} poster={study.demo.poster} controls loop muted playsInline preload="none" aria-label={t('detail.demo', { name: study.demo.version })}
+              className="w-full aspect-video rounded-3xl border" style={{ borderColor: 'var(--border-hairline-strong)' }} />
+            <figcaption className="text-sm mt-2" style={{ color: 'var(--text-muted)' }}>{t('detail.demoNote', { name: study.demo.version })}</figcaption>
+          </figure>
+        )}
 
         {study.problem && (
           <Section label={t('detail.problem')}>
@@ -126,7 +131,10 @@ export function ProjectDetailPage() {
         )}
 
         {id === 'knightfall-chess' && (
-          <Section label={t('perft.title')}><PerftLab /></Section>
+          <>
+            <Section label={t('levels.title')}><LevelGrid /></Section>
+            <Section label={t('perft.title')}><PerftLab /></Section>
+          </>
         )}
 
         <Section label={t('detail.tech')}>

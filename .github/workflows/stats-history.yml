@@ -28,7 +28,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add client/src/data/history.json client/src/data/chess-history.json client/src/data/repo-info.json
+          git add client/src/data/history.json client/src/data/chess-history.json client/src/data/chess-results.json client/src/data/repo-info.json client/src/data/languages.json client/src/data/knightfall-levels.json
           git diff --cached --quiet && exit 0
           git commit -m "chore: daily stats snapshot"
           git pull --rebase

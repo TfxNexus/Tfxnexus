@@ -1,0 +1,60 @@
+{
+  "updated": "2027-01-01",
+  "since": "2021-02",
+  "classes": {
+    "rapid": {
+      "white": [
+        379,
+        37,
+        243
+      ],
+      "black": [
+        330,
+        48,
+        282
+      ],
+      "wins": {
+        "abandoned": 39,
+        "resigned": 360,
+        "checkmated": 246,
+        "timeout": 64
+      }
+    },
+    "blitz": {
+      "white": [
+        764,
+        78,
+        639
+      ],
+      "black": [
+        695,
+        73,
+        699
+      ],
+      "wins": {
+        "timeout": 380,
+        "checkmated": 380,
+        "resigned": 652,
+        "abandoned": 47
+      }
+    },
+    "bullet": {
+      "white": [
+        2710,
+        284,
+        2624
+      ],
+      "black": [
+        2580,
+        249,
+        2779
+      ],
+      "wins": {
+        "timeout": 3305,
+        "checkmated": 1174,
+        "resigned": 768,
+        "abandoned": 43
+      }
+    }
+  }
+}

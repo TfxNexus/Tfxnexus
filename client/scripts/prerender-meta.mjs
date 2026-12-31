@@ -1,11 +1,11 @@
 // Runs after `vite build`. Writes dist/<route>/index.html for every known route with that
 // page's title, description, canonical link and social image already in the HTML, because
-// link previews (Discord, LinkedIn, Facebook...) do not run JavaScript. Hosts serve these
-// files before the SPA rewrite, and React still takes over as usual in the browser.
+// link previews (Discord, LinkedIn, Facebook...) do not run JavaScript. React still takes
+// over as usual in the browser. Any other address gets dist/404.html with a real 404 status.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { SITE_NAME, absoluteUrl, allRoutes } from '../src/data/siteMeta.js'
+import { NOT_FOUND, SITE_NAME, absoluteUrl, allRoutes } from '../src/data/siteMeta.js'
 
 const escapeHtml = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
@@ -38,5 +38,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     mkdirSync(join(dist, path), { recursive: true })
     writeFileSync(join(dist, path, 'index.html'), renderMeta(html, path, route))
   }
+  writeFileSync(join(dist, '404.html'), renderMeta(html, '/', NOT_FOUND))
   console.log(`prerender-meta: ${routes.length} pages`)
 }

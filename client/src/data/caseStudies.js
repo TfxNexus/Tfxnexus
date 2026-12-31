@@ -154,6 +154,7 @@ export const caseStudies = [
   {
     "id": "wildlands",
     "projectId": "wildlands",
+    demo: { src: '/demos/wildlands.mp4', poster: '/demos/wildlands.webp', version: '3.1' },
     learned: 'Doing something I find fun is a much better motivation than anything else. I really like Wildlands, and building it was fun.',
     change: 'I would get more people to play it early and let their feedback decide what to improve next.',
     "problem": "Every new game should have a different island, while a saved game must load the same one.",

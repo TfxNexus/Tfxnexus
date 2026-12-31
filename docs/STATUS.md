@@ -2,16 +2,14 @@
 
 Current state only. History is in `CHANGELOG.md`. Replace old lines instead of adding to them.
 
-**Updated:** 2026-12-30. **State:** live and working. No task in progress. Next work: [ROADMAP.md](ROADMAP.md).
+**Updated:** 2027-01-01. **State:** live and working. No task in progress. Next work: [ROADMAP.md](ROADMAP.md).
 
 ## Last checks
-- 2026-12-30: 112 client tests, 27 server tests and 90 Playwright tests passed. Lint and build passed. All API routes answered.
-- Not checked: Lighthouse, a real phone.
+- 2027-01-01: 117 client tests, 27 server tests and 94 Playwright tests passed. Lint and build passed.
+- Lighthouse, desktop, run on the owner's computer: Projects 98 and Resume 99 for speed. Home varied from 64 to 85, below the target of 90, because the 3D scene starts up. Lighthouse draws it without a graphics card, so real visitors get a faster start.
+- Not checked: Lighthouse on phones, a real phone, a real contact message.
 
 ## Known issues
-1. The build warns about files over 500 kB. The largest is the 3D scene, which loads late and only on capable devices.
+1. The home page misses the Lighthouse speed target (above).
 2. Project descriptions and case studies are English only.
-3. Unknown pages show "not found" but return status 200.
-4. Unused code: `client/src/components/HitCircleGame.jsx`, and `profile.js`, `projects.js` and `resume.js` in `server/routes/`.
-5. `.kiro/`, `.vscode/` and `client/server/` are in the repo but the site doesn't use them.
-6. Some code comments still say Render. The API is on Vercel.
+3. The video on the Wildlands page shows version 3.1, but the latest release is 2.4.0. The text under it says so.

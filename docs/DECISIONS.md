@@ -17,7 +17,10 @@ D-001 to D-006 were worked out from the code on 2026-12-22, so their reasons may
 | D-010 | Page metadata is written at build time instead of server rendering | Link previews work without JavaScript |
 | D-011 | Vercel is the only host for the client. GitHub Pages and its `gh-pages` branch are deleted | Its copy could not load its scripts |
 | D-012 | Photos are the owner's own or Creative Commons, credited in `photoCredits.json` | No official game artwork. A test fails if a credit is missing |
-| D-013 | The home page has a full 3D scene, at the owner's request | About 245 kB compressed. Skipped on weak devices, data saving and reduced motion |
+| D-013 | The home page has a full 3D scene, at the owner's request | About 190 kB compressed. Skipped on weak devices, data saving and reduced motion |
 | D-014 | The server uses Vitest 4, and `overrides` in `server/package.json` lifts `qs` past a vulnerable version | Remove the override once Express requires a fixed `qs` |
 | D-015 | The API moved from Render to its own Vercel project. Render hours go to the Discord bot | Memory is per instance: caches, limits and counts reset more often |
 | D-016 | `AGENTS.md` is one self-contained brief for AI. `ARCHITECTURE.md`, `PROJECT_SCOPE.md` and `WORKFLOW.md` were merged into it | An AI on a small plan reads one file, not nine. Keep it short |
+| D-017 | `Scene3D.jsx` uses its own small `Stage` instead of `<Canvas>` | `<Canvas>` pulls in all of three.js. This made the scene's download 22% smaller |
+| D-018 | No catch-all rewrite. Every known page is a file, the rest is a real 404 | A page must be in `ROUTES` in `siteMeta.js`, or opening it directly fails |
+| D-019 | Graph data is fetched once a day into JSON files | Graphs work while the API or GitHub is down. Numbers can be a day old |

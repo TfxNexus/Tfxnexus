@@ -13,10 +13,6 @@ describe('resume single source of truth', () => {
     expect(lock, 'resume data changed: run npm run generate:resume and commit the PDF').toBe(sourceHash())
   })
 
-  it('keeps the server copy of resume.json identical to the client copy', () => {
-    expect(JSON.parse(read('../../../server/data/resume.json'))).toEqual(resume)
-  })
-
   it('only links projects to case studies that exist', () => {
     const ids = new Set(caseStudies.map(c => c.id))
     for (const p of resume.projects) {

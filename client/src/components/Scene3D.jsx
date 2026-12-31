@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import * as THREE from 'three'
-import { canRunScene } from '../lib/capability'
+import { createRoot, events, extend, useFrame, useThree } from '@react-three/fiber'
+import {
+  BoxGeometry, Color, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, LatheGeometry, Mesh,
+  MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, Object3D, OctahedronGeometry, SphereGeometry, TorusGeometry, Vector2,
+} from 'three'
+
+// Only the parts used here are registered. <Canvas> would pull in all of three.js.
+extend({
+  BoxGeometry, DirectionalLight, Fog, Group, HemisphereLight, InstancedMesh, LatheGeometry, Mesh,
+  MeshBasicMaterial, MeshLambertMaterial, MeshStandardMaterial, OctahedronGeometry, SphereGeometry, TorusGeometry,
+})
 
 // The home page flies through one long world: a warp of stars and osu! rings on
 // arrival, then pieces from the three games (chess, ore, voxel islands) floating
@@ -19,7 +27,7 @@ const PALETTE = {
 }
 const ORE = ['#FFB84D', '#49D6C8', '#A97BFF']
 const KINDS = ['king', 'ore', 'island', 'rook', 'hit', 'pawn', 'ore', 'island', 'hit']
-const dummy = new THREE.Object3D()
+const dummy = new Object3D()
 const easeOut = x => 1 - (1 - x) ** 4
 const smooth = (a, b, x) => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
@@ -44,7 +52,7 @@ const PROFILES = {
 }
 
 function Piece({ kind, color }) {
-  const points = useMemo(() => PROFILES[kind].map(([x, y]) => new THREE.Vector2(x, y)), [kind])
+  const points = useMemo(() => PROFILES[kind].map(([x, y]) => new Vector2(x, y)), [kind])
   const mat = <meshStandardMaterial color={color} roughness={0.32} metalness={0.15} />
   return (
     <group position={[0, -1.1, 0]}>
@@ -85,7 +93,7 @@ const ISLAND = (() => {
 function Island() {
   const ref = useRef()
   useEffect(() => {
-    const c = new THREE.Color()
+    const c = new Color()
     ISLAND.forEach(([x, y, z, color], i) => {
       dummy.position.set(x, y, z)
       dummy.rotation.set(0, 0, 0)
@@ -200,8 +208,8 @@ function Board({ colors, narrow }) {
   const cols = narrow ? 20 : 46
   const rows = narrow ? 28 : 36
   const c = useMemo(() => ({
-    a: new THREE.Color(colors.tileA), b: new THREE.Color(colors.tileB),
-    dev: new THREE.Color(colors.dev), game: new THREE.Color(colors.game), out: new THREE.Color(),
+    a: new Color(colors.tileA), b: new Color(colors.tileB),
+    dev: new Color(colors.dev), game: new Color(colors.game), out: new Color(),
   }), [colors])
   useFrame(({ clock, camera }) => {
     const t = clock.elapsedTime
@@ -348,10 +356,59 @@ function usePageVisible() {
   return visible
 }
 
+// A small stand-in for <Canvas>: makes the renderer, follows the window size and cleans up.
+function Stage({ visible, onFail, children }) {
+  const box = useRef(null)
+  const root = useRef(null)
+  const gl = useRef(null)
+  const failed = useRef(onFail)
+  const [size, setSize] = useState(null)
+
+  useEffect(() => {
+    const el = box.current
+    const measure = () => setSize({ width: el.clientWidth, height: el.clientHeight, top: 0, left: 0 })
+    measure()
+    const watch = new ResizeObserver(measure)
+    watch.observe(el)
+    // A fresh canvas each time, because a closed one can't be used again.
+    const canvas = document.createElement('canvas')
+    canvas.style.display = 'block'
+    el.append(canvas)
+    // Made here, once, because it is slow. Without it the still picture is shown instead.
+    gl.current = canvas.getContext('webgl2', { alpha: true, antialias: true, depth: true, stencil: false, powerPreference: 'high-performance' })
+    if (gl.current) root.current = createRoot(canvas)
+    else failed.current?.()
+    return () => {
+      watch.disconnect()
+      root.current?.unmount()
+      root.current = null
+      canvas.remove()
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!size?.width || !size.height || !root.current) return undefined
+    let live = true
+    const target = root.current
+    target.configure({
+      size,
+      events,
+      dpr: [1, 1.5],
+      frameloop: visible ? 'always' : 'never',
+      camera: { fov: FOV, position: [0, 0, START_Z], near: 0.1, far: 120 },
+      gl: { context: gl.current, antialias: true, alpha: true },
+    }).then(() => { if (live) target.render(children) })
+      .catch(() => failed.current?.())
+    return () => { live = false }
+  }, [size, visible, children])
+
+  return <div ref={box} className="w-full h-full" />
+}
+
 const readMode = () => (document.documentElement.classList.contains('dark') ? 'dark' : 'light')
 const playedRef = { current: false } // once per visit, not on every return to the home page
 
-export default function Scene3D() {
+export default function Scene3D({ onFail }) {
   const [mode, setMode] = useState(readMode)
   const visible = usePageVisible()
 
@@ -361,18 +418,11 @@ export default function Scene3D() {
     return () => obs.disconnect()
   }, [])
 
-  if (!canRunScene()) return null
-
   return (
     <div aria-hidden="true" className="scene fixed inset-0 pointer-events-none" style={{ zIndex: -1 }}>
-      <Canvas
-        dpr={[1, 1.5]}
-        frameloop={visible ? 'always' : 'never'}
-        camera={{ fov: FOV, position: [0, 0, START_Z], near: 0.1, far: 120 }}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      >
+      <Stage visible={visible} onFail={onFail}>
         <World mode={mode} playedRef={playedRef} />
-      </Canvas>
+      </Stage>
     </div>
   )
 }

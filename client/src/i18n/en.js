@@ -114,5 +114,20 @@ export default {
   'contact.err.emailRequired': 'Enter your email address.', 'contact.err.emailInvalid': 'Enter a valid email address.',
   'contact.err.messageShort': 'Write at least {n} characters.', 'contact.err.messageLong': 'Keep your message under {n} characters.',
 
+  'detail.demo': 'Gameplay video of version {name}, without sound', 'detail.demoNote': 'Recorded in version {name}, the newest build, which is not released yet. The places were visited with creative mode.',
+
+  'results.title': 'Chess results by colour', 'results.all': 'All', 'results.white': 'White', 'results.black': 'Black',
+  'results.win': 'Win', 'results.draw': 'Draw', 'results.loss': 'Loss', 'results.class': 'Time control', 'results.color': 'Colour',
+  'results.source': 'Chess.com, {n} rated standard games since {since} · Last update: {date}',
+  'results.how': 'How I win', 'results.checkmated': 'Checkmate', 'results.timeout': 'On time', 'results.resigned': 'Resignation', 'results.abandoned': 'Opponent left',
+
+  'skillmap.title': 'Skills across projects', 'skillmap.intro': 'Pick a project or a skill to see what connects to it.', 'skillmap.projects': 'Projects', 'skillmap.skills': 'Skills', 'skillmap.links': '{name}, connected to: {list}',
+
+  'langs.title': 'What the code is written in', 'langs.source': 'Share of code size in my public repositories, from GitHub · Last update: {date}', 'langs.repo': 'Repository', 'langs.lang': 'Language', 'langs.share': 'Share', 'langs.size': 'Size',
+
+  'levels.title': 'Are the levels really different?', 'levels.intro': 'The five levels played each other. Each square is the score of the level on the left against the level on top: wins plus half of the draws.',
+  'levels.level': 'Level', 'levels.pick': 'Pick a square to see the games.', 'levels.detail': '{a} against {b}: {w} won, {d} drawn, {l} lost in {n} games.',
+  'levels.note': 'Games were played with shorter thinking times. Strong against Master is close, and 20 games are too few to be sure which is better.',
+
   'notfound.label': 'Error', 'notfound.text': "This page doesn't exist.", 'notfound.back': 'Back to home',
 }
