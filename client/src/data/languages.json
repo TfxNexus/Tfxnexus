@@ -2,8 +2,8 @@
   "updated": "2027-01-01",
   "repos": {
     "knightfall-chess": {
-      "JavaScript": 493879,
-      "CSS": 47140,
+      "JavaScript": 505369,
+      "CSS": 46867,
       "HTML": 2273
     },
     "Deepforge": {
@@ -13,13 +13,13 @@
       "HTML": 13656
     },
     "Wildlands": {
-      "GDScript": 2440574,
-      "Python": 1083354,
+      "GDScript": 2555237,
+      "Python": 1123974,
       "GDShader": 22948
     },
     "Tfxnexus": {
-      "JavaScript": 326925,
-      "CSS": 23172,
+      "JavaScript": 339985,
+      "CSS": 26448,
       "HTML": 2662
     }
   }
