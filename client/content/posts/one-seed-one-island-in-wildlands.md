@@ -5,6 +5,8 @@ description: How Wildlands builds islands from a seed with Godot's noise generat
 tags: [games, godot, procedural-generation]
 ---
 
+> **Update, 1 January 2027:** this post describes an earlier version of the map. Wildlands is now one endless world, with no edges and no raft ending. The seed, the small saves and the generator version still work as described here. [See the game as it is today](/projects/wildlands).
+
 Wildlands is my pixel-art survival game, built with Godot 4. Each island comes from a single number, the seed.
 
 ## Shaping an island

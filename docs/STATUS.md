@@ -14,4 +14,3 @@ Current state only. History is in `CHANGELOG.md`. Replace old lines instead of a
 2. English on purpose in Vietnamese mode: resume PDF, link previews, devlog tags, photo credits, names of games and tools.
 3. In a Vietnamese browser, large numbers use a dot for thousands (11.352) but percentages also use a dot (99.12%).
 4. The video, cover and screenshots of Wildlands show version 3.1, but the latest release is 2.4.0. The text under the video says so.
-5. The devlog post "One seed, one island" is out of date: Wildlands is now one endless world.

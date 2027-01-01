@@ -12,6 +12,7 @@ History before these docs were added is in `git log`.
 - Removed unused code and files: the hit-circle game, old API helpers and routes, the server copy of `resume.json`, `client/server/`, `tailwind.config.js` and two images. `.kiro/` and `.vscode/` are no longer in the repo.
 - New roadmap.
 - Wildlands and Deepforge: new screenshots, covers and text that match the games today (endless world, nine heroes). The resume PDF and link preview pictures were remade.
+- The devlog post "One seed, one island" has a note saying the world is now endless. Links inside the RSS feed now use full addresses.
 - Project descriptions, case studies, education, game stats and filters, GitHub descriptions and browser tab titles are available in Vietnamese. Big titles leave room for Vietnamese accents.
 
 ## 2026-12-30

@@ -31,7 +31,10 @@
       <guid isPermaLink="true">https://tfxnexus.vercel.app/blog/one-seed-one-island-in-wildlands</guid>
       <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
       <description>How Wildlands builds islands from a seed with Godot's noise generator, and keeps old saves loading the same map.</description>
-      <content:encoded><![CDATA[<p>Wildlands is my pixel-art survival game, built with Godot 4. Each island comes from a single number, the seed.</p>
+      <content:encoded><![CDATA[<blockquote>
+<p><strong>Update, 1 January 2027:</strong> this post describes an earlier version of the map. Wildlands is now one endless world, with no edges and no raft ending. The seed, the small saves and the generator version still work as described here. <a href="https://tfxnexus.vercel.app/projects/wildlands">See the game as it is today</a>.</p>
+</blockquote>
+<p>Wildlands is my pixel-art survival game, built with Godot 4. Each island comes from a single number, the seed.</p>
 <h2>Shaping an island</h2>
 <p><code>FastNoiseLite</code> provides simplex noise for the height of each cell. I then subtract more the further a cell is from the centre, which pushes the edges under water. A second noise layer bends the borders between the warm and cold regions.</p>
 <h2>Saving very little</h2>
@@ -88,7 +91,7 @@
 <h2>Two checks beyond node counts</h2>
 <p>Perft also exercises make and undo move thousands of times, which makes it a good place to test other invariants. The suite checks that the incremental Zobrist hash matches a full recompute after every move in a Kiwipete tree, and that a FEN string round trips back to itself. Both are things the search relies on, so it is cheaper to know now that they hold.</p>
 <h2>What it does not prove</h2>
-<p>Perft only proves that the legal moves are right. It says nothing about whether the search picks good ones or whether the evaluation is sensible. For that, Knightfall has its own tests on the search and the interface. You can run perft yourself on the <a href="/projects/knightfall-chess">project page</a>.</p>
+<p>Perft only proves that the legal moves are right. It says nothing about whether the search picks good ones or whether the evaluation is sensible. For that, Knightfall has its own tests on the search and the interface. You can run perft yourself on the <a href="https://tfxnexus.vercel.app/projects/knightfall-chess">project page</a>.</p>
 <h2>Where the search begins</h2>
 <p>Once the move counts are right, the search can rely on them. Knightfall uses negamax with alpha-beta pruning, which skips replies that cannot change the decision.</p>
 <p>Iterative deepening searches one move deep, then two, and so on, so there is always a finished answer when time runs out. A transposition table remembers positions reached by different move orders, which is why the hash check above matters: a wrong hash would hand back the result for another position.</p>

@@ -56,7 +56,7 @@ function validate(meta, file) {
 }
 
 const rfc822 = date => new Date(`${date}T00:00:00Z`).toUTCString()
-const cdata = html => `<![CDATA[${html.replace(/]]>/g, ']]]]><![CDATA[>')}]]>`
+const cdata = html => `<![CDATA[${html.replace(/]]>/g, ']]]]><![CDATA[>').replaceAll('href="/', `href="${SITE}/`)}]]>`
 
 export function buildRss(posts, bodies) {
   const items = posts
