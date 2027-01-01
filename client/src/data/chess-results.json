@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "since": "2021-02",
   "classes": {
     "rapid": {
@@ -40,7 +40,7 @@
     },
     "bullet": {
       "white": [
-        2710,
+        2711,
         284,
         2624
       ],
@@ -50,7 +50,7 @@
         2779
       ],
       "wins": {
-        "timeout": 3305,
+        "timeout": 3306,
         "checkmated": 1174,
         "resigned": 768,
         "abandoned": 43
