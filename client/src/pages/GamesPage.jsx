@@ -3,6 +3,7 @@ import projects from '../data/projects.json'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { ROWS, cleanRows, savedRows } from '../lib/statRows'
+import { localizeProject } from '../lib/localize'
 import { useLanguage } from '../i18n/context'
 import { StatGraphs } from '../components/StatGraphs'
 import './games.css'
@@ -96,7 +97,7 @@ function Card({ game, t }) {
 }
 
 export function GamesPage() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [filter, setFilter] = useState('All')
   const filters = ['All', ...new Set(games.map(g => g.subcategory))]
   const shown = games.filter(g => filter === 'All' || g.subcategory === filter)
@@ -107,7 +108,7 @@ export function GamesPage() {
       <div className="gp-filters">
         {filters.map(f => <button key={f} type="button" aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}
       </div>
-      <div className="gp-grid">{shown.map(g => <Card key={g.id} game={g} t={t} />)}</div>
+      <div className="gp-grid">{shown.map(g => <Card key={g.id} game={localizeProject(g, lang)} t={t} />)}</div>
     </div>
   )
 }

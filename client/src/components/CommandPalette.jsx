@@ -4,6 +4,7 @@ import { Search } from 'lucide-react'
 import { useLanguage } from '../i18n/context'
 import posts from '../data/posts.json'
 import { caseStudies } from '../data/caseStudies'
+import { studiesVi } from '../data/content.vi'
 
 const ITEMS = [
   { key: 'palette.home', kw: 'home', to: '/' },
@@ -20,7 +21,7 @@ const ITEMS = [
 
 // Every project page and devlog post can be found by its title.
 const CONTENT = [
-  ...caseStudies.map(c => ({ key: `project-${c.id}`, title: c.title, type: 'palette.type.project', kw: 'project', to: `/projects/${c.id}` })),
+  ...caseStudies.map(c => ({ key: `project-${c.id}`, title: c.title, vi: studiesVi[c.id]?.title, type: 'palette.type.project', kw: 'project', to: `/projects/${c.id}` })),
   ...posts.map(p => ({ key: `post-${p.slug}`, title: p.title, vi: p.vi?.title, type: 'palette.type.post', kw: 'post devlog blog', to: `/blog/${p.slug}` })),
 ]
 

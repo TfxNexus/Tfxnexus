@@ -31,6 +31,15 @@ test.describe('navigation and preferences', () => {
     await expect(page.getByText('Giới thiệu bản thân')).toBeVisible()
   })
 
+  test('project text follows the language', async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('lang', 'vi'))
+    await page.goto('/projects/wildlands')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wildlands: game sinh tồn pixel')
+    await expect(page.getByRole('link', { name: 'Mã nguồn trên GitHub' })).toBeVisible()
+    await page.goto('/projects')
+    await expect(page.getByRole('heading', { name: 'Dự án backend SQL' })).toBeVisible()
+  })
+
   test('the resume prints without the site chrome', async ({ page }) => {
     await page.goto('/resume')
     await page.emulateMedia({ media: 'print' })

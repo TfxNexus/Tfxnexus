@@ -8,6 +8,7 @@ import { SkillMap } from '../components/SkillMap'
 import { AnimatedPage } from '../components/AnimatedPage'
 import { GameCard } from '../components/GameCard'
 import { ProjectCard } from '../components/ProjectCard'
+import { localizeProject } from '../lib/localize'
 import { useLanguage } from '../i18n/context'
 
 const CATEGORY_ORDER = ['Projects', 'Games', 'Hobbies']
@@ -32,14 +33,14 @@ function groupByCategory(projects) {
 }
 
 export function ProjectsPage({ categories = ['Projects'], ns = 'projects' }) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const [activeFilter, setActiveFilter] = useState({})
   const [visibleCount, setVisibleCount] = useState({})
   const [searchQuery, setSearchQuery] = useState({})
 
 
   const [tech, setTech] = useState('')
-  const inPage = projects.filter(p => categories.includes(p.category))
+  const inPage = projects.filter(p => categories.includes(p.category)).map(p => localizeProject(p, lang))
   // Only technologies shared by two or more projects, so the filter stays short.
   const allTech = inPage.flatMap(p => p.techStack ?? [])
   const techs = [...new Set(allTech.filter((name, i) => allTech.indexOf(name) !== i))].sort()

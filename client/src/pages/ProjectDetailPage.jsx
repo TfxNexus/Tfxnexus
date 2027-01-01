@@ -9,6 +9,7 @@ import { SkillTag } from '../components/SkillTag'
 import { getCaseStudy } from '../data/caseStudies'
 import repoInfo from '../data/repo-info.json'
 import { NotFoundPage } from './NotFoundPage'
+import { localizeStudy } from '../lib/localize'
 import { useLanguage } from '../i18n/context'
 
 function Section({ label, children }) {
@@ -26,10 +27,11 @@ const linkClass = 'font-mono-label text-xs underline underline-offset-4'
 const linkStyle = { color: 'var(--accent-dev)' }
 
 export function ProjectDetailPage() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const { id } = useParams()
-  const study = getCaseStudy(id)
-  if (!study) return <NotFoundPage />
+  const found = getCaseStudy(id)
+  if (!found) return <NotFoundPage />
+  const study = localizeStudy(found, lang)
   const info = study.links?.map(l => repoInfo[l.href]).find(Boolean)
 
   return (

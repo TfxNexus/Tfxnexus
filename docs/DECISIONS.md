@@ -24,3 +24,4 @@ D-001 to D-006 were worked out from the code on 2026-12-22, so their reasons may
 | D-017 | `Scene3D.jsx` uses its own small `Stage` instead of `<Canvas>` | `<Canvas>` pulls in all of three.js. This made the scene's download 22% smaller |
 | D-018 | No catch-all rewrite. Every known page is a file, the rest is a real 404 | A page must be in `ROUTES` in `siteMeta.js`, or opening it directly fails |
 | D-019 | Graph data is fetched once a day into JSON files | Graphs work while the API or GitHub is down. Numbers can be a day old |
+| D-020 | Vietnamese project text is in one file, `content.vi.js`, apart from the English data | Link previews and search results stay English. A test fails if a translation is missing |

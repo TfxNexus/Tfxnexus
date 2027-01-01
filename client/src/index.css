@@ -111,6 +111,7 @@ html.dark {
 .font-mono-label { font-size: 0.875rem; font-weight: 600; }
 
 .page-title { font-size: clamp(2.75rem, 6vw, 5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+:lang(vi) .page-title { line-height: 1.15; } /* room for stacked accents */
 
 .btn { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .7rem 1.5rem; border-radius: 99px; border: 2px solid transparent; font-weight: 700; transition: transform .2s, background-color .2s, color .2s; }
 .btn:hover { transform: translateY(-2px); }

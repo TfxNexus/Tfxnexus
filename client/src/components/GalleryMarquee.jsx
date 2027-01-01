@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { buildTiles, gameTiles } from '../data/gallery'
 import { useLanguage } from '../i18n/context'
+import { localizeProject } from '../lib/localize'
 import { trackEvent } from '../lib/track'
 
 function Row({ items, reverse = false, accent }) {
+  const { t, lang } = useLanguage()
   const loop = [...items, ...items]
   return (
     <div className={`marquee ${reverse ? 'marquee-reverse' : ''}`}>
@@ -29,7 +31,7 @@ function Row({ items, reverse = false, accent }) {
               className="absolute left-3 bottom-3 px-3 py-1 rounded-full font-mono-label text-xs"
               style={{ background: accent, color: 'var(--on-accent)' }}
             >
-              {p.title}
+              {p.titleKey ? t(p.titleKey) : localizeProject(p, lang).title}
             </span>
           </Link>
         ))}

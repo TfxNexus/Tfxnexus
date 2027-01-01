@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import projects from '../data/projects.json'
 import { skillLinks } from '../lib/charts'
+import { localizeProject } from '../lib/localize'
 import { useLanguage } from '../i18n/context'
 import './graphs.css'
 
@@ -12,7 +13,8 @@ const middle = (i, count) => ((i + 0.5) * height) / count
 const COLORS = ['#EC4899', '#5A72EA', '#22A06B', '#E8892E', '#8B5CF6', '#0891B2']
 
 export function SkillMap() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  const titled = map.projects.map(p => ({ ...p, name: localizeProject({ id: p.id, title: p.name }, lang).title }))
   const [pinned, setPinned] = useState(null)
   const [hover, setHover] = useState(null)
   const active = hover ?? pinned
@@ -27,7 +29,7 @@ export function SkillMap() {
       data-side={other}
     >{label}</button>
   ))
-  const nameOf = Object.fromEntries(map.projects.map(p => [p.id, p.name]))
+  const nameOf = Object.fromEntries(titled.map(p => [p.id, p.name]))
 
   return (
     <section className="gr" aria-labelledby="skillmap-heading">
@@ -36,7 +38,7 @@ export function SkillMap() {
         <p className="gr-note">{t('skillmap.intro')}</p>
         <div className="gr-map" style={{ height }}>
           <div role="group" aria-label={t('skillmap.projects')}>
-            {column(map.projects.map(p => ({ key: p.id, label: p.name, links: p.skills.map(s => [`skill:${s}`, s]) })), 'left')}
+            {column(titled.map(p => ({ key: p.id, label: p.name, links: p.skills.map(s => [`skill:${s}`, s]) })), 'left')}
           </div>
           <svg viewBox={`0 0 100 ${height}`} preserveAspectRatio="none" aria-hidden="true">
             {map.projects.flatMap((p, i) => p.skills.map(s => {

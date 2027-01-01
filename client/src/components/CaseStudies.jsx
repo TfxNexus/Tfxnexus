@@ -3,13 +3,15 @@ import { Link } from 'react-router-dom'
 import { trackEvent } from '../lib/track'
 import { TiltCard } from './TiltCard'
 import { caseStudies } from '../data/caseStudies'
+import { localizeStudy } from '../lib/localize'
 import { useLanguage } from '../i18n/context'
 
 export function CaseStudies({ active }) {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   return (
     <div className="space-y-4" style={{ perspective: 1200 }}>
-      {caseStudies.map(study => {
+      {caseStudies.map(original => {
+        const study = localizeStudy(original, lang)
         const match = active && study.tech.includes(active)
         const dim = active && !match
         return (

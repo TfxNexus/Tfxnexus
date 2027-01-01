@@ -56,6 +56,7 @@ Paths are inside `client/src/` unless they start with `server/`, `client/` or `d
 | Menu, search box, footer | `components/NavBar.jsx`, `CommandPalette.jsx`, `Footer.jsx` |
 | Projects and games list | `data/projects.json`, `components/ProjectCard.jsx`, `GameCard.jsx` |
 | Case studies | `data/caseStudies.js` (`projectId` links it to a project) |
+| Vietnamese project text | `data/content.vi.js`, read through `lib/localize.js` |
 | Profile, resume | `data/profile.json`, `data/resume.json` |
 | Live stats | `server/routes/stats.js`, `lib/statRows.js`, `hooks/useFetch.js` |
 | Graphs | On Games: `components/StatGraphs.jsx`, `ChessResults.jsx`. On Projects: `SkillMap.jsx`, `LanguageBar.jsx`. On Knightfall: `LevelGrid.jsx`. Maths: `lib/charts.js`. Style: `components/graphs.css` |
@@ -70,8 +71,8 @@ Paths are inside `client/src/` unless they start with `server/`, `client/` or `d
 
 ## 4. Recipes
 
-- **Text change:** edit the key in `en.js` and `vi.js`.
-- **New project:** add it to `data/projects.json`. If it has a repo, also add it to `server/data/projects.json` (tested). Add a 960x540 cover at `client/public/photos/<id>.webp`, with its source in `data/photoCredits.json` unless it is the owner's own image. A case study is optional.
+- **Text change:** edit the key in `en.js` and `vi.js`. For projects and case studies, edit the English file and `data/content.vi.js`.
+- **New project:** add it to `data/projects.json`. If it has a repo, also add it to `server/data/projects.json` (tested). Add a 960x540 cover at `client/public/photos/<id>.webp`, with its source in `data/photoCredits.json` unless it is the owner's own image. A case study is optional. Add the Vietnamese text of both to `data/content.vi.js` (tested: same ids, same numbers).
 - **New post:** add `client/content/posts/<slug>.md` with `title`, `date`, `description` (160 characters max) and `tags`. Vietnamese version: same file name in `posts/vi/`.
 - **New page:** add the route in `App.jsx`, an entry in `ROUTES` in `data/siteMeta.js` and strings in both languages, then run `npm run generate:og`. A page missing from `ROUTES` answers 404 when opened directly.
 - **Resume or profile:** edit it in `client/src/data/` (`profile.json` also in `server/data/`), run `npm run generate:resume`, and commit `public/resume.pdf` and `scripts/resume.lock`.
