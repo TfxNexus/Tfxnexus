@@ -36,8 +36,15 @@ test.describe('navigation and preferences', () => {
     await page.goto('/projects/wildlands')
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Wildlands: game sinh tồn pixel')
     await expect(page.getByRole('link', { name: 'Mã nguồn trên GitHub' })).toBeVisible()
+    await expect(page).toHaveTitle('Wildlands: game sinh tồn pixel | Johnny Tran')
     await page.goto('/projects')
     await expect(page.getByRole('heading', { name: 'Dự án backend SQL' })).toBeVisible()
+    await page.goto('/games')
+    await expect(page).toHaveTitle('Trò chơi | Johnny Tran')
+    await expect(page.getByRole('button', { name: 'Nhịp điệu' })).toBeVisible()
+    await expect(page.getByText('Tỉ lệ thắng')).toBeVisible()
+    await page.goto('/resume')
+    await expect(page.getByText('Cử nhân Công nghệ Thông tin')).toBeVisible()
   })
 
   test('the resume prints without the site chrome', async ({ page }) => {

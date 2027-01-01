@@ -56,12 +56,12 @@ Paths are inside `client/src/` unless they start with `server/`, `client/` or `d
 | Menu, search box, footer | `components/NavBar.jsx`, `CommandPalette.jsx`, `Footer.jsx` |
 | Projects and games list | `data/projects.json`, `components/ProjectCard.jsx`, `GameCard.jsx` |
 | Case studies | `data/caseStudies.js` (`projectId` links it to a project) |
-| Vietnamese project text | `data/content.vi.js`, read through `lib/localize.js` |
+| Vietnamese text of projects, case studies and education | `data/content.vi.js`, read through `lib/localize.js` |
 | Profile, resume | `data/profile.json`, `data/resume.json` |
-| Live stats | `server/routes/stats.js`, `lib/statRows.js`, `hooks/useFetch.js` |
+| Live stats | `server/routes/stats.js`, `lib/statRows.js`, `hooks/useFetch.js`. Each label needs a `stat.<label>` string |
 | Graphs | On Games: `components/StatGraphs.jsx`, `ChessResults.jsx`. On Projects: `SkillMap.jsx`, `LanguageBar.jsx`. On Knightfall: `LevelGrid.jsx`. Maths: `lib/charts.js`. Style: `components/graphs.css` |
 | GitHub activity | `server/routes/github.js`, `components/GithubActivity.jsx` |
-| Page titles, link previews | `data/siteMeta.js` |
+| Page titles, link previews | `data/siteMeta.js` (English), `components/RouteEffects.jsx` (Vietnamese tab titles) |
 | Contact form | `pages/ContactPage.jsx`, `lib/contactValidation.js`, `server/routes/contact.js` |
 | Demos on project pages | `components/IslandLab.jsx`, `components/PerftLab.jsx` |
 | Security headers | `client/vercel.json`, `server/index.js` (CORS) |
@@ -75,7 +75,7 @@ Paths are inside `client/src/` unless they start with `server/`, `client/` or `d
 - **New project:** add it to `data/projects.json`. If it has a repo, also add it to `server/data/projects.json` (tested). Add a 960x540 cover at `client/public/photos/<id>.webp`, with its source in `data/photoCredits.json` unless it is the owner's own image. A case study is optional. Add the Vietnamese text of both to `data/content.vi.js` (tested: same ids, same numbers).
 - **New post:** add `client/content/posts/<slug>.md` with `title`, `date`, `description` (160 characters max) and `tags`. Vietnamese version: same file name in `posts/vi/`.
 - **New page:** add the route in `App.jsx`, an entry in `ROUTES` in `data/siteMeta.js` and strings in both languages, then run `npm run generate:og`. A page missing from `ROUTES` answers 404 when opened directly.
-- **Resume or profile:** edit it in `client/src/data/` (`profile.json` also in `server/data/`), run `npm run generate:resume`, and commit `public/resume.pdf` and `scripts/resume.lock`.
+- **Resume or profile:** edit it in `client/src/data/` (`profile.json` also in `server/data/`; education also in `content.vi.js`), run `npm run generate:resume`, and commit `public/resume.pdf` and `scripts/resume.lock`.
 - **Demo video:** put a muted `.mp4` and a `.webp` poster in `client/public/demos/` and add `demo` to the case study (see Wildlands).
 - **Home hero changed:** run `npm run generate:og-home` to refresh `public/og.jpg`.
 - **New graph:** hand-made SVG with a table view, source and last update, and an empty state. Never fill gaps with made-up values.

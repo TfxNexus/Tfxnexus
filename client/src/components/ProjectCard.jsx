@@ -96,7 +96,7 @@ export function ProjectCard({ project, index = 0, category, wide = false }) {
                 href={`mailto:${profile.contact.email}?subject=${encodeURIComponent('Code access request: ' + title)}`}
                 className="flex items-center gap-1.5 font-mono-label text-xs"
                 style={{ color: 'var(--text-muted)' }}
-                title="The repository is private. Email to request access."
+                title={t('card.privateHint')}
               >
                 <Lock size={13} strokeWidth={1.75} /> {t('card.private')}
               </a>

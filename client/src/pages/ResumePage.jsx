@@ -7,12 +7,14 @@ import { SkillTag } from '../components/SkillTag'
 import { SkillSphere } from '../components/SkillSphere'
 import { CaseStudies } from '../components/CaseStudies'
 import { caseStudies } from '../data/caseStudies'
+import { educationVi } from '../data/content.vi'
 import { useLanguage } from '../i18n/context'
 
 const allSkills = [...new Set([...resume.skills, ...caseStudies.flatMap(c => c.tech)])]
 
 export function ResumePage() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  const education = lang === 'vi' ? resume.education.map((entry, i) => ({ ...entry, ...educationVi[i] })) : resume.education
   const [active, setActive] = useState(null)
 
 
@@ -72,7 +74,7 @@ export function ResumePage() {
               <div className="flex-1 h-px" style={{ background: 'var(--border-hairline)' }} />
             </div>
             <div className="space-y-px rounded-3xl overflow-hidden" style={{ background: 'var(--border-hairline)', border: '1px solid var(--border-hairline)' }}>
-              {resume.education.map((entry, i) => (
+              {education.map((entry, i) => (
                 <div key={i} className="p-6" style={{ background: 'var(--bg-raised)' }}>
                   <div className="flex items-start justify-between flex-wrap gap-2">
                     <div>

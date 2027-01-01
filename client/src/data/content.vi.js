@@ -1,4 +1,4 @@
-// Vietnamese text for projects.json and caseStudies.js, by id. Only text that changes is here.
+// Vietnamese text for projects.json, caseStudies.js (both by id) and resume.json. Only text that changes is here.
 // Names of games and tools stay as they are. Read it through lib/localize.js.
 
 export const projectsVi = {
@@ -142,5 +142,10 @@ export const studiesVi = {
     ],
   },
 }
+
+// Same order as `education` in resume.json.
+export const educationVi = [
+  { degree: 'Cử nhân Công nghệ Thông tin', institution: 'Đại học RMIT', period: 'Tháng 10/2024 đến nay', note: 'Học bổng thành tích 50%' },
+]
 
 export const linksVi = { 'Source on GitHub': 'Mã nguồn trên GitHub', Download: 'Tải về' }

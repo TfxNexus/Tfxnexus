@@ -116,6 +116,10 @@ export default {
 
   'detail.demo': 'Gameplay video of version {name}, without sound', 'detail.demoNote': 'Recorded in version {name}, the newest build, which is not released yet. The places were visited with creative mode.',
 
+  'stat.Global rank': 'Global rank', 'stat.Country rank': 'Country rank', 'stat.PP': 'PP', 'stat.Accuracy': 'Accuracy', 'stat.ELO': 'ELO', 'stat.Win rate': 'Win rate', 'stat.Best streak': 'Best streak', 'stat.Rank': 'Rank', 'stat.Ranked PB': 'Ranked PB', 'stat.Ranked wins': 'Ranked wins', 'stat.Rapid': 'Rapid', 'stat.Blitz': 'Blitz', 'stat.Bullet': 'Bullet', 'stat.Trophies': 'Trophies', 'stat.Best': 'Best', 'stat.Wins': 'Wins', 'stat.Level': 'Level', 'stat.Town Hall': 'Town Hall', 'stat.War stars': 'War stars', 'stat.Subscribers': 'Subscribers', 'stat.Videos': 'Videos', 'stat.Views': 'Views', 'stat.Tag': 'Tag', 'stat.Peak Rank': 'Peak Rank', 'stat.AR Level': 'AR Level', 'stat.Equilibrium': 'Equilibrium', 'stat.Inter-Knot Level': 'Inter-Knot Level',
+  'metric.osu.pp': 'osu! pp', 'metric.osu.rank': 'osu! rank', 'metric.osu.countryRank': 'osu! country rank', 'metric.osu.accuracy': 'osu! accuracy', 'metric.youtube.subscribers': 'YouTube subscribers', 'metric.youtube.views': 'YouTube views', 'metric.draftout.elo': 'Draftout ELO', 'metric.mcsr.elo': 'MCSR ELO',
+  'graph.months': '{n}M', 'graph.year': '1Y', 'graph.days': '{n}D', 'projects.sub.Content Creation': 'Content Creation', 'perft.start': 'Start position', 'resume.sphere': 'Skills. Drag to rotate, hover a skill to see related projects.', 'card.privateHint': 'The repository is private. Email to request access.', 'github.stars': 'stars', 'nav.skip': 'Skip to content', 'title.home': 'Johnny Tran | Web & Games Developer', 'title.notFound': 'Page not found',
+
   'results.title': 'Chess results by colour', 'results.all': 'All', 'results.white': 'White', 'results.black': 'Black',
   'results.win': 'Win', 'results.draw': 'Draw', 'results.loss': 'Loss', 'results.class': 'Time control', 'results.color': 'Colour',
   'results.source': 'Chess.com, {n} rated standard games since {since} · Last update: {date}',

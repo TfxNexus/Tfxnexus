@@ -26,7 +26,7 @@ const aside = 'hidden xl:flex flex-col gap-4 w-56 flex-shrink-0 pt-8 sticky top-
 const explore = [['/games', 'nav.games'], ['/projects', 'nav.projects'], ['/history', 'home.history']]
 
 export function LeftSidebar() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const time = useVietnamTime()
   const latest = posts[0]
   return (
@@ -41,7 +41,7 @@ export function LeftSidebar() {
       {latest && (
         <Link to={`/blog/${latest.slug}`} className="sb sb-link">
           <p className="sb-label">{t('side.latest')}</p>
-          <b>{latest.title}</b>
+          <b>{(lang === 'vi' && latest.vi?.title) || latest.title}</b>
         </Link>
       )}
     </aside>

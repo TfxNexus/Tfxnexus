@@ -4,9 +4,10 @@ import chess from '../data/chess-history.json'
 import { ChessResults } from './ChessResults'
 import './graphs.css'
 
+// [source, key, lower is better]. Names are `metric.<source>.<key>` in the dictionaries.
 const METRICS = [
-  ['osu! pp', 'osu', 'pp'], ['osu! rank', 'osu', 'rank', true], ['osu! country rank', 'osu', 'countryRank', true], ['osu! accuracy', 'osu', 'accuracy'], ['YouTube subscribers', 'youtube', 'subscribers'],
-  ['YouTube views', 'youtube', 'views'], ['Draftout ELO', 'draftout', 'elo'], ['MCSR ELO', 'mcsr', 'elo'],
+  ['osu', 'pp'], ['osu', 'rank', true], ['osu', 'countryRank', true], ['osu', 'accuracy'], ['youtube', 'subscribers'],
+  ['youtube', 'views'], ['draftout', 'elo'], ['mcsr', 'elo'],
 ]
 const COLORS = ['#ec4899', '#0891b2', '#8b5cf6']
 
@@ -99,7 +100,8 @@ function Chart({ title, labels: allLabels, series: allSeries, invert, ranges, id
 
 export function StatGraphs({ t }) {
   const [active, setActive] = useState(0)
-  const [name, source, key, invert] = METRICS[active]
+  const [source, key, invert] = METRICS[active]
+  const name = t(`metric.${source}.${key}`)
   const days = history.filter(e => e[source]?.[key] != null)
   return (
     <section className="gr" aria-label={t('graph.title')}>
@@ -108,17 +110,17 @@ export function StatGraphs({ t }) {
         <div className="gr-card">
           <h3>{t('graph.chess')}</h3>
           <p className="gr-note">Chess.com{chess.length > 0 && ` · ${t('graph.updated')}: ${chess.at(-1).month}`}</p>
-          <Chart id="chess" ranges={[['3', '3M'], ['6', '6M'], ['12', '1Y']]} t={t} title={t('graph.chess')} labels={chess.map(m => m.month)}
+          <Chart id="chess" ranges={[['3', t('graph.months', { n: 3 })], ['6', t('graph.months', { n: 6 })], ['12', t('graph.year')]]} t={t} title={t('graph.chess')} labels={chess.map(m => m.month)}
             series={[['Bullet', 'bullet'], ['Blitz', 'blitz'], ['Rapid', 'rapid']].map(([n, k]) => ({ name: n, values: chess.map(m => m[k] ?? null) }))} />
         </div>
         <div className="gr-card">
           <h3>{t('graph.daily')}</h3>
-          <div className="gr-tabs">{METRICS.map(([label], i) => <button key={label} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{label}</button>)}</div>
+          <div className="gr-tabs">{METRICS.map(([from, what], i) => <button key={from + what} type="button" aria-pressed={i === active} onClick={() => setActive(i)}>{t(`metric.${from}.${what}`)}</button>)}</div>
           <p className="gr-note">
             {days.length > 0 && `${t('graph.updated')}: ${days.at(-1).date}`}{invert && ` · ${t('graph.lower')}`}
             {days.length === 1 && ` · ${t('graph.collecting')}`}
           </p>
-          <Chart id="daily" ranges={[['7', '7D'], ['30', '30D'], ['90', '90D']]} t={t} title={name} invert={invert} labels={days.map(d => d.date)} series={[{ name, values: days.map(d => d[source][key]) }]} />
+          <Chart id="daily" ranges={['7', '30', '90'].map(n => [n, t('graph.days', { n })])} t={t} title={name} invert={invert} labels={days.map(d => d.date)} series={[{ name, values: days.map(d => d[source][key]) }]} />
         </div>
         <ChessResults />
       </div>

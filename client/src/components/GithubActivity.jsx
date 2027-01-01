@@ -2,6 +2,8 @@ import { GitBranch, Star } from 'lucide-react'
 import { useFetch } from '../hooks/useFetch'
 import { API_BASE } from '../lib/apiBase'
 import { githubFallback } from '../lib/githubFallback'
+import projects from '../data/projects.json'
+import { localizeProject } from '../lib/localize'
 import { useLanguage } from '../i18n/context'
 
 const formatDate = (iso, lang) => new Date(iso).toLocaleDateString(lang, { month: 'short', day: 'numeric', year: 'numeric' })
@@ -33,6 +35,12 @@ function WeeklyPushes({ weeks, total }) {
       </figcaption>
     </figure>
   )
+}
+
+// GitHub only has the English text, so Vietnamese comes from the matching project.
+const describe = (repo, lang) => {
+  const project = lang === 'vi' && projects.find(p => p.repoUrl === repo.url)
+  return project ? localizeProject(project, lang).description : repo.description
 }
 
 export function GithubActivity() {
@@ -70,12 +78,12 @@ export function GithubActivity() {
                 {repo.name} ↗
               </a>
               {repo.description && (
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{repo.description}</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{describe(repo, lang)}</p>
               )}
               <p className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono-label text-xs mt-auto" style={{ color: 'var(--text-muted)' }}>
                 {repo.language && <span>{repo.language}</span>}
                 {repo.stars > 0 && (
-                  <span className="inline-flex items-center gap-1"><Star size={12} strokeWidth={1.75} aria-hidden="true" /> {repo.stars}<span className="sr-only"> stars</span></span>
+                  <span className="inline-flex items-center gap-1"><Star size={12} strokeWidth={1.75} aria-hidden="true" /> {repo.stars}<span className="sr-only"> {t('github.stars')}</span></span>
                 )}
                 {repo.pushedAt && <span>{t('github.pushed', { date: formatDate(repo.pushedAt, lang) })}</span>}
               </p>

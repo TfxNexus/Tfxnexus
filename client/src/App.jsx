@@ -8,6 +8,7 @@ import { Footer } from './components/Footer'
 import { RouteEffects } from './components/RouteEffects'
 import { LoadingSpinner } from './components/LoadingSpinner'
 import { ErrorBoundary } from './components/ErrorBoundary.jsx'
+import { useLanguage } from './i18n/context'
 import { HomePage } from './pages/HomePage'
 import { CommandPalette } from './components/CommandPalette'
 import { CursorGlow } from './components/CursorGlow'
@@ -25,6 +26,7 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then(m => ({ defa
 
 export default function App() {
   const { pathname } = useLocation()
+  const { t } = useLanguage()
   const isHome = pathname === '/'
   // Home and the project pages use the full width.
   const hideSidebars = isHome || pathname.startsWith('/projects')
@@ -36,7 +38,7 @@ export default function App() {
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 font-mono-label text-xs"
         style={{ background: 'var(--accent-dev)', color: 'var(--on-accent)' }}
       >
-        Skip to content
+        {t('nav.skip')}
       </a>
       <RouteEffects />
       <CursorGlow />

@@ -79,7 +79,7 @@ function Card({ game, t }) {
         <img src={game.imageUrl} alt="" loading="lazy" decoding="async" />
         {game.characterImage && <img className="gp-char" src={game.characterImage} alt={game.characterName} loading="lazy"
           onError={e => { e.currentTarget.style.display = 'none' }} />}
-        <span className="gp-tag">{game.subcategory}</span>
+        <span className="gp-tag">{t(`projects.sub.${game.subcategory}`)}</span>
       </div>
       <div className="gp-body">
         <h2>
@@ -88,7 +88,7 @@ function Card({ game, t }) {
         </h2>
         <p>{game.description}</p>
         {rows.length > 0 ? (
-          <dl>{rows.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <dl>{rows.map(([label, value]) => <div key={label}><dt>{t(`stat.${label}`)}</dt><dd>{value}</dd></div>)}</dl>
         ) : <p className="gp-note">{t(state === 'loading' ? 'card.loading' : 'card.offline')}</p>}
         {state && rows.length > 0 && <small className={`gp-state ${state}`}>{t(`games.state.${state}`)}</small>}
       </div>
@@ -106,7 +106,7 @@ export function GamesPage() {
       <PlayerCard t={t} />
       <StatGraphs t={t} />
       <div className="gp-filters">
-        {filters.map(f => <button key={f} type="button" aria-pressed={f === filter} onClick={() => setFilter(f)}>{f}</button>)}
+        {filters.map(f => <button key={f} type="button" aria-pressed={f === filter} onClick={() => setFilter(f)}>{t(`projects.sub.${f}`)}</button>)}
       </div>
       <div className="gp-grid">{shown.map(g => <Card key={g.id} game={localizeProject(g, lang)} t={t} />)}</div>
     </div>

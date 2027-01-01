@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { caseStudies } from '../data/caseStudies'
-import { linksVi, projectsVi, studiesVi } from '../data/content.vi'
+import { educationVi, linksVi, projectsVi, studiesVi } from '../data/content.vi'
 import projects from '../data/projects.json'
+import resume from '../data/resume.json'
+import en from '../i18n/en'
+import { ROWS } from './statRows'
 import { localizeProject, localizeStudy } from './localize'
 
 const TEXT = ['title', 'context', 'summary', 'problem', 'solution', 'learned', 'change']
@@ -29,6 +32,17 @@ describe('Vietnamese project text', () => {
       study.highlights.forEach((text, i) => same(vi.highlights[i], text, `${study.id} highlight ${i}`))
       for (const link of study.links ?? []) expect(linksVi[link.label], link.label).toBeTruthy()
     }
+  })
+
+  it('covers the schools, stat names and game filters', () => {
+    expect(educationVi.map(e => Object.keys(e).sort())).toEqual(resume.education.map(e => Object.keys(e).sort()))
+    const games = projects.filter(p => p.category !== 'Projects')
+    const labels = [
+      ...Object.values(ROWS).flatMap(rows => rows({}).map(([label]) => label)),
+      ...games.flatMap(g => [g.stats.label, ...(g.stats.fallback ?? []).map(r => r.label)]),
+    ]
+    for (const label of labels.filter(Boolean)) expect(en[`stat.${label}`], label).toBeTruthy()
+    for (const g of games) expect(en[`projects.sub.${g.subcategory}`], g.subcategory).toBeTruthy()
   })
 
   it('leaves English alone and keeps images and addresses in Vietnamese', () => {

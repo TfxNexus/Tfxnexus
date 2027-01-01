@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef } from 'react'
+import { useLanguage } from '../i18n/context'
 
 const R_MAX = 135
 
 // Drag to spin. Hover or focus a skill to highlight the projects that use it.
 export function SkillSphere({ skills, active, onActive }) {
+  const { t } = useLanguage()
   const pts = useMemo(() => skills.map((skill, i) => {
     const y = 1 - (i / Math.max(1, skills.length - 1)) * 2
     const r = Math.sqrt(1 - y * y)
@@ -68,7 +70,7 @@ export function SkillSphere({ skills, active, onActive }) {
     <div
       ref={boxRef}
       role="group"
-      aria-label="Skills. Drag to rotate, hover a skill to see related projects."
+      aria-label={t('resume.sphere')}
       className="relative mx-auto select-none cursor-grab active:cursor-grabbing"
       style={{ width: '100%', maxWidth: 420, height: 340, touchAction: 'pan-y' }}
       onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}

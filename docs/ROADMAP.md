@@ -4,12 +4,11 @@ Open work only, best first. The owner decides the order. Finished work is in `CH
 
 ## Next
 - [ ] Test on a real phone and send one real message through the contact form. Only the owner can do this (S)
-- [ ] The owner reads the Vietnamese project text once and corrects anything that sounds off: `client/src/data/content.vi.js` (S)
+- [ ] The owner reads the Vietnamese text once and corrects anything that sounds off: `client/src/data/content.vi.js`, and the `stat.` and `metric.` lines in `i18n/vi.js` (S)
 - [ ] Refresh the Wildlands and Deepforge text and screenshots. Both games have grown a lot since they were written (S each)
 - [ ] When Wildlands 3.1 is released, update the "not released yet" note under its video: `detail.demoNote` in both languages (S)
 
 ## Later
-- [ ] Translate what is still English only: jobs and schools on the resume page, and stat names and filters on the Games page (S)
 - [ ] Home page speed: reach 90 in Lighthouse on desktop by building the 3D scene in smaller steps (M)
 - [ ] Alert the owner when the daily stats job fails, or a source has given no data for three days (S)
 - [ ] Deepforge pacing graph: ore over time, exported from `tools/sim.js` in that repo (M)

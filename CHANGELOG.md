@@ -11,7 +11,7 @@ History before these docs were added is in `git log`.
 - Unknown pages answer with a real 404. `/chess` and `/deepforge` redirect on the server.
 - Removed unused code and files: the hit-circle game, old API helpers and routes, the server copy of `resume.json`, `client/server/`, `tailwind.config.js` and two images. `.kiro/` and `.vscode/` are no longer in the repo.
 - New roadmap.
-- Project descriptions and case studies are available in Vietnamese. Big titles leave room for Vietnamese accents.
+- Project descriptions, case studies, education, game stats and filters, GitHub descriptions and browser tab titles are available in Vietnamese. Big titles leave room for Vietnamese accents.
 
 ## 2026-12-30
 

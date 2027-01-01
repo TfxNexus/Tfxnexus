@@ -4,7 +4,7 @@ import { useLanguage } from '../i18n/context'
 
 // Published reference counts for two standard test positions.
 const POSITIONS = {
-  start: { name: 'Start position', fen: undefined, expected: [20, 400, 8902, 197281, 4865609] },
+  start: { nameKey: 'perft.start', fen: undefined, expected: [20, 400, 8902, 197281, 4865609] },
   kiwipete: { name: 'Kiwipete', fen: 'r3k2r/p1ppqpb1/bn2pnp1/3PN3/1p2P3/2N2Q1p/PPPBBPPP/R3K2R w KQkq - 0 1', expected: [48, 2039, 97862, 4085603] },
 }
 
@@ -36,7 +36,7 @@ export function PerftLab() {
       <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{t('perft.intro')}</p>
       <div className="flex flex-wrap items-center gap-3 text-sm">
         <select aria-label={t('perft.position')} value={key} onChange={e => { stop(); setRows([]); setKey(e.target.value) }} className="border rounded-lg px-2 py-1.5" style={box}>
-          {Object.entries(POSITIONS).map(([id, p]) => <option key={id} value={id}>{p.name}</option>)}
+          {Object.entries(POSITIONS).map(([id, p]) => <option key={id} value={id}>{p.nameKey ? t(p.nameKey) : p.name}</option>)}
         </select>
         <label className="flex items-center gap-2">
           {t('perft.depth')} {Math.min(depth, max)}
