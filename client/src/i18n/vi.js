@@ -30,8 +30,8 @@ export default {
   'credits.title': 'Nguồn ảnh', 'credits.note': 'Các ảnh này minh họa cho game, địa điểm và chủ đề. Ảnh đã được cắt và đổi kích thước, và tác giả không bảo trợ cho trang này. Ảnh chụp màn hình dự án là của mình, còn ảnh osu! lấy từ video YouTube của mình.',
   'home.sec.work': 'Game mình làm', 'home.work.title': 'Game mình làm',
   'home.work.knightfall': 'Ứng dụng cờ vua chạy trên bộ luật và AI mình tự viết từ đầu. Đấu với máy, giải thế cờ hoặc chơi trận xếp hạng trực tuyến.',
-  'home.work.deepforge': 'Game đào mỏ nhàn rỗi cho điện thoại. Thuê tám thợ mỏ, rèn nâng cấp và đào sâu hơn, kể cả khi không có mạng.',
-  'home.work.wildlands': 'Game sinh tồn pixel trên những hòn đảo tự sinh ngẫu nhiên. Thu thập, chế tạo, sống sót qua đêm và đóng bè để thoát ra.',
+  'home.work.deepforge': 'Game đào mỏ nhàn rỗi cho điện thoại. Thuê chín thợ mỏ, rèn nâng cấp và đào sâu hơn, kể cả khi không có mạng.',
+  'home.work.wildlands': 'Game sinh tồn pixel trong một thế giới không có điểm cuối. Khám phá, chế tạo, xây nhà và sống sót qua đêm.',
   'home.goTo': 'Đến phần {label}', 'home.gallery': 'Những thế giới của mình',
   'home.sec.intro': 'Giới thiệu', 'home.sec.origin': 'Câu chuyện của mình',
  'home.sec.gaming': 'Ngoài code', 'home.sec.next': 'Tiếp theo',
@@ -112,7 +112,7 @@ export default {
   'contact.err.emailRequired': 'Hãy nhập địa chỉ email.', 'contact.err.emailInvalid': 'Hãy nhập địa chỉ email hợp lệ.',
   'contact.err.messageShort': 'Hãy viết ít nhất {n} ký tự.', 'contact.err.messageLong': 'Lời nhắn không được dài quá {n} ký tự.',
 
-  'detail.demo': 'Video chơi thử phiên bản {name}, không có âm thanh', 'detail.demoNote': 'Quay ở phiên bản {name}, bản mới nhất và chưa phát hành. Các địa điểm được đi tới bằng chế độ sáng tạo.',
+  'detail.demo': 'Video chơi thử phiên bản {name}, không có âm thanh', 'detail.demoNote': 'Video này và các ảnh chụp là từ phiên bản {name}, bản mới nhất và chưa phát hành. Các địa điểm được đi tới bằng chế độ sáng tạo.',
 
   'stat.Global rank': 'Hạng toàn cầu', 'stat.Country rank': 'Hạng trong nước', 'stat.PP': 'PP', 'stat.Accuracy': 'Độ chính xác', 'stat.ELO': 'ELO', 'stat.Win rate': 'Tỉ lệ thắng', 'stat.Best streak': 'Chuỗi tốt nhất', 'stat.Rank': 'Hạng', 'stat.Ranked PB': 'Kỷ lục xếp hạng', 'stat.Ranked wins': 'Trận xếp hạng thắng', 'stat.Rapid': 'Rapid', 'stat.Blitz': 'Blitz', 'stat.Bullet': 'Bullet', 'stat.Trophies': 'Cúp', 'stat.Best': 'Cao nhất', 'stat.Wins': 'Trận thắng', 'stat.Level': 'Cấp', 'stat.Town Hall': 'Nhà chính', 'stat.War stars': 'Sao chiến tranh', 'stat.Subscribers': 'Người đăng ký', 'stat.Videos': 'Video', 'stat.Views': 'Lượt xem', 'stat.Tag': 'Tag', 'stat.Peak Rank': 'Hạng cao nhất', 'stat.AR Level': 'Cấp AR', 'stat.Equilibrium': 'Equilibrium', 'stat.Inter-Knot Level': 'Cấp Inter-Knot',
   'metric.osu.pp': 'osu! pp', 'metric.osu.rank': 'Hạng osu!', 'metric.osu.countryRank': 'Hạng osu! trong nước', 'metric.osu.accuracy': 'Độ chính xác osu!', 'metric.youtube.subscribers': 'Người đăng ký YouTube', 'metric.youtube.views': 'Lượt xem YouTube', 'metric.draftout.elo': 'Draftout ELO', 'metric.mcsr.elo': 'MCSR ELO',

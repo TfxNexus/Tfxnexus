@@ -32,8 +32,8 @@ export default {
   'credits.title': 'Photo credits', 'credits.note': 'These photos illustrate the games, places and topics. They are cropped and resized, and their authors do not endorse this site. Project screenshots are my own, and the osu! images come from my YouTube videos.',
   'home.sec.work': 'Games I built', 'home.work.title': 'Games I built',
   'home.work.knightfall': 'A chess app on a rules engine and AI I wrote from scratch. Play the computer, solve puzzles, or play rated matches online.',
-  'home.work.deepforge': 'An idle mining game for your phone. Hire eight miners, forge upgrades and dig deeper, even offline.',
-  'home.work.wildlands': 'A pixel-art survival game on islands that generate themselves. Gather, craft, last the night and build a raft to escape.',
+  'home.work.deepforge': 'An idle mining game for your phone. Hire nine miners, forge upgrades and dig deeper, even offline.',
+  'home.work.wildlands': 'A pixel-art survival game in a world that never ends. Explore, craft, build a home and last the night.',
   'home.goTo': 'Go to {label}', 'home.gallery': 'Worlds I live in',
   'home.sec.intro': 'Intro', 'home.sec.origin': 'My story',
  'home.sec.gaming': 'Beyond the code', 'home.sec.next': "What's next",
@@ -114,7 +114,7 @@ export default {
   'contact.err.emailRequired': 'Enter your email address.', 'contact.err.emailInvalid': 'Enter a valid email address.',
   'contact.err.messageShort': 'Write at least {n} characters.', 'contact.err.messageLong': 'Keep your message under {n} characters.',
 
-  'detail.demo': 'Gameplay video of version {name}, without sound', 'detail.demoNote': 'Recorded in version {name}, the newest build, which is not released yet. The places were visited with creative mode.',
+  'detail.demo': 'Gameplay video of version {name}, without sound', 'detail.demoNote': 'This video and the screenshots are from version {name}, the newest build, which is not released yet. The places were visited with creative mode.',
 
   'stat.Global rank': 'Global rank', 'stat.Country rank': 'Country rank', 'stat.PP': 'PP', 'stat.Accuracy': 'Accuracy', 'stat.ELO': 'ELO', 'stat.Win rate': 'Win rate', 'stat.Best streak': 'Best streak', 'stat.Rank': 'Rank', 'stat.Ranked PB': 'Ranked PB', 'stat.Ranked wins': 'Ranked wins', 'stat.Rapid': 'Rapid', 'stat.Blitz': 'Blitz', 'stat.Bullet': 'Bullet', 'stat.Trophies': 'Trophies', 'stat.Best': 'Best', 'stat.Wins': 'Wins', 'stat.Level': 'Level', 'stat.Town Hall': 'Town Hall', 'stat.War stars': 'War stars', 'stat.Subscribers': 'Subscribers', 'stat.Videos': 'Videos', 'stat.Views': 'Views', 'stat.Tag': 'Tag', 'stat.Peak Rank': 'Peak Rank', 'stat.AR Level': 'AR Level', 'stat.Equilibrium': 'Equilibrium', 'stat.Inter-Knot Level': 'Inter-Knot Level',
   'metric.osu.pp': 'osu! pp', 'metric.osu.rank': 'osu! rank', 'metric.osu.countryRank': 'osu! country rank', 'metric.osu.accuracy': 'osu! accuracy', 'metric.youtube.subscribers': 'YouTube subscribers', 'metric.youtube.views': 'YouTube views', 'metric.draftout.elo': 'Draftout ELO', 'metric.mcsr.elo': 'MCSR ELO',

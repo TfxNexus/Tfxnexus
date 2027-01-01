@@ -321,7 +321,7 @@
   {
     "id": "deepforge",
     "title": "Deepforge",
-    "description": "A phone-friendly idle mining game: hire eight miners, forge upgrades and go deeper. Installable, works offline, with optional cloud saves.",
+    "description": "A phone-friendly idle mining game: hire nine miners, forge upgrades and go deeper. Installable, works offline, with optional cloud saves.",
     "category": "Projects",
     "subcategory": "Web",
     "techStack": [
@@ -340,7 +340,7 @@
   {
     "id": "wildlands",
     "title": "Wildlands",
-    "description": "A pixel-art survival game on procedurally generated islands. Gather, craft, survive the night and build a raft to escape.",
+    "description": "A pixel-art survival game in an endless generated world. Explore, craft, build a home and survive the nights.",
     "category": "Projects",
     "subcategory": "Web",
     "techStack": [

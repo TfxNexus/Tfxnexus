@@ -50,7 +50,7 @@
         "Godot 4",
         "GDScript"
       ],
-      "summary": "Pixel-art survival game on seeded, procedurally generated islands.",
+      "summary": "Pixel-art survival game in an endless world generated from a seed.",
       "link": "github.com/TfxNexus/Wildlands"
     },
     {
